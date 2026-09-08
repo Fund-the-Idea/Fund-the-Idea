@@ -5,14 +5,12 @@ import { SITE_CONFIG } from '@/data/config';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFab } from '@/components/ui/WhatsAppFab';
-import { CacheProvider } from '@/components/providers/CacheProvider';
 
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-sans',
-  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -44,7 +42,22 @@ export default function RootLayout({
   return (
     <html lang="en" className={instrumentSans.variable}>
       <body>
-        <CacheProvider />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(regs) {
+                  for (var reg of regs) { reg.unregister(); }
+                });
+              }
+              if (typeof window !== 'undefined' && 'caches' in window) {
+                caches.keys().then(function(names) {
+                  for (var name of names) { caches.delete(name); }
+                });
+              }
+            `,
+          }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />
