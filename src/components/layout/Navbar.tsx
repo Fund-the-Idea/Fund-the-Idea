@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 
@@ -37,10 +38,12 @@ export const Navbar: React.FC = () => {
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
       <div className="container navbar-inner">
         <Link href="/" className="brand-logo" aria-label="Fund The Idea Home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/logo.jpeg"
             alt="Fund The Idea Logo"
+            width={36}
+            height={36}
+            priority
             className="brand-logo-img"
           />
           <span>Fund The Idea</span>

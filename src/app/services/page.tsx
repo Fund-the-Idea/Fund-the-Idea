@@ -5,6 +5,8 @@ import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { SERVICES } from '@/data/content';
 import { SectionIndex } from '@/components/ui/SectionIndex';
 
+export const dynamic = 'force-static';
+
 export const metadata: Metadata = {
   title: 'What We Provide — Fund The Idea',
   description:

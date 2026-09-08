@@ -1,30 +1,17 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Partner, Project } from '@/types';
 import { HERO_METRICS, SERVICES, PROCESS_STEPS, PARTNERS, PROJECTS } from '@/data/content';
-import { Button } from '@/components/ui/Button';
 import { SectionIndex } from '@/components/ui/SectionIndex';
-import { PartnerCard } from '@/components/cards/PartnerCard';
-import { ProjectCard } from '@/components/cards/ProjectCard';
-import { PartnerModal } from '@/components/modals/PartnerModal';
-import { ProjectModal } from '@/components/modals/ProjectModal';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
+import { FeaturedPartnersSection } from '@/components/views/FeaturedPartnersSection';
+import { FeaturedProjectsSection } from '@/components/views/FeaturedProjectsSection';
+
+// Enable pure static generation for instant TTFB
+export const dynamic = 'force-static';
 
 export default function HomePage() {
-  const router = useRouter();
-  const [selectedPartner, setSelectedPartner] = useState<Partner | null>(null);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  // Take top 3 partners and top 2 projects for the curated homepage preview
   const featuredPartners = PARTNERS.slice(0, 3);
   const featuredProjects = PROJECTS.slice(0, 2);
-
-  const handleSelectCategoryForContact = (cat: string) => {
-    router.push(`/contact?type=${cat.toLowerCase()}`);
-  };
 
   return (
     <>
@@ -190,102 +177,19 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================
-           PARTNERS TEASER SECTION
+           FEATURED PARTNERS (Client Island)
            ======================================================================== */}
-      <section className="section-partners">
-        <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-end',
-              flexWrap: 'wrap',
-              gap: '20px',
-              marginBottom: '36px',
-            }}
-          >
-            <div>
-              <SectionIndex>04 / PARTNERS</SectionIndex>
-              <h2 className="section-heading">Our partners</h2>
-              <p className="section-subheading">
-                The venture funds, engineering studios, and advisory networks we work with.
-              </p>
-            </div>
-            <Link href="/partners" className="btn btn-secondary btn-sm">
-              Browse All Partners &rarr;
-            </Link>
-          </div>
-
-          <div className="partners-directory-grid">
-            {featuredPartners.map((partner) => (
-              <PartnerCard
-                key={partner.id}
-                partner={partner}
-                onSelect={(p) => setSelectedPartner(p)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedPartnersSection partners={featuredPartners} />
 
       {/* ========================================================================
-           PROJECTS TEASER SECTION
+           FEATURED PROJECTS (Client Island)
            ======================================================================== */}
-      <section className="section-projects">
-        <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-end',
-              flexWrap: 'wrap',
-              gap: '20px',
-              marginBottom: '36px',
-            }}
-          >
-            <div>
-              <SectionIndex>05 / PROJECTS</SectionIndex>
-              <h2 className="section-heading">Completed and ongoing projects</h2>
-              <p className="section-subheading">
-                A selection of platforms built and funded through the network.
-              </p>
-            </div>
-            <Link href="/projects" className="btn btn-primary btn-sm">
-              View All Case Studies &rarr;
-            </Link>
-          </div>
-
-          <div className="projects-editorial-grid">
-            {featuredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={(p) => setSelectedProject(p)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedProjectsSection projects={featuredProjects} />
 
       {/* ========================================================================
            PRE-FOOTER CTA BANNER
            ======================================================================== */}
       <PreFooterCTA />
-
-      {/* Modals for featured items */}
-      <PartnerModal
-        partner={selectedPartner}
-        isOpen={!!selectedPartner}
-        onClose={() => setSelectedPartner(null)}
-        onSelectCategory={handleSelectCategoryForContact}
-      />
-
-      <ProjectModal
-        project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onSelectCategory={handleSelectCategoryForContact}
-      />
     </>
   );
 }

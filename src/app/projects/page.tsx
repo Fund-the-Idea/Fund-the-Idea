@@ -1,31 +1,20 @@
-'use client';
-
-import React, { useState, useMemo } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Project } from '@/types';
+import type { Metadata } from 'next';
 import { PROJECTS } from '@/data/content';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProjectCard } from '@/components/cards/ProjectCard';
-import { ProjectModal } from '@/components/modals/ProjectModal';
+import { ProjectsFilterView } from '@/components/views/ProjectsFilterView';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 
-const CATEGORIES = ['All', 'AI & SaaS', 'HealthTech', 'ClimateTech', 'FinTech'];
+export const dynamic = 'force-static';
+
+export const metadata: Metadata = {
+  title: 'Our Projects — Fund The Idea',
+  description:
+    'A curated selection of software platforms, AI applications, and clinical workflows built, funded, and scaled through the Fund The Idea network.',
+};
 
 export default function ProjectsPage() {
-  const router = useRouter();
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
-
-  const handleSelectCategoryForContact = (cat: string) => {
-    router.push(`/contact?type=${cat.toLowerCase()}`);
-  };
-
   return (
     <>
       <PageHeader
@@ -41,43 +30,9 @@ export default function ProjectsPage() {
 
       <section style={{ padding: '80px 0', borderBottom: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <div className="category-filter-nav" id="projectFilterNav">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                className={`filter-tab ${activeCategory === cat ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat)}
-              >
-                {cat === 'All' ? 'All Categories' : cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="projects-editorial-grid">
-            {filteredProjects.length === 0 ? (
-              <p style={{ gridColumn: '1/-1', color: 'var(--text-muted)', padding: '24px 0' }}>
-                No projects found in this category.
-              </p>
-            ) : (
-              filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onSelect={(p) => setSelectedProject(p)}
-                />
-              ))
-            )}
-          </div>
+          <ProjectsFilterView initialProjects={PROJECTS} />
         </div>
       </section>
-
-      {/* Interactive Modal */}
-      <ProjectModal
-        project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onSelectCategory={handleSelectCategoryForContact}
-      />
 
       <PreFooterCTA
         title="Have an idea in AI, HealthTech, ClimateTech, or FinTech?"

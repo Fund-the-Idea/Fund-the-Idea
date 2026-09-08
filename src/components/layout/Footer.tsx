@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { SITE_CONFIG } from '@/data/config';
 
 export const Footer: React.FC = () => {
@@ -9,10 +10,11 @@ export const Footer: React.FC = () => {
         <div className="footer-layout">
           <div>
             <Link href="/" className="brand-logo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/logo.jpeg"
                 alt="Fund The Idea Logo"
+                width={36}
+                height={36}
                 className="brand-logo-img"
               />
               <span>Fund The Idea</span>
