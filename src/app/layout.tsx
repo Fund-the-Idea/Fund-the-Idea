@@ -16,6 +16,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://fundtheidea.com'),
   title: 'Fund The Idea — Connecting Ideas with Capital, Development & Growth',
   description: SITE_CONFIG.description,
   icons: {
