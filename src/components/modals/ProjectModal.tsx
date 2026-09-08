@@ -1,0 +1,171 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { Project } from '@/types';
+import { Button } from '@/components/ui/Button';
+
+interface ProjectModalProps {
+  project: Project | null;
+  isOpen: boolean;
+  onClose: () => void;
+  onSelectCategory: (category: string) => void;
+}
+
+export const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  isOpen,
+  onClose,
+  onSelectCategory,
+}) => {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add('modal-open');
+      closeBtnRef.current?.focus();
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.classList.remove('modal-open');
+      };
+    }
+  }, [isOpen, onClose]);
+
+  if (!isOpen || !project) return null;
+
+  const handleSubmitIdeaClick = () => {
+    onClose();
+    onSelectCategory('Idea Support');
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectModalTitle"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="modal-dialog">
+        <button
+          ref={closeBtnRef}
+          className="modal-close-btn"
+          onClick={onClose}
+          aria-label="Close dialog"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div className="modal-inner">
+          <h2 id="projectModalTitle" className="modal-title">
+            {project.name}
+          </h2>
+          <span className="modal-meta-label">
+            {project.category} &middot; {project.status}
+          </span>
+          <p className="modal-lead-desc">{project.summary}</p>
+
+          <div className="modal-split-data">
+            <div className="modal-data-col">
+              <h4>Problem Identified</h4>
+              <p>{project.problem}</p>
+            </div>
+            <div className="modal-data-col">
+              <h4>Delivered Solution</h4>
+              <p>{project.solution}</p>
+            </div>
+          </div>
+
+          <div style={{ marginBottom: '20px' }}>
+            <h4
+              style={{
+                fontSize: '0.8125rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.04em',
+                color: 'var(--text-muted)',
+                marginBottom: '6px',
+              }}
+            >
+              Delivered Scope
+            </h4>
+            <p
+              style={{
+                fontSize: '0.9375rem',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.5,
+                marginBottom: '12px',
+              }}
+            >
+              {project.workDelivered}
+            </p>
+            <div className="project-tech-tags">
+              {project.techStack.map((tech) => (
+                <span key={tech} className="project-tech-tag">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              padding: '14px',
+              background: 'var(--bg-canvas)',
+              borderLeft: '2px solid var(--border-strong)',
+              marginBottom: '24px',
+            }}
+          >
+            <p
+              style={{
+                fontSize: '0.875rem',
+                fontStyle: 'italic',
+                color: 'var(--text-secondary)',
+                marginBottom: '4px',
+              }}
+            >
+              &ldquo;{project.feedback}&rdquo;
+            </p>
+            <span
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                color: 'var(--text-muted)',
+              }}
+            >
+              &mdash; {project.feedbackAuthor}
+            </span>
+          </div>
+
+          <div className="modal-actions-bar">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              Close
+            </Button>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+            >
+              Deployment Link
+            </a>
+            <Button variant="primary" size="sm" onClick={handleSubmitIdeaClick}>
+              Submit Your Idea
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

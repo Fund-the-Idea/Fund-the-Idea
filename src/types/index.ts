@@ -1,0 +1,61 @@
+export interface Partner {
+  id: string;
+  name: string;
+  category: 'Venture Capital' | 'Tech & AI Lab' | 'Product Studio' | 'Growth Agency' | 'Legal & Mentorship';
+  tag: string;
+  shortDesc: string;
+  fullProfile: string;
+  services: string;
+  collaboration: string;
+  stats: string;
+  website: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  category: 'AI & SaaS' | 'HealthTech' | 'ClimateTech' | 'FinTech';
+  status: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  workDelivered: string;
+  techStack: string[];
+  liveUrl: string;
+  feedback: string;
+  feedbackAuthor: string;
+  metrics: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  name: string;
+  summary: string;
+  deliverables: string;
+}
+
+export interface ProcessStep {
+  step: number;
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface MetricItem {
+  value: string;
+  label: string;
+}
+
+export interface HurdleItem {
+  title: string;
+  description: string;
+}
+
+export interface LeadFormData {
+  name: string;
+  phone: string;
+  email: string;
+  category: string;
+  message: string;
+  submittedAt?: string;
+}
