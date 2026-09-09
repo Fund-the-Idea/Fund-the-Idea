@@ -49,7 +49,7 @@ export const ContactView: React.FC = () => {
   return (
     <>
       <PageHeader
-        indexTag="06 / CONTACT"
+        indexTag="CONTACT"
         title="Discuss an idea or partnership"
         description="Whether you have a concept that needs funding and an engineering team, or you represent a venture syndicate or studio, send us a confidential summary."
       />

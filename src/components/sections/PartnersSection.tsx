@@ -54,7 +54,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           }}
         >
           <div>
-            <SectionIndex>04 / PARTNERS</SectionIndex>
+            <SectionIndex>PARTNERS</SectionIndex>
             <h2 className="section-heading">Our partners</h2>
             <p className="section-subheading">
               The venture funds, engineering studios, and advisory networks we work with.

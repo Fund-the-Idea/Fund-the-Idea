@@ -17,7 +17,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        indexTag="02 / SERVICES"
+        indexTag="SERVICES"
         title="What we coordinate"
         description="Six foundational capabilities we bring together to transform early-stage concepts into scalable, fully funded businesses."
       />
@@ -68,7 +68,7 @@ export default function ServicesPage() {
               gap: '32px',
             }}
           >
-            <div style={{ borderTop: '1px solid var(--border-strong)', paddingTop: '16px' }}>
+            <div className="benchmark-col">
               <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
                 14-Day Diligence Sprints
               </h3>
@@ -78,7 +78,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div style={{ borderTop: '1px solid var(--border-strong)', paddingTop: '16px' }}>
+            <div className="benchmark-col">
               <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
                 Production-Grade Code
               </h3>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div style={{ borderTop: '1px solid var(--border-strong)', paddingTop: '16px' }}>
+            <div className="benchmark-col">
               <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
                 Standardized SAFE Docs
               </h3>

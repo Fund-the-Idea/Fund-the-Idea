@@ -65,8 +65,8 @@ export default function ProcessPage() {
   return (
     <>
       <PageHeader
-        indexTag="03 / PROCESS"
-        title="How it works"
+        indexTag="PROCESS"
+        title="From concept to scaled venture"
         description="A transparent, five-stage lifecycle designed to take concepts from raw notes to institutional ventures with zero wasted motion."
       />
 
@@ -115,17 +115,7 @@ export default function ProcessPage() {
                       {step.summary}
                     </p>
 
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                        gap: '24px',
-                        background: 'var(--bg-surface)',
-                        padding: '20px',
-                        borderRadius: 'var(--radius-sm)',
-                        border: '1px solid var(--border-subtle)',
-                      }}
-                    >
+                    <div className="process-action-box">
                       <div>
                         <strong
                           style={{

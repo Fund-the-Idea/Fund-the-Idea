@@ -63,11 +63,11 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
 
         <div className="modal-inner">
           <h3 id="successModalTitle" className="modal-title" style={{ fontSize: '1.5rem' }}>
-            Inquiry Logged
+            Inquiry Dispatched
           </h3>
           <p className="modal-lead-desc">
             Thank you <strong>{lead.name}</strong>. Your inquiry under <strong>{lead.category}</strong> has
-            been logged. You can immediately send these details to the admin desk via WhatsApp or Email.
+            been received and routed to <strong>offfice.fundtheidea@gmail.com</strong>. Our managing team reviews all submissions within 5 business days.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '24px' }}>
@@ -81,10 +81,10 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
                 borderColor: 'var(--whatsapp-green)',
               }}
             >
-              <span>Open in WhatsApp & Chat Admin</span>
+              <span>Message on WhatsApp (+91 63042 85267)</span>
             </a>
             <a href={mailtoUrl} className="btn btn-secondary">
-              <span>Send Email to Admin</span>
+              <span>Send Direct Email to offfice.fundtheidea@gmail.com</span>
             </a>
             <Button
               variant="secondary"

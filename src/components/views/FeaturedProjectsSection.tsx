@@ -34,7 +34,7 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
           }}
         >
           <div>
-            <SectionIndex>05 / PROJECTS</SectionIndex>
+            <SectionIndex>PROJECTS</SectionIndex>
             <h2 className="section-heading">Completed and ongoing projects</h2>
             <p className="section-subheading">
               A selection of platforms built and funded through the network.

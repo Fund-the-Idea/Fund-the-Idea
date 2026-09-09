@@ -22,6 +22,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     message: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -85,9 +86,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    setIsSubmitting(true);
 
     const leadData: LeadFormData = {
       ...formData,
@@ -95,11 +98,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     };
 
     try {
+      // 1. Post to backend API for email dispatch & storage
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadData),
+      });
+
+      // 2. Client-side storage backup
       const stored = JSON.parse(localStorage.getItem('fti_leads') || '[]');
       stored.push(leadData);
       localStorage.setItem('fti_leads', JSON.stringify(stored));
     } catch (err) {
-      console.warn('Storage notice:', err);
+      console.warn('Submission network notice:', err);
+    } finally {
+      setIsSubmitting(false);
     }
 
     const waText = encodeURIComponent(
@@ -243,9 +256,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         <Button
           type="submit"
           variant="primary"
-          style={{ padding: '12px 28px', fontSize: '0.9375rem' }}
+          disabled={isSubmitting}
+          style={{ padding: '12px 28px', fontSize: '0.9375rem', opacity: isSubmitting ? 0.7 : 1 }}
         >
-          Submit Inquiry
+          {isSubmitting ? 'Routing Inquiry...' : 'Submit Inquiry'}
         </Button>
         <div
           style={{

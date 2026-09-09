@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { HERO_METRICS, SERVICES, PROCESS_STEPS, PARTNERS, PROJECTS } from '@/data/content';
 import { SectionIndex } from '@/components/ui/SectionIndex';
+import { TypewriterTitle } from '@/components/ui/TypewriterTitle';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { FeaturedPartnersSection } from '@/components/views/FeaturedPartnersSection';
 import { FeaturedProjectsSection } from '@/components/views/FeaturedProjectsSection';
@@ -21,14 +22,14 @@ export default function HomePage() {
       <section className="hero-section" id="home">
         <div className="container">
           <div className="hero-container">
-            <h1 className="hero-title">Connecting ideas with capital, developers, and advisors.</h1>
-            <p className="hero-description">
+            <TypewriterTitle text="Connecting ideas with capital, developers, and advisors." />
+            <p className="hero-description hero-fade-in-up hero-delay-1">
               If you have a strong concept but lack money, a development team, or marketing support, Fund
               The Idea helps connect your idea with the right partners. If you have capital or engineering
               capacity, we bring you vetted opportunities ready to build.
             </p>
 
-            <div className="hero-cta-group">
+            <div className="hero-cta-group hero-fade-in-up hero-delay-2">
               <Link href="/contact?type=idea" className="btn btn-primary">
                 Submit an Idea
               </Link>
@@ -40,7 +41,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="hero-metrics-strip">
+            <div className="hero-metrics-strip hero-fade-in-up hero-delay-3">
               {HERO_METRICS.map((metric) => (
                 <div key={metric.label} className="metric-col">
                   <span className="metric-val">{metric.value}</span>
@@ -59,7 +60,7 @@ export default function HomePage() {
         <div className="container">
           <div className="about-split-layout">
             <div className="about-intro-text">
-              <SectionIndex>01 / ABOUT</SectionIndex>
+              <SectionIndex>ABOUT</SectionIndex>
               <h2 className="section-heading">Why Fund The Idea exists</h2>
               <p>
                 Millions of good ideas never reach launch because execution requires multiple disciplines at
@@ -111,7 +112,7 @@ export default function HomePage() {
             }}
           >
             <div>
-              <SectionIndex>02 / SERVICES</SectionIndex>
+              <SectionIndex>SERVICES</SectionIndex>
               <h2 className="section-heading">What we coordinate</h2>
               <p className="section-subheading">
                 Six foundational capabilities we coordinate to turn concepts into sustainable ventures.
@@ -153,7 +154,7 @@ export default function HomePage() {
             }}
           >
             <div>
-              <SectionIndex>03 / PROCESS</SectionIndex>
+              <SectionIndex>PROCESS</SectionIndex>
               <h2 className="section-heading">How it works</h2>
               <p className="section-subheading">
                 A five-stage process from initial idea submission to funded company.

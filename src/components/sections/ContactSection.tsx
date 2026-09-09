@@ -98,6 +98,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     };
 
     try {
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadData),
+      }).catch((e) => console.warn('API forward notice:', e));
+
       const stored = JSON.parse(localStorage.getItem('fti_leads') || '[]');
       stored.push(leadData);
       localStorage.setItem('fti_leads', JSON.stringify(stored));
@@ -133,7 +139,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     <section className="section-contact" id="contact">
       <div className="container contact-open-layout">
         <div className="contact-details-block">
-          <SectionIndex>06 / CONTACT</SectionIndex>
+          <SectionIndex>CONTACT</SectionIndex>
           <h2 className="section-heading">Discuss an idea or partnership</h2>
           <p>
             Whether you have a concept that needs capital and development, or you represent a fund or

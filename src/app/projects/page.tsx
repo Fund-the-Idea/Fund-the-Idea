@@ -18,7 +18,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        indexTag="05 / PROJECTS"
+        indexTag="PROJECTS"
         title="Completed and ongoing projects"
         description="A curated selection of software platforms, AI applications, and clinical workflows built, funded, and scaled through the Fund The Idea network."
         actions={

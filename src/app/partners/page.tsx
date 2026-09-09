@@ -18,7 +18,7 @@ export default function PartnersPage() {
   return (
     <>
       <PageHeader
-        indexTag="04 / PARTNERS"
+        indexTag="PARTNERS"
         title="Our partner ecosystem"
         description="The vetted institutional funds, artificial intelligence labs, product engineering studios, and legal networks collaborating with Fund The Idea."
         actions={

@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        indexTag="01 / ABOUT"
+        indexTag="ABOUT"
         title="Why Fund The Idea exists"
         description="Millions of good ideas never reach launch because execution requires three disciplines at once: early capital, software architecture, and customer distribution. Finding all three independently is where most founders get stuck."
       />
@@ -95,12 +95,7 @@ export default function AboutPage() {
               gap: '40px',
             }}
           >
-            <div
-              style={{
-                borderTop: '2px solid var(--text-primary)',
-                paddingTop: '20px',
-              }}
-            >
+            <div className="principle-col">
               <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '8px' }}>
                 For Idea Creators
               </h3>
@@ -111,12 +106,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div
-              style={{
-                borderTop: '2px solid var(--text-primary)',
-                paddingTop: '20px',
-              }}
-            >
+            <div className="principle-col">
               <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '8px' }}>
                 For Investors & Syndicates
               </h3>
@@ -126,12 +116,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div
-              style={{
-                borderTop: '2px solid var(--text-primary)',
-                paddingTop: '20px',
-              }}
-            >
+            <div className="principle-col">
               <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '8px' }}>
                 For Development Studios
               </h3>
