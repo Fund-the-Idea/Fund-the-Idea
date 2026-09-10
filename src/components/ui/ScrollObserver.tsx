@@ -1,0 +1,125 @@
+'use client';
+
+import React, { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+
+export const ScrollObserver: React.FC = () => {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    document.documentElement.classList.add('has-scroll-reveal');
+
+    // 1. Top reading progress bar
+    const progressBar = document.getElementById('scrollProgressBar');
+    const updateProgress = () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // 2. IntersectionObserver for elements entering from below the fold
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.05,
+      }
+    );
+
+    const primeOrReveal = (el: HTMLElement, staggerIndex: number = 0) => {
+      if (el.classList.contains('is-revealed')) return;
+
+      const rect = el.getBoundingClientRect();
+      const isAlreadyOnScreen = rect.top < window.innerHeight && rect.bottom > 0;
+
+      el.classList.add('scroll-reveal-item');
+      el.setAttribute('data-stagger', (staggerIndex % 6).toString());
+
+      if (isAlreadyOnScreen) {
+        // Already visible on screen — reveal immediately so it NEVER disappears
+        el.classList.add('is-revealed');
+      } else {
+        // Below the fold — observe and animate IN when user scrolls to it
+        observer.observe(el);
+      }
+    };
+
+    const scanAndObserve = () => {
+      // 1. Standalone section headers and intro narrative blocks
+      const headers = document.querySelectorAll<HTMLElement>(
+        '.section-header-block, .about-intro-text, .prefooter-inner, [data-scroll]'
+      );
+      headers.forEach((el) => {
+        primeOrReveal(el, 0);
+      });
+
+      // 2. Staggered card containers
+      const staggerContainers = document.querySelectorAll(
+        '.hurdles-list, .services-directory, .process-flow-cols, .partners-directory-grid, .projects-editorial-grid, .footer-layout, .process-action-box'
+      );
+      staggerContainers.forEach((container) => {
+        const items = Array.from(container.children) as HTMLElement[];
+        items.forEach((item, index) => {
+          primeOrReveal(item, index);
+        });
+      });
+
+      // 3. Standalone cards fallback
+      const cards = document.querySelectorAll<HTMLElement>(
+        '.service-row, .process-col, .partner-entry, .project-case-item, .hurdle-row'
+      );
+      cards.forEach((card, index) => {
+        primeOrReveal(card, index);
+      });
+    };
+
+    scanAndObserve();
+
+    // Secondary scans to catch client-island hydration (Partners, Projects)
+    const timer1 = setTimeout(scanAndObserve, 250);
+    const timer2 = setTimeout(scanAndObserve, 750);
+
+    const mutationObserver = new MutationObserver(() => {
+      scanAndObserve();
+    });
+
+    if (document.body) {
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // Global replay function
+    (window as unknown as { replayAnimations: () => void }).replayAnimations = () => {
+      const items = document.querySelectorAll<HTMLElement>('.scroll-reveal-item');
+      items.forEach((item) => {
+        item.classList.remove('is-revealed');
+      });
+      setTimeout(() => {
+        scanAndObserve();
+      }, 50);
+    };
+
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, [pathname]);
+
+  return <div id="scrollProgressBar" className="scroll-progress-bar" aria-hidden="true" />;
+};

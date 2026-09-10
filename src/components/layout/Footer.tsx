@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
           <div>
             <Link href="/" className="brand-logo">
               <Image
-                src="/logo.jpeg"
+                src="/icon.png"
                 alt="Fund The Idea Logo"
                 width={36}
                 height={36}
