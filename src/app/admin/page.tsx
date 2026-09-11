@@ -25,8 +25,8 @@ export default async function AdminPage() {
 
   if (session) {
     const [projects, partners, ideas] = await Promise.all([
-      getProjects(),
-      getPartners(),
+      getProjects({ includeUnpublished: true }),
+      getPartners({ includeUnpublished: true }),
       prisma.ideaSubmission.findMany({
         orderBy: { createdAt: 'desc' },
       }),

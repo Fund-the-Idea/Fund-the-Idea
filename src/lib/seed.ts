@@ -19,6 +19,7 @@ export async function seedDatabaseIfEmpty() {
             collaboration: p.collaboration,
             stats: p.stats,
             website: p.website,
+            published: true,
           },
         });
       }
@@ -44,6 +45,7 @@ export async function seedDatabaseIfEmpty() {
             feedback: p.feedback,
             feedbackAuthor: p.feedbackAuthor,
             metrics: p.metrics,
+            published: true,
           },
         });
       }

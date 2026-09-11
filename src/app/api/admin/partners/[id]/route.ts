@@ -34,6 +34,7 @@ export async function PUT(
       collaboration,
       stats,
       website,
+      published,
     } = body;
 
     const errors: Record<string, string> = {};
@@ -64,6 +65,7 @@ export async function PUT(
         collaboration: String(collaboration).trim(),
         stats: String(stats).trim(),
         website: String(website).trim(),
+        ...(typeof published === 'boolean' ? { published } : {}),
       },
     });
 
@@ -74,6 +76,51 @@ export async function PUT(
   } catch (error) {
     console.error('[Admin Update Partner Error]:', error);
     return NextResponse.json({ error: 'Failed to update partner.' }, { status: 500 });
+  }
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { id } = await params;
+
+    const existing = await prisma.partner.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Partner not found.' }, { status: 404 });
+    }
+
+    const body = await request.json();
+    const { published } = body;
+
+    if (typeof published !== 'boolean') {
+      return NextResponse.json(
+        { error: 'Published boolean status is required.' },
+        { status: 400 }
+      );
+    }
+
+    const updated = await prisma.partner.update({
+      where: { id },
+      data: { published },
+    });
+
+    revalidatePath('/');
+    revalidatePath('/partners');
+
+    return NextResponse.json({ success: true, partner: updated });
+  } catch (error) {
+    console.error('[Admin Patch Partner Error]:', error);
+    return NextResponse.json({ error: 'Failed to update partner status.' }, { status: 500 });
   }
 }
 

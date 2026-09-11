@@ -29,6 +29,7 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
     collaboration: '',
     stats: '',
     website: '',
+    published: false,
   });
 
   const [idTouched, setIdTouched] = useState(false);
@@ -48,6 +49,7 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
         collaboration: partnerToEdit.collaboration || '',
         stats: partnerToEdit.stats || '',
         website: partnerToEdit.website || '',
+        published: partnerToEdit.published ?? true,
       });
       setIdTouched(true);
     } else {
@@ -62,6 +64,7 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
         collaboration: '',
         stats: '',
         website: '',
+        published: false,
       });
       setIdTouched(false);
     }
@@ -88,8 +91,9 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
     e.preventDefault();
     setError(null);
 
-    // Client-side verification that every single field is non-empty
+    // Client-side verification that every single required text field is non-empty
     for (const [key, value] of Object.entries(formData)) {
+      if (key === 'published') continue;
       if (!value || !String(value).trim()) {
         setError(`Please fill in the required field: "${key}". Every field is mandatory.`);
         return;
@@ -310,6 +314,34 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
             </div>
           </div>
 
+          <div
+            className="form-group"
+            style={{
+              padding: '14px 16px',
+              backgroundColor: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: '4px',
+              marginTop: '8px',
+            }}
+          >
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', margin: 0 }}>
+              <input
+                type="checkbox"
+                checked={formData.published}
+                onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--brand-primary)', cursor: 'pointer' }}
+              />
+              <span style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--text-primary)' }}>
+                Publish immediately to public website
+              </span>
+            </label>
+            <p style={{ margin: '6px 0 0 28px', fontSize: '0.78125rem', color: 'var(--text-muted)' }}>
+              {formData.published
+                ? 'Visible publicly on the home page and /partners immediately upon saving.'
+                : 'Hidden from public visitors (saved as an unpublished draft in the Admin Console).'}
+            </p>
+          </div>
+
           <div className="admin-modal-actions">
             <button type="button" className="btn btn-secondary" onClick={onClose} disabled={submitting}>
               Cancel
@@ -318,10 +350,12 @@ export const AddPartnerModal: React.FC<AddPartnerModalProps> = ({
               {submitting
                 ? isEdit
                   ? 'Saving Changes...'
-                  : 'Registering to Database...'
+                  : 'Registering Partner...'
                 : isEdit
                 ? 'Save Partner Changes →'
-                : 'Register Partner →'}
+                : formData.published
+                ? 'Register & Publish Partner →'
+                : 'Register Partner as Draft →'}
             </button>
           </div>
         </form>

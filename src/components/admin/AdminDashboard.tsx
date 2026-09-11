@@ -50,6 +50,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     name: string;
   } | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
 
   // Feedback notifications
   const [notification, setNotification] = useState<{
@@ -111,6 +112,70 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }
   };
 
+  const handleToggleProjectPublish = async (id: string, currentStatus: boolean) => {
+    const newStatus = !currentStatus;
+    setTogglingId(id);
+    try {
+      const res = await fetch(`/api/admin/projects/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: newStatus }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        showNotification(data.error || 'Failed to update publication status.', 'error');
+        return;
+      }
+
+      const data = await res.json();
+      const updatedProject: Project = data.project;
+      setProjects((prev) => prev.map((p) => (p.id === id ? updatedProject : p)));
+      showNotification(
+        newStatus
+          ? `Project "${updatedProject.name}" is now published and live on the public website!`
+          : `Project "${updatedProject.name}" has been unpublished and is now hidden from the public.`,
+        'success'
+      );
+    } catch {
+      showNotification('A server error occurred while updating project publication status.', 'error');
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
+  const handleTogglePartnerPublish = async (id: string, currentStatus: boolean) => {
+    const newStatus = !currentStatus;
+    setTogglingId(id);
+    try {
+      const res = await fetch(`/api/admin/partners/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: newStatus }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        showNotification(data.error || 'Failed to update publication status.', 'error');
+        return;
+      }
+
+      const data = await res.json();
+      const updatedPartner: Partner = data.partner;
+      setPartners((prev) => prev.map((p) => (p.id === id ? updatedPartner : p)));
+      showNotification(
+        newStatus
+          ? `Partner "${updatedPartner.name}" is now published and live on the public website!`
+          : `Partner "${updatedPartner.name}" has been unpublished and is now hidden from the public.`,
+        'success'
+      );
+    } catch {
+      showNotification('A server error occurred while updating partner publication status.', 'error');
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
   const handleIdeaStatusChange = async (id: string, newStatus: string) => {
     try {
       const res = await fetch(`/api/admin/ideas/${id}`, {
@@ -158,21 +223,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // Filtered lists
   const filteredProjects = projects.filter((p) => {
     const q = searchQuery.toLowerCase();
+    const pubStatus = p.published ? 'published live' : 'unpublished draft hidden';
     return (
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       p.id.toLowerCase().includes(q) ||
-      p.status.toLowerCase().includes(q)
+      p.status.toLowerCase().includes(q) ||
+      pubStatus.includes(q)
     );
   });
 
   const filteredPartners = partners.filter((p) => {
     const q = searchQuery.toLowerCase();
+    const pubStatus = p.published ? 'published live' : 'unpublished draft hidden';
     return (
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       p.id.toLowerCase().includes(q) ||
-      p.tag.toLowerCase().includes(q)
+      p.tag.toLowerCase().includes(q) ||
+      pubStatus.includes(q)
     );
   });
 
@@ -359,6 +428,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <tr>
                         <th>Project Name / Slug</th>
                         <th>Category</th>
+                        <th>Visibility</th>
                         <th>Status</th>
                         <th>Tech Stack</th>
                         <th>Key Metrics</th>
@@ -374,6 +444,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </td>
                           <td>
                             <span className="admin-pill-tag">{p.category}</span>
+                          </td>
+                          <td>
+                            {p.published ? (
+                              <span className="admin-pill-published" title="Live and visible on public website">
+                                ● Published
+                              </span>
+                            ) : (
+                              <span className="admin-pill-unpublished" title="Hidden from public website (Draft)">
+                                ○ Unpublished
+                              </span>
+                            )}
                           </td>
                           <td>
                             <span className="admin-pill-status">{p.status}</span>
@@ -395,6 +476,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </td>
                           <td style={{ textAlign: 'right' }}>
                             <div className="admin-row-actions">
+                              <button
+                                type="button"
+                                className={`btn btn-xs ${p.published ? 'btn-secondary' : 'btn-primary'}`}
+                                onClick={() => handleToggleProjectPublish(p.id, !!p.published)}
+                                disabled={togglingId === p.id}
+                                title={p.published ? 'Hide from public website' : 'Publish to live website'}
+                              >
+                                {togglingId === p.id
+                                  ? '...'
+                                  : p.published
+                                  ? 'Unpublish'
+                                  : 'Publish'}
+                              </button>
                               <button
                                 type="button"
                                 className="btn btn-secondary btn-xs"
@@ -457,6 +551,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <tr>
                         <th>Partner / Slug</th>
                         <th>Category</th>
+                        <th>Visibility</th>
                         <th>Badge / Tag</th>
                         <th>Track Record & Stats</th>
                         <th>Website</th>
@@ -472,6 +567,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </td>
                           <td>
                             <span className="admin-pill-tag">{p.category}</span>
+                          </td>
+                          <td>
+                            {p.published ? (
+                              <span className="admin-pill-published" title="Live and visible on public website">
+                                ● Published
+                              </span>
+                            ) : (
+                              <span className="admin-pill-unpublished" title="Hidden from public website (Draft)">
+                                ○ Unpublished
+                              </span>
+                            )}
                           </td>
                           <td>
                             <span className="admin-pill-status">{p.tag}</span>
@@ -491,6 +597,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </td>
                           <td style={{ textAlign: 'right' }}>
                             <div className="admin-row-actions">
+                              <button
+                                type="button"
+                                className={`btn btn-xs ${p.published ? 'btn-secondary' : 'btn-primary'}`}
+                                onClick={() => handleTogglePartnerPublish(p.id, !!p.published)}
+                                disabled={togglingId === p.id}
+                                title={p.published ? 'Hide from public website' : 'Publish to live website'}
+                              >
+                                {togglingId === p.id
+                                  ? '...'
+                                  : p.published
+                                  ? 'Unpublish'
+                                  : 'Publish'}
+                              </button>
                               <button
                                 type="button"
                                 className="btn btn-secondary btn-xs"

@@ -32,6 +32,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
     feedback: '',
     feedbackAuthor: '',
     metrics: '',
+    published: false,
   });
 
   const [idTouched, setIdTouched] = useState(false);
@@ -56,6 +57,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         feedback: projectToEdit.feedback || '',
         feedbackAuthor: projectToEdit.feedbackAuthor || '',
         metrics: projectToEdit.metrics || '',
+        published: projectToEdit.published ?? true,
       });
       setIdTouched(true);
     } else {
@@ -73,6 +75,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         feedback: '',
         feedbackAuthor: '',
         metrics: '',
+        published: false,
       });
       setIdTouched(false);
     }
@@ -99,8 +102,9 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
     e.preventDefault();
     setError(null);
 
-    // Client-side verification that every single field is non-empty
+    // Client-side verification that every single required text field is non-empty
     for (const [key, value] of Object.entries(formData)) {
+      if (key === 'published') continue;
       if (!value || !String(value).trim()) {
         setError(`Please fill in the required field: "${key}". Every field is mandatory.`);
         return;
@@ -364,6 +368,34 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             />
           </div>
 
+          <div
+            className="form-group"
+            style={{
+              padding: '14px 16px',
+              backgroundColor: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: '4px',
+              marginTop: '8px',
+            }}
+          >
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', margin: 0 }}>
+              <input
+                type="checkbox"
+                checked={formData.published}
+                onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--brand-primary)', cursor: 'pointer' }}
+              />
+              <span style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--text-primary)' }}>
+                Publish immediately to public website
+              </span>
+            </label>
+            <p style={{ margin: '6px 0 0 28px', fontSize: '0.78125rem', color: 'var(--text-muted)' }}>
+              {formData.published
+                ? 'Visible publicly on the home page and /projects immediately upon saving.'
+                : 'Hidden from public visitors (saved as an unpublished draft in the Admin Console).'}
+            </p>
+          </div>
+
           <div className="admin-modal-actions">
             <button type="button" className="btn btn-secondary" onClick={onClose} disabled={submitting}>
               Cancel
@@ -372,10 +404,12 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               {submitting
                 ? isEdit
                   ? 'Saving Changes...'
-                  : 'Publishing to Database...'
+                  : 'Creating Project...'
                 : isEdit
                 ? 'Save Project Changes →'
-                : 'Publish Project →'}
+                : formData.published
+                ? 'Create & Publish Project →'
+                : 'Create Project as Draft →'}
             </button>
           </div>
         </form>

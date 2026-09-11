@@ -9,6 +9,7 @@ export interface Partner {
   collaboration: string;
   stats: string;
   website: string;
+  published?: boolean;
 }
 
 export interface Project {
@@ -25,6 +26,7 @@ export interface Project {
   feedback: string;
   feedbackAuthor: string;
   metrics: string;
+  published?: boolean;
 }
 
 export interface ServiceItem {

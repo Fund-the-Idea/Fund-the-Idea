@@ -37,6 +37,7 @@ export async function PUT(
       feedback,
       feedbackAuthor,
       metrics,
+      published,
     } = body;
 
     const errors: Record<string, string> = {};
@@ -86,6 +87,7 @@ export async function PUT(
         feedback: String(feedback).trim(),
         feedbackAuthor: String(feedbackAuthor).trim(),
         metrics: String(metrics).trim(),
+        ...(typeof published === 'boolean' ? { published } : {}),
       },
     });
 
@@ -96,6 +98,51 @@ export async function PUT(
   } catch (error) {
     console.error('[Admin Update Project Error]:', error);
     return NextResponse.json({ error: 'Failed to update project.' }, { status: 500 });
+  }
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { id } = await params;
+
+    const existing = await prisma.project.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
+    }
+
+    const body = await request.json();
+    const { published } = body;
+
+    if (typeof published !== 'boolean') {
+      return NextResponse.json(
+        { error: 'Published boolean status is required.' },
+        { status: 400 }
+      );
+    }
+
+    const updated = await prisma.project.update({
+      where: { id },
+      data: { published },
+    });
+
+    revalidatePath('/');
+    revalidatePath('/projects');
+
+    return NextResponse.json({ success: true, project: updated });
+  } catch (error) {
+    console.error('[Admin Patch Project Error]:', error);
+    return NextResponse.json({ error: 'Failed to update project status.' }, { status: 500 });
   }
 }
 

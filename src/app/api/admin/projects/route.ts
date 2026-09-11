@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       feedback,
       feedbackAuthor,
       metrics,
+      published,
     } = body;
 
     // Validate every single hardcoded field is strictly present
@@ -110,6 +111,7 @@ export async function POST(request: Request) {
         feedback: String(feedback).trim(),
         feedbackAuthor: String(feedbackAuthor).trim(),
         metrics: String(metrics).trim(),
+        published: typeof published === 'boolean' ? published : false,
       },
     });
 

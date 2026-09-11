@@ -39,6 +39,7 @@ export async function POST(request: Request) {
       collaboration,
       stats,
       website,
+      published,
     } = body;
 
     // Validate every single hardcoded field is strictly present
@@ -88,6 +89,7 @@ export async function POST(request: Request) {
         collaboration: String(collaboration).trim(),
         stats: String(stats).trim(),
         website: String(website).trim(),
+        published: typeof published === 'boolean' ? published : false,
       },
     });
 
