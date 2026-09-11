@@ -2,11 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import { Project } from '@/types';
-import { PROJECTS } from '@/data/content';
 import { SectionIndex } from '@/components/ui/SectionIndex';
 import { Button } from '@/components/ui/Button';
 
 interface ProjectsSectionProps {
+  initialProjects?: Project[];
   onOpenProjectModal: (project: Project) => void;
   onSelectCategory: (category: string) => void;
 }
@@ -14,15 +14,16 @@ interface ProjectsSectionProps {
 const CATEGORIES = ['All', 'AI & SaaS', 'HealthTech', 'ClimateTech', 'FinTech'];
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  initialProjects = [],
   onOpenProjectModal,
   onSelectCategory,
 }) => {
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === 'All') return initialProjects;
+    return initialProjects.filter((p) => p.category === activeCategory);
+  }, [activeCategory, initialProjects]);
 
   const handleSubmitSimilarClick = (e: React.MouseEvent) => {
     e.preventDefault();

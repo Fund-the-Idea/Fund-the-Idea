@@ -55,6 +55,10 @@ export const Navbar: React.FC = () => {
     { label: 'Contact Us', href: '/contact' },
   ];
 
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   return (
     <>
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">

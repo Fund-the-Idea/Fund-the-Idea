@@ -59,3 +59,16 @@ export interface LeadFormData {
   message: string;
   submittedAt?: string;
 }
+
+export interface IdeaSubmission {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  category: string;
+  message: string;
+  status: 'New' | 'Reviewed' | string;
+  createdAt: string | Date;
+  updatedAt?: string | Date;
+}
+

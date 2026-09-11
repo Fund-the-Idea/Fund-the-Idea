@@ -1,18 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
-import { HERO_METRICS, SERVICES, PROCESS_STEPS, PARTNERS, PROJECTS } from '@/data/content';
+import { HERO_METRICS, SERVICES, PROCESS_STEPS } from '@/data/content';
+import { getPartners, getProjects } from '@/lib/data';
 import { SectionIndex } from '@/components/ui/SectionIndex';
 import { TypewriterTitle } from '@/components/ui/TypewriterTitle';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { FeaturedPartnersSection } from '@/components/views/FeaturedPartnersSection';
 import { FeaturedProjectsSection } from '@/components/views/FeaturedProjectsSection';
 
-// Enable pure static generation for instant TTFB
-export const dynamic = 'force-static';
+// Render dynamically through database queries on every request
+export const dynamic = 'force-dynamic';
 
-export default function HomePage() {
-  const featuredPartners = PARTNERS.slice(0, 3);
-  const featuredProjects = PROJECTS.slice(0, 2);
+export default async function HomePage() {
+  const [allPartners, allProjects] = await Promise.all([
+    getPartners(),
+    getProjects(),
+  ]);
+  const featuredPartners = allPartners.slice(0, 3);
+  const featuredProjects = allProjects.slice(0, 2);
 
   return (
     <>

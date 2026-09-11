@@ -1,0 +1,55 @@
+import { prisma } from './prisma';
+import { PARTNERS, PROJECTS } from '../data/content';
+
+export async function seedDatabaseIfEmpty() {
+  try {
+    const partnerCount = await prisma.partner.count();
+    if (partnerCount === 0) {
+      console.log('Seeding initial partners into database...');
+      for (const p of PARTNERS) {
+        await prisma.partner.create({
+          data: {
+            id: p.id,
+            name: p.name,
+            category: p.category,
+            tag: p.tag,
+            shortDesc: p.shortDesc,
+            fullProfile: p.fullProfile,
+            services: p.services,
+            collaboration: p.collaboration,
+            stats: p.stats,
+            website: p.website,
+          },
+        });
+      }
+      console.log(`Successfully seeded ${PARTNERS.length} partners.`);
+    }
+
+    const projectCount = await prisma.project.count();
+    if (projectCount === 0) {
+      console.log('Seeding initial projects into database...');
+      for (const p of PROJECTS) {
+        await prisma.project.create({
+          data: {
+            id: p.id,
+            name: p.name,
+            category: p.category,
+            status: p.status,
+            summary: p.summary,
+            problem: p.problem,
+            solution: p.solution,
+            workDelivered: p.workDelivered,
+            techStack: p.techStack,
+            liveUrl: p.liveUrl,
+            feedback: p.feedback,
+            feedbackAuthor: p.feedbackAuthor,
+            metrics: p.metrics,
+          },
+        });
+      }
+      console.log(`Successfully seeded ${PROJECTS.length} projects.`);
+    }
+  } catch (error) {
+    console.error('Error during database seeding check:', error);
+  }
+}

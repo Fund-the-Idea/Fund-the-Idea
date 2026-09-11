@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { PROJECTS } from '@/data/content';
+import { getProjects } from '@/lib/data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ProjectsFilterView } from '@/components/views/ProjectsFilterView';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Our Projects — Fund The Idea',
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     'A curated selection of software platforms, AI applications, and clinical workflows built, funded, and scaled through the Fund The Idea network.',
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <>
       <PageHeader
@@ -30,7 +32,7 @@ export default function ProjectsPage() {
 
       <section style={{ padding: '80px 0', borderBottom: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <ProjectsFilterView initialProjects={PROJECTS} />
+          <ProjectsFilterView initialProjects={projects} />
         </div>
       </section>
 

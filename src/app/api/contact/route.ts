@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
+import { prisma } from '@/lib/prisma';
 
 export async function POST(request: Request) {
   try {
@@ -26,18 +27,43 @@ export async function POST(request: Request) {
     const recipientEmail = 'offfice.fundtheidea@gmail.com';
     const timestamp = new Date().toISOString();
 
+    const cleanName = String(name).trim();
+    const cleanEmail = String(email).trim();
+    const cleanPhone = String(phone).trim();
+    const cleanCategory = String(category || 'General').trim();
+    const cleanMessage = String(message).trim();
+
+    // 1. Primary Persistence: Save directly to Supabase PostgreSQL database
+    let dbSubmissionId = `lead_${Date.now()}`;
+    try {
+      const dbEntry = await prisma.ideaSubmission.create({
+        data: {
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          category: cleanCategory,
+          message: cleanMessage,
+          status: 'New',
+        },
+      });
+      dbSubmissionId = dbEntry.id;
+      console.log('[Contact API] Idea submission saved to database:', dbEntry.id);
+    } catch (dbError) {
+      console.error('[Contact API] Error saving to Supabase database:', dbError);
+    }
+
     const newLead = {
-      id: `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      name: String(name).trim(),
-      email: String(email).trim(),
-      phone: String(phone).trim(),
-      category: String(category || 'General').trim(),
-      message: String(message).trim(),
+      id: dbSubmissionId,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      category: cleanCategory,
+      message: cleanMessage,
       recipientEmail,
       submittedAt: timestamp,
     };
 
-    // 1. Guaranteed Lead Persistence: Save to local leads database
+    // 2. Secondary Persistence: Save to local leads backup file
     try {
       const dataDir = path.join(process.cwd(), 'src', 'data');
       const filePath = path.join(dataDir, 'leads.json');

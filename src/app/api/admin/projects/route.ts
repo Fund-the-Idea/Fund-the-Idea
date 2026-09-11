@@ -1,0 +1,125 @@
+import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import { prisma } from '@/lib/prisma';
+import { getAdminSession } from '@/lib/auth';
+
+export async function GET() {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const projects = await prisma.project.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+    return NextResponse.json({ projects });
+  } catch (error) {
+    console.error('[Admin Get Projects Error]:', error);
+    return NextResponse.json({ error: 'Failed to fetch projects.' }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const body = await request.json();
+    const {
+      id,
+      name,
+      category,
+      status,
+      summary,
+      problem,
+      solution,
+      workDelivered,
+      techStack,
+      liveUrl,
+      feedback,
+      feedbackAuthor,
+      metrics,
+    } = body;
+
+    // Validate every single hardcoded field is strictly present
+    const errors: Record<string, string> = {};
+
+    if (!id || !String(id).trim()) errors.id = 'Unique Slug / ID is required.';
+    if (!name || !String(name).trim()) errors.name = 'Project Name is required.';
+    if (!category || !String(category).trim()) errors.category = 'Category is required.';
+    if (!status || !String(status).trim()) errors.status = 'Status is required.';
+    if (!summary || !String(summary).trim()) errors.summary = 'Summary is required.';
+    if (!problem || !String(problem).trim()) errors.problem = 'Problem statement is required.';
+    if (!solution || !String(solution).trim()) errors.solution = 'Solution details are required.';
+    if (!workDelivered || !String(workDelivered).trim()) errors.workDelivered = 'Work Delivered is required.';
+    if (!liveUrl || !String(liveUrl).trim()) errors.liveUrl = 'Live URL is required.';
+    if (!feedback || !String(feedback).trim()) errors.feedback = 'Founder feedback / testimonial is required.';
+    if (!feedbackAuthor || !String(feedbackAuthor).trim()) errors.feedbackAuthor = 'Feedback Author is required.';
+    if (!metrics || !String(metrics).trim()) errors.metrics = 'Key Metrics are required.';
+
+    let parsedTechStack: string[] = [];
+    if (Array.isArray(techStack)) {
+      parsedTechStack = techStack.map((s) => String(s).trim()).filter(Boolean);
+    } else if (typeof techStack === 'string') {
+      parsedTechStack = techStack
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    if (parsedTechStack.length === 0) {
+      errors.techStack = 'At least one tech stack item is required.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return NextResponse.json({ error: 'Validation failed.', details: errors }, { status: 400 });
+    }
+
+    const cleanId = String(id)
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-_]/g, '-');
+
+    // Check unique ID
+    const existing = await prisma.project.findUnique({
+      where: { id: cleanId },
+    });
+
+    if (existing) {
+      return NextResponse.json(
+        { error: `A project with slug "${cleanId}" already exists. Please choose a different ID.` },
+        { status: 400 }
+      );
+    }
+
+    const project = await prisma.project.create({
+      data: {
+        id: cleanId,
+        name: String(name).trim(),
+        category: String(category).trim(),
+        status: String(status).trim(),
+        summary: String(summary).trim(),
+        problem: String(problem).trim(),
+        solution: String(solution).trim(),
+        workDelivered: String(workDelivered).trim(),
+        techStack: parsedTechStack,
+        liveUrl: String(liveUrl).trim(),
+        feedback: String(feedback).trim(),
+        feedbackAuthor: String(feedbackAuthor).trim(),
+        metrics: String(metrics).trim(),
+      },
+    });
+
+    // Revalidate public pages
+    revalidatePath('/');
+    revalidatePath('/projects');
+
+    return NextResponse.json({ success: true, project });
+  } catch (error) {
+    console.error('[Admin Create Project Error]:', error);
+    return NextResponse.json({ error: 'Failed to create project.' }, { status: 500 });
+  }
+}

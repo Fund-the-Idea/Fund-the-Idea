@@ -1,0 +1,134 @@
+import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import { prisma } from '@/lib/prisma';
+import { getAdminSession } from '@/lib/auth';
+
+export async function PUT(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { id } = await params;
+
+    const existing = await prisma.project.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
+    }
+
+    const body = await request.json();
+    const {
+      name,
+      category,
+      status,
+      summary,
+      problem,
+      solution,
+      workDelivered,
+      techStack,
+      liveUrl,
+      feedback,
+      feedbackAuthor,
+      metrics,
+    } = body;
+
+    const errors: Record<string, string> = {};
+
+    if (!name || !String(name).trim()) errors.name = 'Project Name is required.';
+    if (!category || !String(category).trim()) errors.category = 'Category is required.';
+    if (!status || !String(status).trim()) errors.status = 'Status is required.';
+    if (!summary || !String(summary).trim()) errors.summary = 'Summary is required.';
+    if (!problem || !String(problem).trim()) errors.problem = 'Problem statement is required.';
+    if (!solution || !String(solution).trim()) errors.solution = 'Solution details are required.';
+    if (!workDelivered || !String(workDelivered).trim()) errors.workDelivered = 'Work Delivered is required.';
+    if (!liveUrl || !String(liveUrl).trim()) errors.liveUrl = 'Live URL is required.';
+    if (!feedback || !String(feedback).trim()) errors.feedback = 'Founder feedback / testimonial is required.';
+    if (!feedbackAuthor || !String(feedbackAuthor).trim()) errors.feedbackAuthor = 'Feedback Author is required.';
+    if (!metrics || !String(metrics).trim()) errors.metrics = 'Key Metrics are required.';
+
+    let parsedTechStack: string[] = [];
+    if (Array.isArray(techStack)) {
+      parsedTechStack = techStack.map((s) => String(s).trim()).filter(Boolean);
+    } else if (typeof techStack === 'string') {
+      parsedTechStack = techStack
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    if (parsedTechStack.length === 0) {
+      errors.techStack = 'At least one tech stack item is required.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return NextResponse.json({ error: 'Validation failed.', details: errors }, { status: 400 });
+    }
+
+    const updated = await prisma.project.update({
+      where: { id },
+      data: {
+        name: String(name).trim(),
+        category: String(category).trim(),
+        status: String(status).trim(),
+        summary: String(summary).trim(),
+        problem: String(problem).trim(),
+        solution: String(solution).trim(),
+        workDelivered: String(workDelivered).trim(),
+        techStack: parsedTechStack,
+        liveUrl: String(liveUrl).trim(),
+        feedback: String(feedback).trim(),
+        feedbackAuthor: String(feedbackAuthor).trim(),
+        metrics: String(metrics).trim(),
+      },
+    });
+
+    revalidatePath('/');
+    revalidatePath('/projects');
+
+    return NextResponse.json({ success: true, project: updated });
+  } catch (error) {
+    console.error('[Admin Update Project Error]:', error);
+    return NextResponse.json({ error: 'Failed to update project.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { id } = await params;
+
+    const existing = await prisma.project.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
+    }
+
+    await prisma.project.delete({
+      where: { id },
+    });
+
+    revalidatePath('/');
+    revalidatePath('/projects');
+
+    return NextResponse.json({ success: true, message: 'Project removed successfully.' });
+  } catch (error) {
+    console.error('[Admin Delete Project Error]:', error);
+    return NextResponse.json({ error: 'Failed to delete project.' }, { status: 500 });
+  }
+}

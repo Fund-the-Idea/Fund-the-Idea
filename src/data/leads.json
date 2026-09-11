@@ -8,5 +8,25 @@
     "message": "A Raise...\n\n(Test mail, please confirm whether you've received this or not.)",
     "recipientEmail": "offfice.fundtheidea@gmail.com",
     "submittedAt": "2026-09-09T16:57:38.906Z"
+  },
+  {
+    "id": "cmtx6y1gf0000zn0c25g83mte",
+    "name": "Sarah Connor",
+    "email": "sarah.connor@cyberdyne-defense.ai",
+    "phone": "+1 555-909-8821",
+    "category": "AI / DeepTech",
+    "message": "We are developing autonomous edge computing systems for distributed mesh networks with sub-millisecond failover.",
+    "recipientEmail": "offfice.fundtheidea@gmail.com",
+    "submittedAt": "2026-09-11T16:49:07.475Z"
+  },
+  {
+    "id": "cmtx6yppr0001zn0cppi1at0k",
+    "name": "Sarah Connor",
+    "email": "sarah.connor@cyberdyne-defense.ai",
+    "phone": "+1 555-909-8821",
+    "category": "AI / DeepTech",
+    "message": "We are developing autonomous edge computing systems for distributed mesh networks with sub-millisecond failover.",
+    "recipientEmail": "offfice.fundtheidea@gmail.com",
+    "submittedAt": "2026-09-11T16:49:38.918Z"
   }
 ]

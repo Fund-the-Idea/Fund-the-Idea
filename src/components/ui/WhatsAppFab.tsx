@@ -1,7 +1,16 @@
+'use client';
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { SITE_CONFIG } from '@/data/config';
 
 export const WhatsAppFab: React.FC = () => {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   return (
     <a
       href={SITE_CONFIG.links.whatsapp}

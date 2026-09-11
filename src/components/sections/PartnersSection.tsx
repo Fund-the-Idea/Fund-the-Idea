@@ -2,11 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import { Partner } from '@/types';
-import { PARTNERS } from '@/data/content';
 import { SectionIndex } from '@/components/ui/SectionIndex';
 import { Button } from '@/components/ui/Button';
 
 interface PartnersSectionProps {
+  initialPartners?: Partner[];
   onOpenPartnerModal: (partner: Partner) => void;
   onSelectCategory: (category: string) => void;
 }
@@ -21,15 +21,16 @@ const CATEGORIES = [
 ];
 
 export const PartnersSection: React.FC<PartnersSectionProps> = ({
+  initialPartners = [],
   onOpenPartnerModal,
   onSelectCategory,
 }) => {
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredPartners = useMemo(() => {
-    if (activeCategory === 'All') return PARTNERS;
-    return PARTNERS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === 'All') return initialPartners;
+    return initialPartners.filter((p) => p.category === activeCategory);
+  }, [activeCategory, initialPartners]);
 
   const handlePartnerInquiryClick = (e: React.MouseEvent) => {
     e.preventDefault();

@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { PARTNERS } from '@/data/content';
+import { getPartners } from '@/lib/data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PartnersFilterView } from '@/components/views/PartnersFilterView';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Our Partners — Fund The Idea',
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     'The vetted institutional funds, artificial intelligence labs, product engineering studios, and legal networks collaborating with Fund The Idea.',
 };
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const partners = await getPartners();
+
   return (
     <>
       <PageHeader
@@ -30,7 +32,7 @@ export default function PartnersPage() {
 
       <section style={{ padding: '80px 0', borderBottom: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <PartnersFilterView initialPartners={PARTNERS} />
+          <PartnersFilterView initialPartners={partners} />
         </div>
       </section>
 
