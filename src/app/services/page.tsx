@@ -2,8 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
-import { SERVICES } from '@/data/content';
 import { SectionIndex } from '@/components/ui/SectionIndex';
+import { CapabilitiesEditorialSection } from '@/components/sections/CapabilitiesEditorialSection';
 
 export const dynamic = 'force-static';
 
@@ -22,27 +22,7 @@ export default function ServicesPage() {
         description="Six foundational capabilities we bring together to transform early-stage concepts into scalable, fully funded businesses."
       />
 
-      <section style={{ padding: '80px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-        <div className="container">
-          <div className="services-directory">
-            {SERVICES.map((service, index) => (
-              <div key={service.id} className="service-row">
-                <div>
-                  <SectionIndex>{`0${index + 1} / CAPABILITY`}</SectionIndex>
-                  <div className="service-name">{service.name}</div>
-                </div>
-                <div className="service-summary">
-                  {service.summary}
-                </div>
-                <div className="service-deliverables-text">
-                  <strong>Key Scope & Deliverables</strong>
-                  {service.deliverables}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CapabilitiesEditorialSection />
 
       {/* SLA & Standards Section */}
       <section

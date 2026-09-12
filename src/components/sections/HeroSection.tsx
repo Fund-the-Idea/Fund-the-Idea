@@ -3,6 +3,7 @@
 import React from 'react';
 import { HERO_METRICS } from '@/data/content';
 import { Button } from '@/components/ui/Button';
+import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 
 interface HeroSectionProps {
   onSelectCategory: (category: string) => void;
@@ -57,9 +58,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory }) =>
           </div>
 
           <div className="hero-metrics-strip">
-            {HERO_METRICS.map((metric) => (
+            {HERO_METRICS.map((metric, idx) => (
               <div key={metric.label} className="metric-col">
-                <span className="metric-val">{metric.value}</span>
+                <span className="metric-val">
+                  <AnimatedCounter value={metric.value} delay={idx * 120} duration={1900} />
+                </span>
                 <span className="metric-lbl">{metric.label}</span>
               </div>
             ))}

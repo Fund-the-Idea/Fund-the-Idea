@@ -34,6 +34,8 @@ export interface ServiceItem {
   name: string;
   summary: string;
   deliverables: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ProcessStep {

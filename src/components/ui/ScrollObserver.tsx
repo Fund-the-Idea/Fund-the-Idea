@@ -23,6 +23,23 @@ export const ScrollObserver: React.FC = () => {
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
 
+    // 2. Smooth scrolling for internal anchor links without needing CSS smooth scroll on <html>
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a');
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (href && href.startsWith('#') && href.length > 1) {
+        const targetId = href.slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
     // 2. IntersectionObserver for elements entering from below the fold
     const observer = new IntersectionObserver(
       (entries) => {
@@ -114,6 +131,7 @@ export const ScrollObserver: React.FC = () => {
 
     return () => {
       window.removeEventListener('scroll', updateProgress);
+      document.removeEventListener('click', handleAnchorClick);
       clearTimeout(timer1);
       clearTimeout(timer2);
       observer.disconnect();
