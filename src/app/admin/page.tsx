@@ -1,8 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getAdminSession } from '@/lib/auth';
-import { getProjects, getPartners } from '@/lib/data';
-import { prisma } from '@/lib/prisma';
+import { getProjects, getPartners, getIdeaSubmissions } from '@/lib/data';
 import { Project, Partner, IdeaSubmission } from '@/types';
 import { AdminPortalClient } from './AdminPortalClient';
 
@@ -27,17 +26,11 @@ export default async function AdminPage() {
     const [projects, partners, ideas] = await Promise.all([
       getProjects({ includeUnpublished: true }),
       getPartners({ includeUnpublished: true }),
-      prisma.ideaSubmission.findMany({
-        orderBy: { createdAt: 'desc' },
-      }),
+      getIdeaSubmissions(),
     ]);
     initialProjects = projects;
     initialPartners = partners;
-    initialIdeas = ideas.map((i) => ({
-      ...i,
-      createdAt: i.createdAt.toISOString(),
-      updatedAt: i.updatedAt.toISOString(),
-    }));
+    initialIdeas = ideas;
   }
 
   return (

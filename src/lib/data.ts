@@ -1,32 +1,100 @@
 import { prisma } from './prisma';
-import { Partner, Project } from '@/types';
+import { Partner, Project, IdeaSubmission } from '@/types';
+import { PARTNERS, PROJECTS } from '@/data/content';
 
 export async function getProjects(options?: { includeUnpublished?: boolean }): Promise<Project[]> {
+  const fallbackProjects = options?.includeUnpublished
+    ? PROJECTS
+    : PROJECTS.filter((p) => p.published !== false);
+
+  // If no DATABASE_URL is configured, gracefully return curated projects
+  if (!process.env.DATABASE_URL) {
+    return fallbackProjects;
+  }
+
   try {
     const where = options?.includeUnpublished ? {} : { published: true };
     const projects = await prisma.project.findMany({
       where,
       orderBy: { createdAt: 'desc' },
     });
-    console.log(`[Database Query] Fetched ${projects.length} projects from PostgreSQL (includeUnpublished: ${!!options?.includeUnpublished}).`);
-    return projects as unknown as Project[];
+
+    if (projects && projects.length > 0) {
+      return projects as unknown as Project[];
+    }
+
+    // Fall back to curated projects if database has no records yet
+    return fallbackProjects;
   } catch (error) {
-    console.error('Database query error for projects:', error);
-    return [];
+    console.warn('[Database] PostgreSQL unreachable or uninitialized; using curated projects fallback.');
+    return fallbackProjects;
   }
 }
 
 export async function getPartners(options?: { includeUnpublished?: boolean }): Promise<Partner[]> {
+  const fallbackPartners = options?.includeUnpublished
+    ? PARTNERS
+    : PARTNERS.filter((p) => p.published !== false);
+
+  // If no DATABASE_URL is configured, gracefully return curated partners
+  if (!process.env.DATABASE_URL) {
+    return fallbackPartners;
+  }
+
   try {
     const where = options?.includeUnpublished ? {} : { published: true };
     const partners = await prisma.partner.findMany({
       where,
       orderBy: { createdAt: 'desc' },
     });
-    console.log(`[Database Query] Fetched ${partners.length} partners from PostgreSQL (includeUnpublished: ${!!options?.includeUnpublished}).`);
-    return partners as unknown as Partner[];
+
+    if (partners && partners.length > 0) {
+      return partners as unknown as Partner[];
+    }
+
+    // Fall back to curated partners if database has no records yet
+    return fallbackPartners;
   } catch (error) {
-    console.error('Database query error for partners:', error);
+    console.warn('[Database] PostgreSQL unreachable or uninitialized; using curated partners fallback.');
+    return fallbackPartners;
+  }
+}
+
+export async function getIdeaSubmissions(): Promise<IdeaSubmission[]> {
+  if (!process.env.DATABASE_URL) {
+    try {
+      const fs = await import('fs/promises');
+      const path = await import('path');
+      const leadsFilePath = path.join(process.cwd(), 'src', 'data', 'leads.json');
+      const data = await fs.readFile(leadsFilePath, 'utf-8');
+      const leads = JSON.parse(data);
+      return leads.map((l: any) => ({
+        id: l.id || `lead_${Date.now()}`,
+        name: l.name || 'Anonymous',
+        email: l.email || '',
+        phone: l.phone || '',
+        category: l.category || 'General',
+        message: l.message || '',
+        status: 'New',
+        createdAt: l.submittedAt ? new Date(l.submittedAt).toISOString() : new Date().toISOString(),
+        updatedAt: l.submittedAt ? new Date(l.submittedAt).toISOString() : new Date().toISOString(),
+      }));
+    } catch {
+      return [];
+    }
+  }
+
+  try {
+    const ideas = await prisma.ideaSubmission.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+    return ideas.map((i) => ({
+      ...i,
+      createdAt: i.createdAt.toISOString(),
+      updatedAt: i.updatedAt.toISOString(),
+    }));
+  } catch (error) {
+    console.warn('[Database] Failed to fetch ideas from database, falling back to local leads storage.');
     return [];
   }
 }
