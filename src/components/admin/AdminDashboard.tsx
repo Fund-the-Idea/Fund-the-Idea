@@ -272,11 +272,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           </div>
 
-          <div className="admin-topbar-status">
-            <span className="admin-status-dot" aria-hidden="true"></span>
-            <span className="admin-status-text">Supabase DB Connected</span>
-          </div>
-
           <div className="admin-topbar-actions">
             <Link href="/" target="_blank" className="btn btn-secondary btn-sm" title="Open public home page">
               Open Public Site ↗
@@ -412,9 +407,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="admin-table-card">
               <div className="admin-table-header">
                 <h3>Projects Directory ({filteredProjects.length})</h3>
-                <span className="text-muted" style={{ fontSize: '0.8125rem' }}>
-                  Managed directly in Supabase PostgreSQL
-                </span>
               </div>
 
               {filteredProjects.length === 0 ? (
@@ -535,9 +527,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="admin-table-card">
               <div className="admin-table-header">
                 <h3>Partners Directory ({filteredPartners.length})</h3>
-                <span className="text-muted" style={{ fontSize: '0.8125rem' }}>
-                  Managed directly in Supabase PostgreSQL
-                </span>
               </div>
 
               {filteredPartners.length === 0 ? (
