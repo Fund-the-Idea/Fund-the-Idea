@@ -7,6 +7,7 @@ import { TypewriterTitle } from '@/components/ui/TypewriterTitle';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { FeaturedPartnersSection } from '@/components/views/FeaturedPartnersSection';
 import { FeaturedProjectsSection } from '@/components/views/FeaturedProjectsSection';
+import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 
 // Render dynamically through database queries on every request
 export const dynamic = 'force-dynamic';
@@ -47,9 +48,11 @@ export default async function HomePage() {
             </div>
 
             <div className="hero-metrics-strip hero-fade-in-up hero-delay-3">
-              {HERO_METRICS.map((metric) => (
+              {HERO_METRICS.map((metric, idx) => (
                 <div key={metric.label} className="metric-col">
-                  <span className="metric-val">{metric.value}</span>
+                  <span className="metric-val">
+                    <AnimatedCounter value={metric.value} delay={idx * 120} duration={1900} />
+                  </span>
                   <span className="metric-lbl">{metric.label}</span>
                 </div>
               ))}

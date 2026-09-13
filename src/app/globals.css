@@ -165,7 +165,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
@@ -826,6 +825,378 @@ p.section-subheading {
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   CAPABILITIES EDITORIAL SYSTEM (SUBTRACTIVE ART-DIRECTED DESIGN)
+   ========================================================================== */
+
+.capabilities-editorial-section {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: clip;
+}
+
+.capabilities-chapters-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.capability-chapter {
+  padding: 104px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  opacity: 0.18;
+  filter: grayscale(45%) brightness(0.9);
+  transform: translateY(32px) scale(0.98);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.capability-chapter:last-child {
+  border-bottom: none;
+}
+
+.capability-chapter.is-revealed {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1);
+  transform: translateY(0) scale(1);
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+}
+
+/* 01, 03, 05: Content Left, Image Right */
+.chapter-standard .capability-content-col {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.chapter-standard .capability-media-col {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* 02, 04, 06: Image Left, Content Right */
+.chapter-reversed .capability-media-col {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.chapter-reversed .capability-content-col {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.capability-content-col {
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+}
+
+.capability-index-wrap {
+  margin-bottom: 14px;
+}
+
+.capability-index-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.capability-title {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+}
+
+.capability-description {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 28px 0;
+}
+
+.capability-deliverables-block {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.capability-deliverables-heading {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.capability-deliverables-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.capability-deliverable-item {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.capability-deliverable-item::before {
+  content: '—';
+  color: var(--border-strong);
+  font-weight: 400;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* Media Column & Aspect-Ratio Framing */
+.capability-media-col {
+  width: 100%;
+}
+
+.capability-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(20, 23, 31, 0.03);
+  transition: border-color 0.4s ease, box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capability-image-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+              opacity 0.6s ease 0.15s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.capability-image {
+  object-fit: cover;
+  transform: scale(1.08) translateZ(0);
+  filter: brightness(0.96) saturate(0.95);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
+}
+
+/* Hover Life: Gentle responsive zoom & tactile lift */
+.capability-chapter:hover .capability-image-frame {
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 44px rgba(20, 23, 31, 0.07);
+}
+
+.capability-chapter:hover .capability-image {
+  transform: scale(1.035) translateZ(0);
+  filter: brightness(1.02) saturate(1.02);
+}
+
+/* Translucent to Correct State System */
+.capability-chapter .capability-image-frame {
+  transform: translateY(20px) scale(0.98);
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.capability-chapter .capability-index-wrap {
+  transform: translateY(14px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  will-change: transform;
+}
+
+.capability-chapter .capability-title {
+  transform: translateY(14px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+  will-change: transform;
+}
+
+.capability-chapter .capability-description {
+  transform: translateY(14px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s,
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s;
+  will-change: transform;
+}
+
+.capability-chapter .capability-deliverables-block {
+  transform: translateY(14px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s,
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+  will-change: transform;
+}
+
+/* Correct State: Frame lifts, illuminates to 100%, image settles to scale 1.0, light sweeps across */
+.capability-chapter.is-revealed .capability-image-frame {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.capability-chapter.is-revealed .capability-image-frame::after {
+  transform: translateX(120%);
+  opacity: 1;
+}
+
+@keyframes subtleDrift {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.02) translate3d(0, -3px, 0);
+  }
+}
+
+.capability-chapter.is-revealed .capability-image {
+  transform: scale(1) translateZ(0);
+  filter: brightness(1) saturate(1);
+  animation: subtleDrift 9s ease-in-out infinite alternate;
+  animation-delay: 1.3s;
+}
+
+.capability-chapter.is-revealed .capability-index-wrap,
+.capability-chapter.is-revealed .capability-title,
+.capability-chapter.is-revealed .capability-description,
+.capability-chapter.is-revealed .capability-deliverables-block {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tablet: 861px - 1080px */
+@media (max-width: 1080px) and (min-width: 861px) {
+  .capability-chapter {
+    padding: 88px 0;
+  }
+  .capability-grid {
+    gap: 48px;
+  }
+  .capability-title {
+    font-size: 2.125rem;
+  }
+}
+
+/* Mobile & Portrait Tablet: <= 860px */
+@media (max-width: 860px) {
+  .capability-chapter {
+    padding: 72px 0 64px;
+  }
+
+  .capability-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* Force Mobile Order:
+     IMAGE (order 1)
+     ↓
+     CONTENT (order 2, containing NUMBER, TITLE, DESCRIPTION, DELIVERABLES)
+  */
+  .chapter-standard .capability-media-col,
+  .chapter-reversed .capability-media-col {
+    order: 1;
+    width: 100%;
+  }
+
+  .chapter-standard .capability-content-col,
+  .chapter-reversed .capability-content-col {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Mobile image sizing: ~88-94% of viewport width via container padding */
+  .capability-image-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Subtle alternating mobile entrance directions (Translucent to Correct):
+     01, 03, 05 -> subtly enters from right
+     02, 04, 06 -> subtly enters from left
+  */
+  .capability-media-col.enter-right .capability-image-frame {
+    transform: translate3d(18px, 22px, 0) scale(0.985);
+    opacity: 0.45;
+  }
+
+  .capability-media-col.enter-left .capability-image-frame {
+    transform: translate3d(-18px, 22px, 0) scale(0.985);
+    opacity: 0.45;
+  }
+
+  .capability-chapter.is-revealed .capability-media-col.enter-right .capability-image-frame,
+  .capability-chapter.is-revealed .capability-media-col.enter-left .capability-image-frame {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+
+  .capability-title {
+    font-size: 1.85rem;
+    margin-bottom: 14px;
+  }
+
+  .capability-description {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+
+  .capability-deliverables-block {
+    margin-top: 4px;
+    padding-top: 20px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .capability-chapter .capability-image-frame,
+  .capability-chapter .capability-index-wrap,
+  .capability-chapter .capability-title,
+  .capability-chapter .capability-description,
+  .capability-chapter .capability-deliverables-block,
+  .capability-chapter.is-revealed .capability-media-col.enter-right .capability-image-frame,
+  .capability-chapter.is-revealed .capability-media-col.enter-left .capability-image-frame {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .capability-image {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Process Section */
