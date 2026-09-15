@@ -10,6 +10,29 @@ interface ContactFormProps {
   onSuccessSubmit: (lead: LeadFormData, whatsappUrl: string, mailtoUrl: string) => void;
 }
 
+const CATEGORIES = [
+  { id: 'Idea Support', label: 'Submit Concept', icon: 'idea' },
+  { id: 'Investment', label: 'Investor Syndicate', icon: 'capital' },
+  { id: 'Development', label: 'Studio & Engineering', icon: 'code' },
+  { id: 'Mentorship', label: 'Sector Advisory', icon: 'mentor' },
+  { id: 'Marketing', label: 'Growth & GTM', icon: 'growth' },
+  { id: 'Other', label: 'General Inquiry', icon: 'other' },
+];
+
+const STAGES = [
+  'Concept / Whitepaper',
+  'Technical Architecture',
+  'Working Prototype',
+  'Early Revenue Traction',
+];
+
+const NEEDS = [
+  'Pre-Seed / Seed Capital',
+  'Dedicated Engineering Studio',
+  'Operator Mentorship',
+  'Customer Acquisition & GTM',
+];
+
 export const ContactForm: React.FC<ContactFormProps> = ({
   initialCategory = 'Idea Support',
   onSuccessSubmit,
@@ -19,6 +42,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     phone: '',
     email: '',
     category: initialCategory,
+    conceptStage: 'Concept / Whitepaper',
+    primaryNeed: 'Pre-Seed / Seed Capital',
     message: '',
   });
 
@@ -31,36 +56,54 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
   }, [initialCategory]);
 
-  const getDynamicContext = (category: string) => {
-    if (category === 'Investment') {
-      return {
-        label: 'Investment Thesis & Allocation Criteria *',
-        placeholder:
-          'Describe your syndicate/fund thesis, typical check size ($50K–$1.5M), vertical preferences, and how you want to co-invest...',
-      };
+  const renderIcon = (type: string) => {
+    switch (type) {
+      case 'idea':
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z" />
+          </svg>
+        );
+      case 'capital':
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v12M15 9.5a3 3 0 0 0-3-2.5H10a2.5 2.5 0 0 0 0 5h4a2.5 2.5 0 0 1 0 5H9a3 3 0 0 1-3-2.5" />
+          </svg>
+        );
+      case 'code':
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        );
+      case 'mentor':
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        );
+      case 'growth':
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+        );
+      default:
+        return (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        );
     }
-    if (category === 'Partnership' || category === 'Development') {
-      return {
-        label: 'Organization Profile & Collaboration Scope *',
-        placeholder:
-          'Describe your studio, engineering team size, technical stack or agency capabilities, and how you wish to collaborate with Fund The Idea...',
-      };
-    }
-    if (category === 'Mentorship') {
-      return {
-        label: 'Advisory Expertise & Sector Background *',
-        placeholder:
-          'Describe your founder/operating background, domain expertise, and the stage of ventures you want to mentor...',
-      };
-    }
-    return {
-      label: 'Project Overview & What You Seek *',
-      placeholder:
-        'Explain the problem you solve, your solution, current stage, and the support you need...',
-    };
   };
-
-  const context = getDynamicContext(formData.category);
 
   const validate = (): boolean => {
     const newErrors: Record<string, string> = {};
@@ -79,7 +122,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = 'Please describe your requirement';
+      newErrors.message = 'Please provide details about your inquiry';
     }
 
     setErrors(newErrors);
@@ -98,14 +141,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     };
 
     try {
-      // 1. Post to backend API for email dispatch & storage
       await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(leadData),
       });
 
-      // 2. Client-side storage backup
       const stored = JSON.parse(localStorage.getItem('fti_leads') || '[]');
       stored.push(leadData);
       localStorage.setItem('fti_leads', JSON.stringify(stored));
@@ -115,14 +156,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       setIsSubmitting(false);
     }
 
+    const stageNote = formData.conceptStage ? `Stage: ${formData.conceptStage}\nNeed: ${formData.primaryNeed}\n` : '';
     const waText = encodeURIComponent(
-      `*NEW INQUIRY — FUND THE IDEA*\nName: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nCategory: ${leadData.category}\nDetails:\n${leadData.message}`
+      `*NEW INQUIRY — FUND THE IDEA*\nName: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nCategory: ${leadData.category}\n${stageNote}Details:\n${leadData.message}`
     );
     const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`;
 
     const emailSubj = encodeURIComponent(`Inquiry: [${leadData.category}] ${leadData.name}`);
     const emailBody = encodeURIComponent(
-      `Full Name: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nCategory: ${leadData.category}\n\nOverview:\n${leadData.message}\n`
+      `Full Name: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nCategory: ${leadData.category}\n${stageNote}\nOverview:\n${leadData.message}\n`
     );
     const mailtoUrl = `mailto:${SITE_CONFIG.adminEmail}?subject=${emailSubj}&body=${emailBody}`;
 
@@ -134,6 +176,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       phone: '',
       email: '',
       category: initialCategory,
+      conceptStage: 'Concept / Whitepaper',
+      primaryNeed: 'Pre-Seed / Seed Capital',
       message: '',
     });
     setErrors({});
@@ -141,16 +185,89 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   return (
     <form id="contactForm" noValidate onSubmit={handleSubmit}>
+      {/* 1. Category Selector Chips (No Emojis) */}
+      <div style={{ marginBottom: '18px' }}>
+        <label className="form-label" style={{ marginBottom: '8px' }}>
+          Select Inquiry Type
+        </label>
+        <div className="chip-group" role="radiogroup" aria-label="Inquiry Category">
+          {CATEGORIES.map((cat) => {
+            const isSelected = formData.category === cat.id;
+            return (
+              <button
+                type="button"
+                key={cat.id}
+                role="radio"
+                aria-checked={isSelected}
+                className={`selector-chip ${isSelected ? 'active' : ''}`}
+                onClick={() => setFormData({ ...formData, category: cat.id })}
+              >
+                {renderIcon(cat.icon)}
+                <span>{cat.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Extra Concept Selector Chips if Idea Support */}
+      {formData.category === 'Idea Support' && (
+        <div style={{ padding: '16px', background: 'var(--bg-canvas)', borderRadius: 'var(--radius-sm)', marginBottom: '20px', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ marginBottom: '14px' }}>
+            <label className="form-label" style={{ fontSize: '0.8125rem' }}>
+              Current Project Maturity
+            </label>
+            <div className="chip-group" style={{ margin: '6px 0 0 0' }}>
+              {STAGES.map((stg) => {
+                const isSelected = formData.conceptStage === stg;
+                return (
+                  <button
+                    type="button"
+                    key={stg}
+                    className={`selector-chip ${isSelected ? 'active' : ''}`}
+                    onClick={() => setFormData({ ...formData, conceptStage: stg })}
+                  >
+                    <span>{stg}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <label className="form-label" style={{ fontSize: '0.8125rem' }}>
+              Primary Partnership Requirement
+            </label>
+            <div className="chip-group" style={{ margin: '6px 0 0 0' }}>
+              {NEEDS.map((nd) => {
+                const isSelected = formData.primaryNeed === nd;
+                return (
+                  <button
+                    type="button"
+                    key={nd}
+                    className={`selector-chip ${isSelected ? 'active' : ''}`}
+                    onClick={() => setFormData({ ...formData, primaryNeed: nd })}
+                  >
+                    <span>{nd}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. Standard Inputs */}
       <div className="form-grid-2">
         <div className="form-row">
           <label className="form-label" htmlFor="leadName">
-            Your Name *
+            Your Full Name *
           </label>
           <input
             type="text"
             id="leadName"
             className={`form-input ${errors.name ? 'error' : ''}`}
-            placeholder="Sarah Jenkins"
+            placeholder="Alex Mercer"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             aria-invalid={!!errors.name}
@@ -182,15 +299,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           )}
         </div>
 
-        <div className="form-row">
+        <div className="form-row span-2">
           <label className="form-label" htmlFor="leadEmail">
-            Email Address *
+            Work Email Address *
           </label>
           <input
             type="email"
             id="leadEmail"
             className={`form-input ${errors.email ? 'error' : ''}`}
-            placeholder="sarah@example.com"
+            placeholder="alex@venture.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             aria-invalid={!!errors.email}
@@ -202,35 +319,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           )}
         </div>
 
-        <div className="form-row">
-          <label className="form-label" htmlFor="leadCategory">
-            Inquiry Type
-          </label>
-          <select
-            id="leadCategory"
-            className="form-select"
-            value={formData.category}
-            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-          >
-            <option value="Idea Support">Idea Support (Looking for Capital & Development)</option>
-            <option value="Investment">Investment (Angel / Syndicate Allocator)</option>
-            <option value="Development">Development (Studio / Engineering Partner)</option>
-            <option value="Marketing">Marketing & Growth</option>
-            <option value="Partnership">Strategic Partnership</option>
-            <option value="Mentorship">Advisory / Mentorship</option>
-            <option value="Other">Other Inquiry</option>
-          </select>
-        </div>
-
         <div className="form-row span-2">
           <label className="form-label" htmlFor="leadMessage">
-            {context.label}
+            {formData.category === 'Idea Support'
+              ? 'Concept Briefing & Target Problem *'
+              : 'Inquiry Overview & Details *'}
           </label>
           <textarea
             id="leadMessage"
             className={`form-textarea ${errors.message ? 'error' : ''}`}
-            rows={5}
-            placeholder={context.placeholder}
+            rows={4}
+            placeholder={
+              formData.category === 'Idea Support'
+                ? 'Describe the problem you are solving, your envisioned solution, target users, and what milestones you intend to reach with our capital and development team...'
+                : 'Explain your syndicate thesis, studio development capacity, or advisory background...'
+            }
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             aria-invalid={!!errors.message}
@@ -243,38 +346,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '16px',
-          marginTop: '8px',
-        }}
-      >
+      <div className="form-submit-row" style={{ marginTop: '20px' }}>
         <Button
           type="submit"
           variant="primary"
+          size="md"
           disabled={isSubmitting}
-          style={{ padding: '12px 28px', fontSize: '0.9375rem', opacity: isSubmitting ? 0.7 : 1 }}
+          style={{ width: '100%', justifyContent: 'center' }}
         >
-          {isSubmitting ? 'Routing Inquiry...' : 'Submit Inquiry'}
+          {isSubmitting ? 'Submitting Confidential Briefing...' : 'Submit Confidential Briefing \u2192'}
         </Button>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontSize: '0.8125rem',
-            color: 'var(--text-muted)',
-          }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-          <span>100% Confidential. Your IP remains yours.</span>
-        </div>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>Protected under strict mutual non-disclosure &middot; 48-hour review SLA</span>
       </div>
     </form>
   );

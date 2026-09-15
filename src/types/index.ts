@@ -27,6 +27,8 @@ export interface Project {
   feedbackAuthor: string;
   metrics: string;
   published?: boolean;
+  imageUrl?: string;
+  highlightMetric?: { value: string; label: string };
 }
 
 export interface ServiceItem {
@@ -61,6 +63,8 @@ export interface LeadFormData {
   email: string;
   category: string;
   message: string;
+  conceptStage?: string;
+  primaryNeed?: string;
   submittedAt?: string;
 }
 
@@ -71,8 +75,11 @@ export interface IdeaSubmission {
   phone: string;
   category: string;
   message: string;
+  conceptStage?: string;
+  primaryNeed?: string;
   status: 'New' | 'Reviewed' | string;
   createdAt: string | Date;
   updatedAt?: string | Date;
 }
+
 

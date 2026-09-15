@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#101826"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151E2E"/>
+      <stop offset="100%" stop-color="#111724"/>
+    </linearGradient>
+    <linearGradient id="blueGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F52BA"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- Top App Navigation Bar -->
+  <rect x="24" y="20" width="1152" height="54" rx="8" fill="#151E2E" stroke="#222F45" stroke-width="1"/>
+  <circle cx="48" cy="47" r="5" fill="#EF4444"/>
+  <circle cx="64" cy="47" r="5" fill="#F59E0B"/>
+  <circle cx="80" cy="47" r="5" fill="#10B981"/>
+
+  <!-- Brand Title -->
+  <text x="110" y="52" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" letter-spacing="0.5">KitePay Treasury</text>
+  <rect x="240" y="38" width="62" height="18" rx="4" fill="rgba(15, 82, 186, 0.25)" stroke="#0F52BA" stroke-width="1"/>
+  <text x="271" y="51" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" text-anchor="middle">FinTech</text>
+
+  <!-- Nav Tabs -->
+  <text x="340" y="52" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600">Global Ledger</text>
+  <rect x="340" y="68" width="85" height="2" fill="#3B82F6"/>
+  <text x="450" y="52" fill="#94A3B8" font-family="sans-serif" font-size="13">Liquidity Pools</text>
+  <text x="560" y="52" fill="#94A3B8" font-family="sans-serif" font-size="13">FX Hedging</text>
+  <text x="660" y="52" fill="#94A3B8" font-family="sans-serif" font-size="13">Banking Rails</text>
+
+  <!-- System Health Tag -->
+  <circle cx="1060" cy="47" r="4" fill="#10B981"/>
+  <text x="1075" y="51" fill="#10B981" font-family="sans-serif" font-size="12" font-weight="600">Multi-Rail Live</text>
+
+  <!-- Left Column: Metrics & Currency Vaults -->
+  <g transform="translate(24, 90)">
+    <!-- Total Volume Card -->
+    <rect width="320" height="135" rx="8" fill="url(#cardGrad)" stroke="#222F45" stroke-width="1"/>
+    <text x="20" y="32" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">30-DAY SETTLED VOLUME</text>
+    <text x="20" y="74" fill="#FFFFFF" font-family="sans-serif" font-size="32" font-weight="700">$38,420,000</text>
+    <rect x="20" y="92" width="76" height="22" rx="4" fill="rgba(16, 185, 129, 0.15)"/>
+    <text x="58" y="107" fill="#10B981" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">+28.4% MoM</text>
+    <text x="105" y="107" fill="#64748B" font-family="sans-serif" font-size="11">Avg latency: 12m 40s</text>
+
+    <!-- Currency Vaults -->
+    <rect y="150" width="320" height="400" rx="8" fill="url(#cardGrad)" stroke="#222F45" stroke-width="1"/>
+    <text x="20" y="180" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">Multi-Currency Pools</text>
+    
+    <!-- USD Pool -->
+    <g transform="translate(20, 205)">
+      <rect width="280" height="65" rx="6" fill="#192336" stroke="#28374F" stroke-width="1"/>
+      <circle cx="28" cy="32" r="14" fill="#0F52BA"/>
+      <text x="28" y="37" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">$</text>
+      <text x="55" y="27" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600">USD Liquidity Core</text>
+      <text x="55" y="46" fill="#64748B" font-family="sans-serif" font-size="11">FedNow + ACH Rail</text>
+      <text x="265" y="37" fill="#10B981" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="end">$21.4M</text>
+    </g>
+
+    <!-- EUR Pool -->
+    <g transform="translate(20, 285)">
+      <rect width="280" height="65" rx="6" fill="#192336" stroke="#28374F" stroke-width="1"/>
+      <circle cx="28" cy="32" r="14" fill="#1E40AF"/>
+      <text x="28" y="37" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">€</text>
+      <text x="55" y="27" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600">EUR SEPA Instant</text>
+      <text x="55" y="46" fill="#64748B" font-family="sans-serif" font-size="11">Target2 Settlement</text>
+      <text x="265" y="37" fill="#60A5FA" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="end">€11.8M</text>
+    </g>
+
+    <!-- SGD Pool -->
+    <g transform="translate(20, 365)">
+      <rect width="280" height="65" rx="6" fill="#192336" stroke="#28374F" stroke-width="1"/>
+      <circle cx="28" cy="32" r="14" fill="#0D9488"/>
+      <text x="28" y="37" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">S$</text>
+      <text x="55" y="27" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600">SGD Fast Rail</text>
+      <text x="55" y="46" fill="#64748B" font-family="sans-serif" font-size="11">MAS Direct Access</text>
+      <text x="265" y="37" fill="#2DD4BF" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="end">S$5.2M</text>
+    </g>
+
+    <!-- Compliance Shield -->
+    <g transform="translate(20, 450)">
+      <rect width="280" height="70" rx="6" fill="rgba(15, 82, 186, 0.1)" stroke="rgba(15, 82, 186, 0.3)" stroke-width="1"/>
+      <text x="20" y="30" fill="#93C5FD" font-family="sans-serif" font-size="12" font-weight="600">Guaranteed Spot FX Rates</text>
+      <text x="20" y="50" fill="#64748B" font-family="sans-serif" font-size="11">SOC-1 Type II · SOC-2 · AML / KYB Verified</text>
+    </g>
+  </g>
+
+  <!-- Right Section: Global Routing Map & Live Settlement Ledger -->
+  <g transform="translate(364, 90)">
+    <!-- Rail Routing Map Card -->
+    <rect width="812" height="280" rx="8" fill="url(#cardGrad)" stroke="#222F45" stroke-width="1"/>
+    <text x="24" y="32" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Autonomous Liquidity Routing &amp; Real-Time FX Bridge</text>
+    <text x="24" y="52" fill="#64748B" font-family="sans-serif" font-size="12">Dynamic spread optimization across banking corridors</text>
+
+    <!-- Global Map Topology Graphic -->
+    <g transform="translate(30, 70)">
+      <!-- World Grid Lines -->
+      <line x1="0" y1="50" x2="750" y2="50" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4"/>
+      <line x1="0" y1="110" x2="750" y2="110" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4"/>
+      <line x1="0" y1="170" x2="750" y2="170" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4"/>
+
+      <!-- Connecting Arcs -->
+      <path d="M 120 100 Q 250 20 380 90" fill="none" stroke="url(#blueGlow)" stroke-width="2.5"/>
+      <path d="M 380 90 Q 520 30 640 120" fill="none" stroke="url(#cyanGlow)" stroke-width="2.5"/>
+      <path d="M 120 100 Q 380 180 640 120" fill="none" stroke="rgba(59, 130, 246, 0.3)" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+      <!-- Node: New York -->
+      <circle cx="120" cy="100" r="10" fill="#0F52BA" opacity="0.3"/>
+      <circle cx="120" cy="100" r="5" fill="#3B82F6"/>
+      <text x="120" y="125" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">New York</text>
+      <text x="120" y="138" fill="#64748B" font-family="sans-serif" font-size="9" text-anchor="middle">FEDWIRE / ACH</text>
+
+      <!-- Node: London -->
+      <circle cx="380" cy="90" r="12" fill="#06B6D4" opacity="0.3"/>
+      <circle cx="380" cy="90" r="6" fill="#22D3EE"/>
+      <text x="380" y="115" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">London Hub</text>
+      <text x="380" y="128" fill="#64748B" font-family="sans-serif" font-size="9" text-anchor="middle">CHAPS / FPS</text>
+
+      <!-- Node: Singapore -->
+      <circle cx="640" cy="120" r="10" fill="#10B981" opacity="0.3"/>
+      <circle cx="640" cy="120" r="5" fill="#34D399"/>
+      <text x="640" y="145" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">Singapore</text>
+      <text x="640" y="158" fill="#64748B" font-family="sans-serif" font-size="9" text-anchor="middle">FAST / MEPS</text>
+    </g>
+
+    <!-- Live Transaction Stream Table -->
+    <rect y="295" width="812" height="240" rx="8" fill="url(#cardGrad)" stroke="#222F45" stroke-width="1"/>
+    <text x="24" y="325" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">Live Settlement Transactions</text>
+
+    <!-- Table Header -->
+    <text x="24" y="352" fill="#64748B" font-family="sans-serif" font-size="10" font-weight="600">TRANSACTION</text>
+    <text x="210" y="352" fill="#64748B" font-family="sans-serif" font-size="10" font-weight="600">CORRIDOR</text>
+    <text x="380" y="352" fill="#64748B" font-family="sans-serif" font-size="10" font-weight="600">VOLUME</text>
+    <text x="530" y="352" fill="#64748B" font-family="sans-serif" font-size="10" font-weight="600">EFFECTIVE RATE</text>
+    <text x="710" y="352" fill="#64748B" font-family="sans-serif" font-size="10" font-weight="600">STATUS</text>
+
+    <line x1="20" y1="362" x2="790" y2="362" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Row 1 -->
+    <text x="24" y="388" fill="#93C5FD" font-family="monospace" font-size="11">TX-9481-FTI</text>
+    <text x="210" y="388" fill="#E2E8F0" font-family="sans-serif" font-size="12">USD → EUR (Instant)</text>
+    <text x="380" y="388" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">$1,450,000.00</text>
+    <text x="530" y="388" fill="#94A3B8" font-family="sans-serif" font-size="12">1.0842 EUR/USD</text>
+    <rect x="705" y="373" width="70" height="20" rx="4" fill="rgba(16, 185, 129, 0.15)"/>
+    <text x="740" y="387" fill="#10B981" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">SETTLED</text>
+
+    <!-- Row 2 -->
+    <text x="24" y="425" fill="#93C5FD" font-family="monospace" font-size="11">TX-9480-FTI</text>
+    <text x="210" y="425" fill="#E2E8F0" font-family="sans-serif" font-size="12">USD → SGD (Direct)</text>
+    <text x="380" y="425" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">$820,000.00</text>
+    <text x="530" y="425" fill="#94A3B8" font-family="sans-serif" font-size="12">1.3415 SGD/USD</text>
+    <rect x="705" y="410" width="70" height="20" rx="4" fill="rgba(16, 185, 129, 0.15)"/>
+    <text x="740" y="424" fill="#10B981" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">SETTLED</text>
+
+    <!-- Row 3 -->
+    <text x="24" y="462" fill="#93C5FD" font-family="monospace" font-size="11">TX-9479-FTI</text>
+    <text x="210" y="462" fill="#E2E8F0" font-family="sans-serif" font-size="12">EUR → GBP (SEPA)</text>
+    <text x="380" y="462" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">€640,000.00</text>
+    <text x="530" y="462" fill="#94A3B8" font-family="sans-serif" font-size="12">0.8540 GBP/EUR</text>
+    <rect x="705" y="447" width="70" height="20" rx="4" fill="rgba(16, 185, 129, 0.15)"/>
+    <text x="740" y="461" fill="#10B981" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">SETTLED</text>
+
+    <!-- Row 4 -->
+    <text x="24" y="499" fill="#93C5FD" font-family="monospace" font-size="11">TX-9478-FTI</text>
+    <text x="210" y="499" fill="#E2E8F0" font-family="sans-serif" font-size="12">USD → JPY (Hedging)</text>
+    <text x="380" y="499" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">$2,100,000.00</text>
+    <text x="530" y="499" fill="#94A3B8" font-family="sans-serif" font-size="12">154.20 JPY/USD</text>
+    <rect x="705" y="484" width="70" height="20" rx="4" fill="rgba(59, 130, 246, 0.15)"/>
+    <text x="740" y="498" fill="#60A5FA" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">ROUTING</text>
+  </g>
+</svg>

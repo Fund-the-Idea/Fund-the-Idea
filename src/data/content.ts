@@ -233,6 +233,8 @@ export const PROJECTS: Project[] = [
       'Fund The Idea took our raw agent pipeline thesis and paired us with capital and engineers within two weeks. We went from a slide deck to $40k MRR in four months.',
     feedbackAuthor: 'Elena Vance, Co-Founder & CTO',
     metrics: '84% reduction in incident triage latency; $1.2M seed round raised',
+    imageUrl: '/api/project-image?id=omniflow',
+    highlightMetric: { value: '+$1.2M', label: 'Seed Round Closed' },
     published: true,
   },
   {
@@ -254,6 +256,8 @@ export const PROJECTS: Project[] = [
       'The studio partner built our clinical-grade infrastructure with rigorous compliance out of the box, saving us at least nine months of technical runway.',
     feedbackAuthor: 'Dr. Aris Thorne, Founder & Chief Medical Officer',
     metrics: '32,000+ active patients monitored; 99.4% adherence rate',
+    imageUrl: '/api/project-image?id=pulsesync',
+    highlightMetric: { value: '32,000+', label: 'Patients Monitored' },
     published: true,
   },
   {
@@ -275,6 +279,8 @@ export const PROJECTS: Project[] = [
       'Fund The Idea connected us with the right energy infrastructure angels who opened doors to commercial pilots on day one.',
     feedbackAuthor: 'Marcus Chen, Founder & CEO',
     metrics: '22% average reduction in peak electrical utility costs; 14 MW managed',
+    imageUrl: '/api/project-image?id=verdegrid',
+    highlightMetric: { value: '14 MW', label: 'Battery Capacity' },
     published: true,
   },
   {
@@ -296,6 +302,8 @@ export const PROJECTS: Project[] = [
       'The speed of execution was unmatched. The development partners understood financial ledger immutability and banking compliance from the first sprint.',
     feedbackAuthor: 'Sofia Rostova, Head of Product',
     metrics: '$38M+ processed monthly; sub-15-minute global settlement',
+    imageUrl: '/images/projects/kitepay.svg',
+    highlightMetric: { value: '$38M+', label: 'Monthly Liquidity' },
     published: true,
   },
 ];
