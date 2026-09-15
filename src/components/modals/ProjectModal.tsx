@@ -56,7 +56,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-dialog">
+      <div className="modal-dialog" style={{ maxWidth: '780px' }}>
         <button
           ref={closeBtnRef}
           className="modal-close-btn"
@@ -69,12 +69,44 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         </button>
 
         <div className="modal-inner">
-          <h2 id="projectModalTitle" className="modal-title">
+          {/* Visual Hero Banner */}
+          {project.imageUrl && (
+            <div className="project-modal-hero-container">
+              <img
+                src={project.imageUrl}
+                alt={`${project.name} preview`}
+                className="project-modal-hero-img"
+              />
+            </div>
+          )}
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
+            <span className="modal-meta-label" style={{ margin: 0 }}>
+              {project.category} &middot; {project.status}
+            </span>
+            {project.highlightMetric && (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '3px 8px',
+                  background: 'var(--bg-subtle)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: 'var(--brand-primary)',
+                }}
+              >
+                {project.highlightMetric.value} {project.highlightMetric.label}
+              </span>
+            )}
+          </div>
+
+          <h2 id="projectModalTitle" className="modal-title" style={{ fontSize: '1.65rem' }}>
             {project.name}
           </h2>
-          <span className="modal-meta-label">
-            {project.category} &middot; {project.status}
-          </span>
+
           <p className="modal-lead-desc">{project.summary}</p>
 
           <div className="modal-split-data">
@@ -98,7 +130,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 marginBottom: '6px',
               }}
             >
-              Delivered Scope
+              Delivered Scope & Architecture
             </h4>
             <p
               style={{
@@ -121,18 +153,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
           <div
             style={{
-              padding: '14px',
+              padding: '16px',
               background: 'var(--bg-canvas)',
-              borderLeft: '2px solid var(--border-strong)',
+              borderLeft: '3px solid var(--brand-primary)',
+              borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
               marginBottom: '24px',
             }}
           >
             <p
               style={{
-                fontSize: '0.875rem',
+                fontSize: '0.9rem',
                 fontStyle: 'italic',
                 color: 'var(--text-secondary)',
-                marginBottom: '4px',
+                marginBottom: '6px',
+                lineHeight: 1.5,
               }}
             >
               &ldquo;{project.feedback}&rdquo;
@@ -158,10 +192,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               rel="noopener noreferrer"
               className="btn btn-secondary btn-sm"
             >
-              Deployment Link
+              Deployment Link &rarr;
             </a>
             <Button variant="primary" size="sm" onClick={handleSubmitIdeaClick}>
-              Submit Your Idea
+              Submit Similar Concept
             </Button>
           </div>
         </div>

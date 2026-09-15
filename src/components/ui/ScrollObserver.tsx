@@ -57,6 +57,8 @@ export const ScrollObserver: React.FC = () => {
       }
     );
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const primeOrReveal = (el: HTMLElement, staggerIndex: number = 0) => {
       if (el.classList.contains('is-revealed')) return;
 
@@ -66,9 +68,16 @@ export const ScrollObserver: React.FC = () => {
       el.classList.add('scroll-reveal-item');
       el.setAttribute('data-stagger', (staggerIndex % 6).toString());
 
-      if (isAlreadyOnScreen) {
-        // Already visible on screen — reveal immediately so it NEVER disappears
+      if (prefersReducedMotion) {
         el.classList.add('is-revealed');
+        return;
+      }
+
+      if (isAlreadyOnScreen) {
+        // Sequenced spring entrance so user visibly sees elements come alive on page load
+        setTimeout(() => {
+          el.classList.add('is-revealed');
+        }, 60 + (staggerIndex % 6) * 80);
       } else {
         // Below the fold — observe and animate IN when user scrolls to it
         observer.observe(el);

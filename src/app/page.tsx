@@ -8,6 +8,7 @@ import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { FeaturedPartnersSection } from '@/components/views/FeaturedPartnersSection';
 import { FeaturedProjectsSection } from '@/components/views/FeaturedProjectsSection';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
+import { VentureHeroCanvas } from '@/components/ui/VentureHeroCanvas';
 
 // Render dynamically through database queries on every request
 export const dynamic = 'force-dynamic';
@@ -18,44 +19,50 @@ export default async function HomePage() {
     getProjects(),
   ]);
   const featuredPartners = allPartners.slice(0, 3);
-  const featuredProjects = allProjects.slice(0, 2);
+  const featuredProjects = allProjects.slice(0, 4);
 
   return (
     <>
       {/* ========================================================================
-           HERO SECTION
+           HERO SECTION WITH 3D INTERACTIVE VENTURE CONSTELLATION
            ======================================================================== */}
       <section className="hero-section" id="home">
         <div className="container">
-          <div className="hero-container">
-            <TypewriterTitle text="Connecting ideas with capital, developers, and advisors." />
-            <p className="hero-description hero-fade-in-up hero-delay-1">
-              If you have a strong concept but lack money, a development team, or marketing support, Fund
-              The Idea helps connect your idea with the right partners. If you have capital or engineering
-              capacity, we bring you vetted opportunities ready to build.
-            </p>
+          <div className="hero-split-grid">
+            <div className="hero-container">
+              <TypewriterTitle text="Connecting ideas with capital, developers, and advisors." />
+              <p className="hero-description hero-fade-in-up hero-delay-1">
+                If you have a strong concept but lack money, a development team, or marketing support, Fund
+                The Idea helps connect your idea with the right partners. If you have capital or engineering
+                capacity, we bring you vetted opportunities ready to build.
+              </p>
 
-            <div className="hero-cta-group hero-fade-in-up hero-delay-2">
-              <Link href="/contact?type=idea" className="btn btn-primary">
-                Submit an Idea
-              </Link>
-              <Link href="/projects" className="text-link">
-                Explore Funded Projects &rarr;
-              </Link>
-              <Link href="/contact?type=investor" className="btn btn-secondary">
-                Investor Inquiries
-              </Link>
+              <div className="hero-cta-group hero-fade-in-up hero-delay-2">
+                <Link href="/contact?type=idea" className="btn btn-primary">
+                  Submit an Idea
+                </Link>
+                <Link href="/projects" className="text-link">
+                  Explore Funded Projects &rarr;
+                </Link>
+                <Link href="/contact?type=investor" className="btn btn-secondary">
+                  Investor Inquiries
+                </Link>
+              </div>
+
+              <div className="hero-metrics-strip hero-fade-in-up hero-delay-3">
+                {HERO_METRICS.map((metric, idx) => (
+                  <div key={metric.label} className="metric-col">
+                    <span className="metric-val">
+                      <AnimatedCounter value={metric.value} delay={idx * 120} duration={1900} />
+                    </span>
+                    <span className="metric-lbl">{metric.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="hero-metrics-strip hero-fade-in-up hero-delay-3">
-              {HERO_METRICS.map((metric, idx) => (
-                <div key={metric.label} className="metric-col">
-                  <span className="metric-val">
-                    <AnimatedCounter value={metric.value} delay={idx * 120} duration={1900} />
-                  </span>
-                  <span className="metric-lbl">{metric.label}</span>
-                </div>
-              ))}
+            <div className="hero-visual-col hero-fade-in-up hero-delay-2">
+              <VentureHeroCanvas />
             </div>
           </div>
         </div>

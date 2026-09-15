@@ -2,6 +2,7 @@ import { prisma } from './prisma';
 import { PARTNERS, PROJECTS } from '../data/content';
 
 export async function seedDatabaseIfEmpty() {
+  if (!process.env.DATABASE_URL) return;
   try {
     const partnerCount = await prisma.partner.count();
     if (partnerCount === 0) {
