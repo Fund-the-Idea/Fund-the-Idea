@@ -56,31 +56,40 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
   }, [initialCategory]);
 
-  const renderIcon = (type: string) => {
+  const renderIcon = (type: string, isSelected: boolean) => {
+    const iconStyle: React.CSSProperties = {
+      width: 15,
+      height: 15,
+      minWidth: 15,
+      minHeight: 15,
+      flexShrink: 0,
+      stroke: isSelected ? '#FFFFFF' : 'currentColor',
+    };
+
     switch (type) {
       case 'idea':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z" />
           </svg>
         );
       case 'capital':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <circle cx="12" cy="12" r="10" />
             <path d="M12 6v12M15 9.5a3 3 0 0 0-3-2.5H10a2.5 2.5 0 0 0 0 5h4a2.5 2.5 0 0 1 0 5H9a3 3 0 0 1-3-2.5" />
           </svg>
         );
       case 'code':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
           </svg>
         );
       case 'mentor':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
             <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -89,14 +98,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         );
       case 'growth':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
             <polyline points="17 6 23 6 23 12" />
           </svg>
         );
       default:
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="16" x2="12" y2="12" />
             <line x1="12" y1="8" x2="12.01" y2="8" />
@@ -185,12 +194,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   return (
     <form id="contactForm" noValidate onSubmit={handleSubmit}>
-      {/* 1. Category Selector Chips (No Emojis) */}
-      <div style={{ marginBottom: '18px' }}>
-        <label className="form-label" style={{ marginBottom: '8px' }}>
+      {/* 1. Category Selector Chips (No Emojis, Bulletproof Styling) */}
+      <div style={{ marginBottom: '22px' }}>
+        <label className="form-label" style={{ marginBottom: '10px', display: 'block' }}>
           Select Inquiry Type
         </label>
-        <div className="chip-group" role="radiogroup" aria-label="Inquiry Category">
+        <div
+          className="chip-group"
+          role="radiogroup"
+          aria-label="Inquiry Category"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '6px 0 0 0' }}
+        >
           {CATEGORIES.map((cat) => {
             const isSelected = formData.category === cat.id;
             return (
@@ -200,9 +214,29 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 role="radio"
                 aria-checked={isSelected}
                 className={`selector-chip ${isSelected ? 'active' : ''}`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 14px',
+                  borderRadius: '4px',
+                  border: isSelected
+                    ? '1px solid var(--brand-primary, #0F52BA)'
+                    : '1px solid var(--border-subtle, #E5E2DA)',
+                  backgroundColor: isSelected
+                    ? 'var(--brand-primary, #0F52BA)'
+                    : 'var(--bg-surface, #FFFFFF)',
+                  color: isSelected ? '#FFFFFF' : 'var(--text-secondary, #4A5160)',
+                  fontSize: '0.8125rem',
+                  fontWeight: isSelected ? 600 : 500,
+                  cursor: 'pointer',
+                  outline: 'none',
+                  boxShadow: isSelected ? '0 2px 8px rgba(15, 82, 186, 0.28)' : 'none',
+                  transition: 'all 0.16s ease',
+                }}
                 onClick={() => setFormData({ ...formData, category: cat.id })}
               >
-                {renderIcon(cat.icon)}
+                {renderIcon(cat.icon, isSelected)}
                 <span>{cat.label}</span>
               </button>
             );
@@ -212,12 +246,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
       {/* 2. Extra Concept Selector Chips if Idea Support */}
       {formData.category === 'Idea Support' && (
-        <div style={{ padding: '16px', background: 'var(--bg-canvas)', borderRadius: 'var(--radius-sm)', marginBottom: '20px', border: '1px solid var(--border-subtle)' }}>
-          <div style={{ marginBottom: '14px' }}>
-            <label className="form-label" style={{ fontSize: '0.8125rem' }}>
+        <div
+          style={{
+            padding: '20px',
+            background: 'var(--bg-canvas, #FAF9F6)',
+            borderRadius: '6px',
+            marginBottom: '24px',
+            border: '1px solid var(--border-subtle, #E5E2DA)',
+          }}
+        >
+          <div style={{ marginBottom: '18px' }}>
+            <label className="form-label" style={{ fontSize: '0.8125rem', marginBottom: '8px', display: 'block' }}>
               Current Project Maturity
             </label>
-            <div className="chip-group" style={{ margin: '6px 0 0 0' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {STAGES.map((stg) => {
                 const isSelected = formData.conceptStage === stg;
                 return (
@@ -225,6 +267,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                     type="button"
                     key={stg}
                     className={`selector-chip ${isSelected ? 'active' : ''}`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: '7px 13px',
+                      borderRadius: '4px',
+                      border: isSelected
+                        ? '1px solid var(--brand-primary, #0F52BA)'
+                        : '1px solid var(--border-subtle, #E5E2DA)',
+                      backgroundColor: isSelected
+                        ? 'var(--brand-primary, #0F52BA)'
+                        : 'var(--bg-surface, #FFFFFF)',
+                      color: isSelected ? '#FFFFFF' : 'var(--text-secondary, #4A5160)',
+                      fontSize: '0.8125rem',
+                      fontWeight: isSelected ? 600 : 500,
+                      cursor: 'pointer',
+                      boxShadow: isSelected ? '0 2px 8px rgba(15, 82, 186, 0.28)' : 'none',
+                      transition: 'all 0.16s ease',
+                    }}
                     onClick={() => setFormData({ ...formData, conceptStage: stg })}
                   >
                     <span>{stg}</span>
@@ -235,10 +295,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           </div>
 
           <div>
-            <label className="form-label" style={{ fontSize: '0.8125rem' }}>
+            <label className="form-label" style={{ fontSize: '0.8125rem', marginBottom: '8px', display: 'block' }}>
               Primary Partnership Requirement
             </label>
-            <div className="chip-group" style={{ margin: '6px 0 0 0' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {NEEDS.map((nd) => {
                 const isSelected = formData.primaryNeed === nd;
                 return (
@@ -246,6 +306,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                     type="button"
                     key={nd}
                     className={`selector-chip ${isSelected ? 'active' : ''}`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: '7px 13px',
+                      borderRadius: '4px',
+                      border: isSelected
+                        ? '1px solid var(--brand-primary, #0F52BA)'
+                        : '1px solid var(--border-subtle, #E5E2DA)',
+                      backgroundColor: isSelected
+                        ? 'var(--brand-primary, #0F52BA)'
+                        : 'var(--bg-surface, #FFFFFF)',
+                      color: isSelected ? '#FFFFFF' : 'var(--text-secondary, #4A5160)',
+                      fontSize: '0.8125rem',
+                      fontWeight: isSelected ? 600 : 500,
+                      cursor: 'pointer',
+                      boxShadow: isSelected ? '0 2px 8px rgba(15, 82, 186, 0.28)' : 'none',
+                      transition: 'all 0.16s ease',
+                    }}
                     onClick={() => setFormData({ ...formData, primaryNeed: nd })}
                   >
                     <span>{nd}</span>
@@ -359,7 +437,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14, flexShrink: 0 }}>
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
