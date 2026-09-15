@@ -1027,37 +1027,43 @@ p.section-subheading {
 
 /* Translucent to Correct State System */
 .capability-chapter .capability-image-frame {
+  opacity: 0;
   transform: translateY(20px) scale(0.98);
-  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .capability-chapter .capability-index-wrap {
+  opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
-  will-change: transform;
+  will-change: opacity, transform;
 }
 
 .capability-chapter .capability-title {
+  opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
-  will-change: transform;
+  will-change: opacity, transform;
 }
 
 .capability-chapter .capability-description {
+  opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s,
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s;
-  will-change: transform;
+  will-change: opacity, transform;
 }
 
 .capability-chapter .capability-deliverables-block {
+  opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s,
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
-  will-change: transform;
+  will-change: opacity, transform;
 }
 
 /* Correct State: Frame lifts, illuminates to 100%, image settles to scale 1.0, light sweeps across */

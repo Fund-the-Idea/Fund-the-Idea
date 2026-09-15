@@ -89,7 +89,7 @@ export const CapabilitiesEditorialSection: React.FC = () => {
 
 
   return (
-    <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities">
+    <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities" data-local-reveal>
       <div className="container">
         <div className="capabilities-chapters-stack">
           {SERVICES.map((service, index) => {
@@ -125,6 +125,7 @@ export const CapabilitiesEditorialSection: React.FC = () => {
                           fill
                           sizes="(max-width: 860px) 92vw, (max-width: 1200px) 46vw, 540px"
                           priority={index === 0}
+                          loading={index <= 1 ? 'eager' : 'lazy'}
                           className="capability-image"
                         />
                       )}

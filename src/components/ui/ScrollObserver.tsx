@@ -60,6 +60,7 @@ export const ScrollObserver: React.FC = () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const primeOrReveal = (el: HTMLElement, staggerIndex: number = 0) => {
+      if (el.closest('[data-local-reveal]')) return;
       if (el.classList.contains('is-revealed')) return;
 
       const rect = el.getBoundingClientRect();
