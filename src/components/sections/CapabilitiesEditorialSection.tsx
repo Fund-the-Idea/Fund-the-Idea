@@ -95,6 +95,8 @@ export const CapabilitiesEditorialSection: React.FC = () => {
       <CapabilitiesAtmosphere />
 
       <div className="container" style={{ position: 'relative', zIndex: 3 }}>
+    <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities" data-local-reveal>
+      <div className="container">
         <div className="capabilities-chapters-stack">
           {SERVICES.map((service, index) => {
             const chapterNumber = `0${index + 1} / CAPABILITY`;
@@ -128,6 +130,19 @@ export const CapabilitiesEditorialSection: React.FC = () => {
                       imageAlt={service.imageAlt}
                       index={index}
                     />
+                    <div className="capability-image-frame">
+                      {service.image && (
+                        <Image
+                          src={service.image}
+                          alt={service.imageAlt || `${service.name} capability visual`}
+                          fill
+                          sizes="(max-width: 860px) 92vw, (max-width: 1200px) 46vw, 540px"
+                          priority={index === 0}
+                          loading={index <= 1 ? 'eager' : 'lazy'}
+                          className="capability-image"
+                        />
+                      )}
+                    </div>
                   </div>
 
                   {/* Content Column */}
