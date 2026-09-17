@@ -20,7 +20,26 @@ export async function getProjects(options?: { includeUnpublished?: boolean }): P
     });
 
     if (projects && projects.length > 0) {
-      return projects as unknown as Project[];
+      const CATEGORY_DEFAULT_IMAGES: Record<string, { image: string; metric: { value: string; label: string } }> = {
+        'AI & SaaS': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+        'HealthTech': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+        'ClimateTech': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+        'FinTech': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+      };
+
+      // Enrich database records with curated visual assets (imageUrl, highlightMetric)
+      const enriched = projects.map((p) => {
+        const curated = PROJECTS.find(
+          (cp) => cp.id === p.id || cp.name.toLowerCase() === p.name.toLowerCase()
+        );
+        const catAsset = CATEGORY_DEFAULT_IMAGES[p.category] || CATEGORY_DEFAULT_IMAGES['AI & SaaS'];
+        return {
+          ...p,
+          imageUrl: (p as any).imageUrl || curated?.imageUrl || catAsset.image,
+          highlightMetric: (p as any).highlightMetric || curated?.highlightMetric || catAsset.metric,
+        } as unknown as Project;
+      });
+      return enriched;
     }
 
     // Fall back to curated projects if database has no records yet

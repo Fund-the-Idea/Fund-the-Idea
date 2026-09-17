@@ -37,8 +37,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Direct syndication and investor introductions for pre-seed and seed requirements. We assist with round structuring, valuation modeling, and standard SAFE documentation.',
     deliverables: 'Seed capital introductions, SAFE note preparation, cap table modeling.',
-    image: '/images/Funding-and-Investment.avif',
-    imageAlt: 'Architectural visualization representing funding, capital allocation, and venture syndication',
+    image: '/images/Funding-and-Investment.jpg',
+    imageAlt: 'Executive venture capital boardroom overlooking twilight skyline',
   },
   {
     id: 'mentorship',
@@ -46,8 +46,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Matchmaking with operators who have built businesses in your sector. Regular advisory sessions covering pricing, regulatory navigation, customer discovery, and key hires.',
     deliverables: 'Bi-weekly operator check-ins, customer introductions, strategic governance.',
-    image: '/images/Mentorship-and-Guidance.avif',
-    imageAlt: 'Collaborative advisory workshop representing strategic operator guidance and mentorship',
+    image: '/images/Mentorship-and-Guidance.jpg',
+    imageAlt: 'Strategic operator advisory session discussing software topology',
   },
   {
     id: 'development',
@@ -55,8 +55,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Dedicated technical studios take product specifications and build production-ready software across modern web, iOS, Android, and cloud backends.',
     deliverables: 'Full-stack software builds, native mobile apps, cloud infrastructure and CI/CD.',
-    image: '/images/Website-Development.avif',
-    imageAlt: 'Modern software engineering environment representing full-stack web and mobile development',
+    image: '/images/Website-Development.jpg',
+    imageAlt: 'Modern engineering studio workstation with code and product design wireframes',
   },
   {
     id: 'ai-ml',
@@ -64,8 +64,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Technical execution for projects requiring artificial intelligence, foundation model fine-tuning, computer vision, or automated agent pipelines.',
     deliverables: 'Custom RAG workflows, agentic automation, model evaluation and deployment.',
-    image: '/images/AI-and-Development.avif',
-    imageAlt: 'Conceptual computational neural systems representing artificial intelligence and machine learning pipelines',
+    image: '/images/AI-and-Development.svg?v=2',
+    imageAlt: 'High-dimensional neural tensor manifold and multi-agent inference pipeline',
   },
   {
     id: 'marketing',
@@ -73,8 +73,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Customer acquisition planning, positioning, conversion rate testing, and launch playbooks designed to secure your first paying cohorts.',
     deliverables: 'Initial acquisition channels, conversion optimization, founder messaging.',
-    image: '/images/Marketing-and-Growth.avif',
-    imageAlt: 'Data-driven analytics and market positioning visualization representing marketing and growth strategy',
+    image: '/images/Marketing-and-Growth.svg?v=2',
+    imageAlt: 'Full-funnel cohort retention, ARR trajectory, and customer acquisition telemetry',
   },
   {
     id: 'legal',
@@ -82,8 +82,8 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Ensuring entity formation, founder vesting agreements, and intellectual property assignments are properly handled before capital is committed.',
     deliverables: 'Corporate entity setup, intellectual property defense, founder vesting terms.',
-    image: '/images/Legal-and-IP.avif',
-    imageAlt: 'Architectural documentation and corporate governance representing legal and intellectual property structuring',
+    image: '/images/Legal-and-IP.svg?v=2',
+    imageAlt: 'Delaware C-Corp venture formation, Post-Money SAFE note structuring, and IP defense ledger',
   },
 ];
 
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
       'Fund The Idea took our raw agent pipeline thesis and paired us with capital and engineers within two weeks. We went from a slide deck to $40k MRR in four months.',
     feedbackAuthor: 'Elena Vance, Co-Founder & CTO',
     metrics: '84% reduction in incident triage latency; $1.2M seed round raised',
-    imageUrl: '/api/project-image?id=omniflow',
+    imageUrl: '/images/projects/omniflow.jpg',
     highlightMetric: { value: '+$1.2M', label: 'Seed Round Closed' },
     published: true,
   },
@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
       'The studio partner built our clinical-grade infrastructure with rigorous compliance out of the box, saving us at least nine months of technical runway.',
     feedbackAuthor: 'Dr. Aris Thorne, Founder & Chief Medical Officer',
     metrics: '32,000+ active patients monitored; 99.4% adherence rate',
-    imageUrl: '/api/project-image?id=pulsesync',
+    imageUrl: '/images/projects/pulsesync.jpg',
     highlightMetric: { value: '32,000+', label: 'Patients Monitored' },
     published: true,
   },
@@ -279,7 +279,7 @@ export const PROJECTS: Project[] = [
       'Fund The Idea connected us with the right energy infrastructure angels who opened doors to commercial pilots on day one.',
     feedbackAuthor: 'Marcus Chen, Founder & CEO',
     metrics: '22% average reduction in peak electrical utility costs; 14 MW managed',
-    imageUrl: '/api/project-image?id=verdegrid',
+    imageUrl: '/images/projects/verdegrid.jpg',
     highlightMetric: { value: '14 MW', label: 'Battery Capacity' },
     published: true,
   },

@@ -3,6 +3,8 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { SERVICES } from '@/data/content';
+import { CapabilitiesAtmosphere } from '@/components/ui/CapabilitiesAtmosphere';
+import { CapabilityMediaCard } from '@/components/cards/CapabilityMediaCard';
 
 export const CapabilitiesEditorialSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,10 +89,12 @@ export const CapabilitiesEditorialSection: React.FC = () => {
     };
   }, []);
 
-
   return (
     <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities">
-      <div className="container">
+      {/* Background Animated Kinetic Grid & Atmosphere */}
+      <CapabilitiesAtmosphere />
+
+      <div className="container" style={{ position: 'relative', zIndex: 3 }}>
         <div className="capabilities-chapters-stack">
           {SERVICES.map((service, index) => {
             const chapterNumber = `0${index + 1} / CAPABILITY`;
@@ -117,18 +121,13 @@ export const CapabilitiesEditorialSection: React.FC = () => {
                 <div className="capability-grid">
                   {/* Media Column (Always 1st on mobile, alternating on desktop) */}
                   <div className={`capability-media-col ${mobileEntranceDir}`}>
-                    <div className="capability-image-frame">
-                      {service.image && (
-                        <Image
-                          src={service.image}
-                          alt={service.imageAlt || `${service.name} capability visual`}
-                          fill
-                          sizes="(max-width: 860px) 92vw, (max-width: 1200px) 46vw, 540px"
-                          priority={index === 0}
-                          className="capability-image"
-                        />
-                      )}
-                    </div>
+                    <CapabilityMediaCard
+                      id={service.id}
+                      name={service.name}
+                      image={service.image || ''}
+                      imageAlt={service.imageAlt}
+                      index={index}
+                    />
                   </div>
 
                   {/* Content Column */}

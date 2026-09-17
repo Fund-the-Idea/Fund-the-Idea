@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="growthBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C16"/>
+      <stop offset="50%" stop-color="#0A1224"/>
+      <stop offset="100%" stop-color="#080E1B"/>
+    </linearGradient>
+    <radialGradient id="emeraldGlow" cx="60%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0F172A" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070C16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="20%" cy="70%" r="45%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#070C16" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- UI Card Colors -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141E33" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0D1626" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.2)"/>
+      <stop offset="50%" stop-color="rgba(16, 185, 129, 0.35)"/>
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)"/>
+    </linearGradient>
+
+    <!-- Chart Gradients -->
+    <linearGradient id="chartArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#047857" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chartLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="80%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="lineGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Dot Grid Pattern -->
+    <pattern id="dotPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(255, 255, 255, 0.06)"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#growthBg)"/>
+  <rect width="1200" height="675" fill="url(#emeraldGlow)"/>
+  <rect width="1200" height="675" fill="url(#blueGlow)"/>
+  <rect width="1200" height="675" fill="url(#dotPattern)"/>
+
+  <!-- Top System Header Bar -->
+  <g transform="translate(60, 44)">
+    <rect width="1080" height="46" rx="8" fill="#111827" fill-opacity="0.6" stroke="rgba(255, 255, 255, 0.08)"/>
+    <circle cx="24" cy="23" r="5" fill="#EF4444"/>
+    <circle cx="42" cy="23" r="5" fill="#F59E0B"/>
+    <circle cx="60" cy="23" r="5" fill="#10B981"/>
+    <text x="88" y="28" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#94A3B8" letter-spacing="0.05em">
+      GTM ENGINE &#183; COHORT ACQUISITION &#183; SCALING PLAYBOOK 05
+    </text>
+    <rect x="910" y="12" width="150" height="22" rx="4" fill="rgba(59, 130, 246, 0.15)" stroke="rgba(59, 130, 246, 0.3)"/>
+    <circle cx="924" cy="23" r="3" fill="#60A5FA"/>
+    <text x="936" y="27" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#93C5FD">
+      ARR RUNWAY: +340%
+    </text>
+  </g>
+
+  <!-- Main Growth Trajectory Chart (Center Background) -->
+  <g transform="translate(60, 120)">
+    <!-- Grid Reference Lines -->
+    <line x1="60" y1="120" x2="1020" y2="120" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1" stroke-dasharray="6 6"/>
+    <line x1="60" y1="200" x2="1020" y2="200" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1" stroke-dasharray="6 6"/>
+    <line x1="60" y1="280" x2="1020" y2="280" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1" stroke-dasharray="6 6"/>
+    <line x1="60" y1="360" x2="1020" y2="360" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1"/>
+
+    <!-- Area Fill Under Trajectory -->
+    <path d="M 60 350 C 220 340, 360 310, 500 240 C 640 170, 780 120, 1020 60 L 1020 360 L 60 360 Z" fill="url(#chartArea)"/>
+
+    <!-- Trajectory Vector Line -->
+    <path d="M 60 350 C 220 340, 360 310, 500 240 C 640 170, 780 120, 1020 60" 
+          fill="none" stroke="url(#chartLine)" stroke-width="3.5" filter="url(#lineGlow)"/>
+
+    <!-- Milestone Pulse Nodes -->
+    <circle cx="280" cy="326" r="6" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="500" cy="240" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="760" cy="126" r="8" fill="#34D399" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="1020" cy="60" r="9" fill="#6EE7B7" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- Milestone Target Callout -->
+    <g transform="translate(680, 70)">
+      <rect width="160" height="34" rx="6" fill="#0F172A" stroke="rgba(52, 211, 153, 0.4)"/>
+      <text x="12" y="22" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#34D399">
+        $1.8M ARR &#183; Series A
+      </text>
+    </g>
+  </g>
+
+  <!-- Left Float Card: Conversion & Pipeline Velocity -->
+  <g transform="translate(80, 260)" filter="url(#shadow)">
+    <rect width="320" height="340" rx="12" fill="url(#cardGrad)" stroke="url(#cardBorder)" stroke-width="1"/>
+
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#34D399" letter-spacing="0.08em">
+      FUNNEL METRICS
+    </text>
+    <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">
+      Conversion Velocity
+    </text>
+
+    <g transform="translate(20, 90)">
+      <rect width="280" height="60" rx="8" fill="#0A101D" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">CAC Payback Horizon</text>
+      <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#10B981">2.1 Months &#183; Top 5%</text>
+    </g>
+
+    <g transform="translate(20, 165)">
+      <rect width="280" height="60" rx="8" fill="#0A101D" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">LTV : CAC Ratio</text>
+      <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#38BDF8">7.4x Multiple</text>
+    </g>
+
+    <g transform="translate(20, 240)">
+      <rect width="280" height="60" rx="8" fill="#0A101D" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Net Revenue Retention (NRR)</text>
+      <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#F59E0B">138% Expansion</text>
+    </g>
+  </g>
+
+  <!-- Right Float Card: Multi-Channel Growth Engine -->
+  <g transform="translate(800, 260)" filter="url(#shadow)">
+    <rect width="320" height="340" rx="12" fill="url(#cardGrad)" stroke="url(#cardBorder)" stroke-width="1"/>
+
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#60A5FA" letter-spacing="0.08em">
+      ACQUISITION ENGINE
+    </text>
+    <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">
+      Channel Performance
+    </text>
+
+    <!-- Channel 1 -->
+    <g transform="translate(24, 100)">
+      <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Organic &amp; Search Moats</text>
+      <text x="272" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#10B981" text-anchor="end">48%</text>
+      <rect x="0" y="22" width="272" height="7" rx="3.5" fill="#1E293B"/>
+      <rect x="0" y="22" width="130" height="7" rx="3.5" fill="#10B981"/>
+    </g>
+
+    <!-- Channel 2 -->
+    <g transform="translate(24, 160)">
+      <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Outbound Enterprise SDR</text>
+      <text x="272" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="end">32%</text>
+      <rect x="0" y="22" width="272" height="7" rx="3.5" fill="#1E293B"/>
+      <rect x="0" y="22" width="87" height="7" rx="3.5" fill="#38BDF8"/>
+    </g>
+
+    <!-- Channel 3 -->
+    <g transform="translate(24, 220)">
+      <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Ecosystem Network Referrals</text>
+      <text x="272" y="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#A855F7" text-anchor="end">20%</text>
+      <rect x="0" y="22" width="272" height="7" rx="3.5" fill="#1E293B"/>
+      <rect x="0" y="22" width="55" height="7" rx="3.5" fill="#A855F7"/>
+    </g>
+
+    <!-- Bottom Stat Pill -->
+    <g transform="translate(20, 275)">
+      <rect width="280" height="42" rx="6" fill="#0F172A" stroke="rgba(255, 255, 255, 0.08)"/>
+      <text x="140" y="26" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="middle">
+        Pipeline Value: <tspan fill="#34D399" font-weight="700">$4.6M Qualified</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
