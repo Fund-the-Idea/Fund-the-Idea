@@ -2619,7 +2619,11 @@ main,
 .is-revealed.process-col:hover,
 .is-revealed.partner-entry:hover,
 .is-revealed.project-case-item:hover,
-.is-revealed.service-row:hover {
+.is-revealed.service-row:hover,
+.is-revealed.about-hurdle-card:hover,
+.is-revealed.about-pillar-card:hover,
+.is-revealed.about-persona-card:hover,
+.is-revealed.about-metric-card:hover {
   transform: translateY(-4px) !important;
 }
 
@@ -3973,3 +3977,752 @@ main,
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(100px, -90px, 0); }
 }
+
+/* ==========================================================================
+   How It Works — Alternating Process Flow & Timeline Styles
+   ========================================================================== */
+
+.process-alternating-section {
+  position: relative;
+  padding: 80px 0 120px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.process-quick-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 72px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.process-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+}
+
+.process-nav-pill:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.process-nav-pill.active {
+  color: var(--brand-primary);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.25);
+  font-weight: 600;
+}
+
+.process-stages-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 110px;
+}
+
+/* Central Continuous Timeline Spine on Desktop */
+.process-timeline-spine {
+  position: absolute;
+  top: 40px;
+  bottom: 80px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 185, 129, 0.6) 0%,
+    rgba(56, 189, 248, 0.5) 50%,
+    rgba(16, 185, 129, 0.6) 100%
+  );
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+  z-index: 1;
+}
+
+/* Stage Row with Alive-on-Scroll Transition */
+.process-stage-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 88px;
+  align-items: center;
+  opacity: 0.16;
+  filter: grayscale(40%) brightness(0.9);
+  transform: translateY(44px) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.process-stage-row.is-revealed {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1);
+  transform: translateY(0) scale(1);
+}
+
+.process-stage-row .process-stage-content {
+  opacity: 0.35;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.process-stage-row.is-revealed .process-stage-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-stage-row .process-media-card {
+  opacity: 0.55;
+  transform: scale(0.96) translateY(16px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.process-stage-row.is-revealed .process-media-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Desktop Alternating Grid Assignment */
+/* Standard: Content on Left (col 1), Media on Right (col 2) */
+.stage-standard .process-stage-content {
+  grid-column: 1;
+  grid-row: 1;
+}
+.stage-standard .process-stage-media {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Reversed: Media on Left (col 1), Content on Right (col 2) -> Content sits below previous on right! */
+.stage-reversed .process-stage-media {
+  grid-column: 1;
+  grid-row: 1;
+}
+.stage-reversed .process-stage-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Center Spine Marker / Milestone Node */
+.process-spine-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 3;
+}
+
+.process-stage-row.is-revealed .process-spine-marker {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+  transform: translate(-50%, -50%) scale(1.1);
+  background: color-mix(in srgb, var(--bg-surface) 86%, var(--brand-primary));
+}
+
+.process-stage-row:hover .process-spine-marker {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+/* Content Container */
+.process-stage-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+}
+
+.process-stage-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.process-timing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.process-stage-title {
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.process-stage-summary {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Split Responsibility Cards */
+.process-responsibilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.process-resp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-resp-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.process-resp-card.founder-card {
+  border-left: 3px solid rgba(56, 189, 248, 0.7);
+}
+
+.process-resp-card.fti-card {
+  border-left: 3px solid rgba(16, 185, 129, 0.7);
+}
+
+.process-resp-role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.process-resp-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* Deliverable Pill */
+.process-deliverable-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.process-deliverable-bar strong {
+  color: var(--brand-primary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Interactive Tailored Media Card */
+.process-stage-media {
+  position: relative;
+  width: 100%;
+}
+
+.process-media-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+
+.process-media-card:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4), 0 0 28px rgba(16, 185, 129, 0.2);
+}
+
+.process-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-media-card:hover .process-media-img {
+  transform: scale(1.05);
+}
+
+
+
+/* Responsive Mobile & Tablet */
+@media (max-width: 960px) {
+  .process-timeline-spine {
+    display: none;
+  }
+
+  .process-spine-marker {
+    display: none;
+  }
+
+  .process-stage-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .stage-standard .process-stage-content,
+  .stage-reversed .process-stage-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .stage-standard .process-stage-media,
+  .stage-reversed .process-stage-media {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .process-stage-content {
+    max-width: 100%;
+  }
+
+  .process-responsibilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-stages-stack {
+    gap: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-stage-row,
+  .process-stage-row .process-stage-content,
+  .process-stage-row .process-media-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   About Page — Visual Editorial & Metric Modules
+   ========================================================================== */
+
+/* Metrics Strip */
+.about-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.about-metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+.about-metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.about-metric-num {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--brand-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-metric-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about-metric-desc {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Pillars Grid (The 3 Disciplines) */
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.about-pillar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.24s ease;
+}
+
+.about-pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.about-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pillar-accent, var(--brand-primary));
+}
+
+.about-pillar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.about-pillar-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Editorial Block with Curated Imagery */
+.about-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin: 48px 0;
+}
+
+.about-editorial-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+
+.about-editorial-media:hover {
+  transform: scale(1.02);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38), 0 0 28px rgba(16, 185, 129, 0.15);
+}
+
+.about-editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-editorial-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.about-bullet-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-bullet-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.about-bullet-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* 2x2 Hurdles Solved Matrix */
+.about-hurdles-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.about-hurdle-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+.about-hurdle-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+
+.about-hurdle-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-hurdle-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-comparison-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.about-badge-bottleneck {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(239, 68, 68, 0.12);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-badge-solution {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--brand-primary);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Aligned Incentives Persona Cards */
+.about-personas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.about-persona-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+.about-persona-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.about-persona-card.persona-founder {
+  border-top: 3px solid #38BDF8;
+}
+
+.about-persona-card.persona-investor {
+  border-top: 3px solid #10B981;
+}
+
+.about-persona-card.persona-studio {
+  border-top: 3px solid #A855F7;
+}
+
+.about-persona-role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-persona-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-persona-body {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex-grow: 1;
+}
+
+.about-persona-benefit {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive Media Queries for About Page */
+@media (max-width: 960px) {
+  .about-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .about-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-hurdles-matrix {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-personas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
