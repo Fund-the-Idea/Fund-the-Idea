@@ -4,6 +4,8 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'inline',
     formats: ['image/avif', 'image/webp'],
   },
 };

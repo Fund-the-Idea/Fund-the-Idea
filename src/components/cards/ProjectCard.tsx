@@ -8,6 +8,24 @@ interface ProjectCardProps {
   onSelect: (project: Project) => void;
 }
 
+const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
+  'AI & SaaS': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'HealthTech': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'ClimateTech': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'FinTech': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+};
+
+const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value: string; label: string } }> = {
+  'omniflow-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'pulsesync-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'verdegrid-analytics': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'verdantgrid': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'kitepay-settlement': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+};
+
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
@@ -16,6 +34,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
     y: 50,
     opacity: 0,
   });
+
+  // Resolve image and metric from props, verified ID/name lookup, or category fallback
+  const normalizedId = (project.id || '').toLowerCase();
+  const normalizedName = (project.name || '').toLowerCase();
+  const categoryAsset = PROJECT_CATEGORY_ASSETS[project.category] || PROJECT_CATEGORY_ASSETS['AI & SaaS'];
+
+  const fallback =
+    PROJECT_FALLBACK_IMAGES[project.id] ||
+    PROJECT_FALLBACK_IMAGES[normalizedId] ||
+    Object.entries(PROJECT_FALLBACK_IMAGES).find(
+      ([k]) => normalizedName.includes(k.split('-')[0]) || normalizedId.includes(k.split('-')[0])
+    )?.[1] ||
+    categoryAsset;
+
+  const resolvedImageUrl = project.imageUrl || fallback?.image || categoryAsset?.image;
+  const resolvedMetric = project.highlightMetric || fallback?.metric || categoryAsset?.metric;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -81,10 +115,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
       />
 
       {/* Top Visual Preview Media with 3D Spatial Depth */}
-      {project.imageUrl && (
+      {resolvedImageUrl ? (
         <div className="project-card-media">
           <img
-            src={project.imageUrl}
+            src={resolvedImageUrl}
             alt={`${project.name} interface preview`}
             className="project-card-media-img"
             loading="lazy"
@@ -93,19 +127,34 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
             <span className="pulse-dot-emerald" />
             <span>{project.status}</span>
           </div>
-          {project.highlightMetric && (
+          {resolvedMetric && (
             <div className="project-metric-pill">
-              <strong>{project.highlightMetric.value}</strong>
-              <span>{project.highlightMetric.label}</span>
+              <strong>{resolvedMetric.value}</strong>
+              <span>{resolvedMetric.label}</span>
             </div>
           )}
+        </div>
+      ) : (
+        <div
+          className="project-card-media"
+          style={{
+            background: 'linear-gradient(135deg, #0d131f 0%, #172033 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div className="project-status-pill">
+            <span className="pulse-dot-emerald" />
+            <span>{project.status}</span>
+          </div>
         </div>
       )}
 
       <div style={{ padding: '20px 24px 0 24px', flex: '1 1 auto', position: 'relative', zIndex: 3 }}>
         <div className="project-meta-line" style={{ marginBottom: '10px' }}>
           <span style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>{project.category}</span>
-          {!project.imageUrl && <span>{project.status}</span>}
+          {!resolvedImageUrl && <span>{project.status}</span>}
         </div>
         <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>{project.name}</h3>
         <p className="project-case-summary" style={{ fontSize: '0.9375rem', lineHeight: 1.55 }}>

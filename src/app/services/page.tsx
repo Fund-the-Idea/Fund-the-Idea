@@ -27,13 +27,15 @@ export default function ServicesPage() {
       {/* SLA & Standards Section */}
       <section
         style={{
-          padding: '80px 0',
-          background: 'var(--bg-surface)',
+          padding: '96px 0',
+          background: 'var(--bg-canvas)',
           borderBottom: '1px solid var(--border-subtle)',
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div className="container">
-          <div className="section-header-block">
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="section-header-block" style={{ marginBottom: '48px' }}>
             <SectionIndex>QUALITY BENCHMARKS</SectionIndex>
             <h2 className="section-heading">Our execution standards</h2>
             <p className="section-subheading">
@@ -44,37 +46,72 @@ export default function ServicesPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '32px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: '28px',
             }}
           >
-            <div className="benchmark-col">
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
+            {/* Benchmark 1 */}
+            <div className="benchmark-card-3d card-3d-interactive">
+              <div className="card-3d-border-beam" aria-hidden="true" />
+              <div className="benchmark-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <span className="benchmark-metric-tag">
+                <span className="pulse-dot-emerald" />
+                <span>2-WEEK TURNAROUND</span>
+              </span>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
                 14-Day Diligence Sprints
               </h3>
-              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                 Fast-track evaluation protocols ensure partner funds provide clear feedback within two weeks of
-                batch review.
+                batch review. No endless founder limbo.
               </p>
             </div>
 
-            <div className="benchmark-col">
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
+            {/* Benchmark 2 */}
+            <div className="benchmark-card-3d card-3d-interactive">
+              <div className="card-3d-border-beam" aria-hidden="true" />
+              <div className="benchmark-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <span className="benchmark-metric-tag">
+                <span className="pulse-dot-emerald" />
+                <span>AUDITED REPOSITORIES</span>
+              </span>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
                 Production-Grade Code
               </h3>
-              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                 All software engineering studios deliver clean, documented, fully audited repositories with CI/CD
-                pipelines and complete IP assignment.
+                pipelines and complete intellectual property assignment.
               </p>
             </div>
 
-            <div className="benchmark-col">
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '6px' }}>
+            {/* Benchmark 3 */}
+            <div className="benchmark-card-3d card-3d-interactive">
+              <div className="card-3d-border-beam" aria-hidden="true" />
+              <div className="benchmark-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <span className="benchmark-metric-tag">
+                <span className="pulse-dot-emerald" />
+                <span>YC POST-MONEY STANDARD</span>
+              </span>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
                 Standardized SAFE Docs
               </h3>
-              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                 VentureCraft Legal ensures industry-standard Y-Combinator post-money SAFE documents, preventing
-                dilution pitfalls.
+                unfavorable liquidation preferences or dilution pitfalls.
               </p>
             </div>
           </div>

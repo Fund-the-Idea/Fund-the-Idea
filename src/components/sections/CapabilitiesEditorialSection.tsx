@@ -3,6 +3,8 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { SERVICES } from '@/data/content';
+import { CapabilitiesAtmosphere } from '@/components/ui/CapabilitiesAtmosphere';
+import { CapabilityMediaCard } from '@/components/cards/CapabilityMediaCard';
 
 export const CapabilitiesEditorialSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,8 +89,12 @@ export const CapabilitiesEditorialSection: React.FC = () => {
     };
   }, []);
 
-
   return (
+    <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities">
+      {/* Background Animated Kinetic Grid & Atmosphere */}
+      <CapabilitiesAtmosphere />
+
+      <div className="container" style={{ position: 'relative', zIndex: 3 }}>
     <section ref={sectionRef} className="capabilities-editorial-section" id="capabilities" data-local-reveal>
       <div className="container">
         <div className="capabilities-chapters-stack">
@@ -117,6 +123,13 @@ export const CapabilitiesEditorialSection: React.FC = () => {
                 <div className="capability-grid">
                   {/* Media Column (Always 1st on mobile, alternating on desktop) */}
                   <div className={`capability-media-col ${mobileEntranceDir}`}>
+                    <CapabilityMediaCard
+                      id={service.id}
+                      name={service.name}
+                      image={service.image || ''}
+                      imageAlt={service.imageAlt}
+                      index={index}
+                    />
                     <div className="capability-image-frame">
                       {service.image && (
                         <Image

@@ -11,6 +11,24 @@ interface ProjectModalProps {
   onSelectCategory: (category: string) => void;
 }
 
+const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
+  'AI & SaaS': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'HealthTech': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'ClimateTech': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'FinTech': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+};
+
+const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value: string; label: string } }> = {
+  'omniflow-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'pulsesync-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'verdegrid-analytics': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'verdantgrid': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'kitepay-settlement': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+};
+
 export const ProjectModal: React.FC<ProjectModalProps> = ({
   project,
   isOpen,
@@ -36,6 +54,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen || !project) return null;
+
+  const normalizedId = (project.id || '').toLowerCase();
+  const normalizedName = (project.name || '').toLowerCase();
+  const categoryAsset = PROJECT_CATEGORY_ASSETS[project.category] || PROJECT_CATEGORY_ASSETS['AI & SaaS'];
+
+  const fallback =
+    PROJECT_FALLBACK_IMAGES[project.id] ||
+    PROJECT_FALLBACK_IMAGES[normalizedId] ||
+    Object.entries(PROJECT_FALLBACK_IMAGES).find(
+      ([k]) => normalizedName.includes(k.split('-')[0]) || normalizedId.includes(k.split('-')[0])
+    )?.[1] ||
+    categoryAsset;
+
+  const resolvedImageUrl = project.imageUrl || fallback?.image || categoryAsset?.image;
+  const resolvedMetric = project.highlightMetric || fallback?.metric || categoryAsset?.metric;
 
   const handleSubmitIdeaClick = () => {
     onClose();
@@ -70,10 +103,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
         <div className="modal-inner">
           {/* Visual Hero Banner */}
-          {project.imageUrl && (
+          {resolvedImageUrl && (
             <div className="project-modal-hero-container">
               <img
-                src={project.imageUrl}
+                src={resolvedImageUrl}
                 alt={`${project.name} preview`}
                 className="project-modal-hero-img"
               />
@@ -84,7 +117,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <span className="modal-meta-label" style={{ margin: 0 }}>
               {project.category} &middot; {project.status}
             </span>
-            {project.highlightMetric && (
+            {resolvedMetric && (
               <span
                 style={{
                   display: 'inline-flex',
@@ -98,7 +131,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   color: 'var(--brand-primary)',
                 }}
               >
-                {project.highlightMetric.value} {project.highlightMetric.label}
+                {resolvedMetric.value} {resolvedMetric.label}
               </span>
             )}
           </div>

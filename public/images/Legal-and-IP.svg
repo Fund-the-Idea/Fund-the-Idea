@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="legalBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#080E1C"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#0F172A" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sapphireGlowLegal" cx="80%" cy="70%" r="45%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="70%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Card Backgrounds -->
+    <linearGradient id="legalCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141E34" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0C1424" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="legalCardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.22)"/>
+      <stop offset="50%" stop-color="rgba(245, 158, 11, 0.35)"/>
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)"/>
+    </linearGradient>
+
+    <filter id="legalShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Dot Matrix Pattern -->
+    <pattern id="legalGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(255, 255, 255, 0.06)"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#legalBg)"/>
+  <rect width="1200" height="675" fill="url(#goldGlow)"/>
+  <rect width="1200" height="675" fill="url(#sapphireGlowLegal)"/>
+  <rect width="1200" height="675" fill="url(#legalGrid)"/>
+
+  <!-- Top System Header Bar -->
+  <g transform="translate(60, 44)">
+    <rect width="1080" height="46" rx="8" fill="#111827" fill-opacity="0.6" stroke="rgba(255, 255, 255, 0.08)"/>
+    <circle cx="24" cy="23" r="5" fill="#EF4444"/>
+    <circle cx="42" cy="23" r="5" fill="#F59E0B"/>
+    <circle cx="60" cy="23" r="5" fill="#10B981"/>
+    <text x="88" y="28" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#94A3B8" letter-spacing="0.05em">
+      CORPORATE ARCHITECTURE &#183; DELAWARE C-CORP &#183; SAFE LEDGER 06
+    </text>
+    <rect x="910" y="12" width="150" height="22" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.3)"/>
+    <circle cx="924" cy="23" r="3" fill="#10B981"/>
+    <text x="936" y="27" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#34D399">
+      VERIFIED COMPLIANT
+    </text>
+  </g>
+
+  <!-- Central Visual Ledger: Institutional SAFE Note Structure -->
+  <g transform="translate(420, 130)" filter="url(#legalShadow)">
+    <rect width="360" height="490" rx="14" fill="url(#legalCardGrad)" stroke="url(#legalCardBorder)" stroke-width="1.5"/>
+
+    <!-- Document Header Badge -->
+    <g transform="translate(24, 28)">
+      <rect width="120" height="24" rx="4" fill="rgba(245, 158, 11, 0.15)" stroke="rgba(245, 158, 11, 0.4)"/>
+      <text x="60" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#F59E0B" text-anchor="middle" letter-spacing="0.06em">
+        YC POST-MONEY SAFE
+      </text>
+      <text x="0" y="52" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">
+        Venture Financing Terms
+      </text>
+    </g>
+
+    <!-- Term 1: Valuation Cap -->
+    <g transform="translate(24, 115)">
+      <rect width="312" height="65" rx="8" fill="#0A101E" stroke="rgba(255, 255, 255, 0.07)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Post-Money Valuation Cap</text>
+      <text x="16" y="50" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800" fill="#F59E0B">$15,000,000 USD</text>
+      <circle cx="288" cy="32" r="10" fill="rgba(245, 158, 11, 0.2)"/>
+      <text x="288" y="36" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#F59E0B" text-anchor="middle">$</text>
+    </g>
+
+    <!-- Term 2: Discount Rate -->
+    <g transform="translate(24, 195)">
+      <rect width="312" height="65" rx="8" fill="#0A101E" stroke="rgba(255, 255, 255, 0.07)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Standard Conversion Discount</text>
+      <text x="16" y="50" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800" fill="#38BDF8">20.0% Discount</text>
+      <circle cx="288" cy="32" r="10" fill="rgba(56, 189, 248, 0.2)"/>
+      <text x="288" y="36" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#38BDF8" text-anchor="middle">%</text>
+    </g>
+
+    <!-- Term 3: Pro-Rata Rights -->
+    <g transform="translate(24, 275)">
+      <rect width="312" height="65" rx="8" fill="#0A101E" stroke="rgba(255, 255, 255, 0.07)"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Major Investor Pro-Rata Agreement</text>
+      <text x="16" y="50" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#10B981">Side Letter Guaranteed</text>
+      <circle cx="288" cy="32" r="10" fill="rgba(16, 185, 129, 0.2)"/>
+      <polyline points="284,32 287,35 292,29" stroke="#10B981" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- Cryptographic Signature Audit Seal -->
+    <g transform="translate(24, 360)">
+      <rect width="312" height="95" rx="8" fill="#0A101E" stroke="rgba(255, 255, 255, 0.07)"/>
+      <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">IMMUTABLE REPOSITORY ASSIGNMENT</text>
+      <text x="16" y="52" font-family="Courier, monospace" font-size="11" fill="#64748B">SHA-256: 8f9b...3c1e94a0d</text>
+      <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#34D399">
+        &#10003; 100% Founder &amp; Studio IP Bound
+      </text>
+    </g>
+  </g>
+
+  <!-- Left Float Card: Delaware Formation & Governance -->
+  <g transform="translate(70, 200)" filter="url(#legalShadow)">
+    <rect width="300" height="360" rx="12" fill="url(#legalCardGrad)" stroke="url(#legalCardBorder)" stroke-width="1"/>
+
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="0.08em">
+      ENTITY FORMATION
+    </text>
+    <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+      Delaware C-Corp Matrix
+    </text>
+
+    <g transform="translate(20, 95)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Authorized Common Stock</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">10,000,000 Shares</text>
+    </g>
+
+    <g transform="translate(20, 165)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Founder Vesting Protocol</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#38BDF8">4-Yr / 1-Yr Cliff Schedule</text>
+    </g>
+
+    <g transform="translate(20, 235)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">IRS Section 83(b) Election</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#10B981">Timely Filed &amp; Verified</text>
+    </g>
+  </g>
+
+  <!-- Right Float Card: IP & Patent Defense Shield -->
+  <g transform="translate(830, 200)" filter="url(#legalShadow)">
+    <rect width="300" height="360" rx="12" fill="url(#legalCardGrad)" stroke="url(#legalCardBorder)" stroke-width="1"/>
+
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="0.08em">
+      DEFENSE ARCHITECTURE
+    </text>
+    <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+      IP Defense &amp; Assignment
+    </text>
+
+    <g transform="translate(20, 95)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Proprietary Algorithm Shield</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Full Clean-Room Audit</text>
+    </g>
+
+    <g transform="translate(20, 165)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Contractor Invention Transfer</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#38BDF8">100% Signed &amp; Escrowed</text>
+    </g>
+
+    <g transform="translate(20, 235)">
+      <rect width="260" height="58" rx="6" fill="#0A101E" stroke="rgba(255, 255, 255, 0.06)"/>
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#94A3B8">Trademark Registration</text>
+      <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#F59E0B">USPTO Class 9, 36, 42</text>
+    </g>
+  </g>
+</svg>
