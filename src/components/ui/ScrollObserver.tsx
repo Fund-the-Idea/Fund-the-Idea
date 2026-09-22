@@ -96,7 +96,7 @@ export const ScrollObserver: React.FC = () => {
 
       // 2. Staggered card containers
       const staggerContainers = document.querySelectorAll(
-        '.hurdles-list, .services-directory, .process-flow-cols, .partners-directory-grid, .projects-editorial-grid, .footer-layout, .process-action-box'
+        '.hurdles-list, .services-directory, .process-flow-cols, .partners-directory-grid, .projects-editorial-grid, .footer-layout, .process-action-box, .about-hurdles-matrix, .about-pillars-grid, .about-metrics-strip, .about-personas-grid'
       );
       staggerContainers.forEach((container) => {
         const items = Array.from(container.children) as HTMLElement[];
@@ -107,7 +107,7 @@ export const ScrollObserver: React.FC = () => {
 
       // 3. Standalone cards fallback
       const cards = document.querySelectorAll<HTMLElement>(
-        '.service-row, .process-col, .partner-entry, .project-case-item, .hurdle-row'
+        '.service-row, .process-col, .partner-entry, .project-case-item, .hurdle-row, .about-hurdle-card, .about-pillar-card, .about-metric-card, .about-persona-card'
       );
       cards.forEach((card, index) => {
         primeOrReveal(card, index);

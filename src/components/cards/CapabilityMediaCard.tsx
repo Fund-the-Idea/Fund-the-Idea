@@ -117,16 +117,6 @@ export const CapabilityMediaCard: React.FC<CapabilityMediaCardProps> = ({
         aria-hidden="true"
       />
 
-      {/* Floating Status Pill */}
-      <div className="capability-floating-badge" aria-hidden="true">
-        <span className="pulse-dot-emerald" />
-        <span>{meta.badge}</span>
-      </div>
-
-      {/* Floating Metric Badge */}
-      <div className="capability-floating-metric" aria-hidden="true">
-        <span>{meta.metric}</span>
-      </div>
 
       {/* Visual Image with Fallback Protection */}
       {hasError ? (
