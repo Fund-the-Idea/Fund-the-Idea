@@ -3,6 +3,8 @@
    Standardized Frontend Blueprint from UI_DESIGN_SYSTEM_SRS.md
    No decorative textures, no glassmorphism, no gradient lines, no card-traps.
    ========================================================================== */
+@import "./privacy-policy//privacy-policy.css";
+@import "./terms-and-conditions/terms-and-condition.css";
 
 :root,
 [data-theme="original"] {

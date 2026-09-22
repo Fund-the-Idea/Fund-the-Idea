@@ -141,10 +141,10 @@ export const Footer: React.FC = () => {
             confidentiality.
           </div>
           <div style={{ display: 'flex', gap: '20px' }}>
-            <Link href="/about" className="footer-menu-link">
+            <Link href="/privacy-policy" className="footer-menu-link">
               Privacy Policy
             </Link>
-            <Link href="/about" className="footer-menu-link">
+            <Link href="/terms-and-conditions" className="footer-menu-link">
               Terms of Service
             </Link>
           </div>
