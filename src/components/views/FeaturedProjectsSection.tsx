@@ -46,10 +46,11 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
         </div>
 
         <div className="projects-editorial-grid">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
+              index={index}
               onSelect={(p) => setSelectedProject(p)}
             />
           ))}

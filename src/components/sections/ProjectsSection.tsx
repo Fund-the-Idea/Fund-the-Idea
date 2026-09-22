@@ -78,10 +78,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               No projects found in this category.
             </p>
           ) : (
-            filteredProjects.map((project) => (
+            filteredProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
+                index={index}
                 onSelect={(p) => onOpenProjectModal(p)}
               />
             ))

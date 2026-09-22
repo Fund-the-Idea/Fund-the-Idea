@@ -107,7 +107,7 @@ export const ScrollObserver: React.FC = () => {
 
       // 3. Standalone cards fallback
       const cards = document.querySelectorAll<HTMLElement>(
-        '.service-row, .process-col, .partner-entry, .project-case-item, .hurdle-row, .about-hurdle-card, .about-pillar-card, .about-metric-card, .about-persona-card'
+        '.service-row, .process-col, .partner-entry, .project-case-item, .project-stage-row, .hurdle-row, .about-hurdle-card, .about-pillar-card, .about-metric-card, .about-persona-card'
       );
       cards.forEach((card, index) => {
         primeOrReveal(card, index);

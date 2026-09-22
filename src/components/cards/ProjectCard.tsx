@@ -7,6 +7,7 @@ interface ProjectCardProps {
   project: Project;
   onSelect: (project: Project) => void;
   index?: number;
+  reverse?: boolean;
 }
 
 const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
@@ -27,7 +28,7 @@ const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value:
   'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index, reverse }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
   const [glarePos, setGlarePos] = useState<{ x: number; y: number; opacity: number }>({
@@ -35,6 +36,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
     y: 50,
     opacity: 0,
   });
+
+  // Alternating layout logic modeled after "How it Works":
+  // Index 0: Image Left, Text Right (stage-image-left)
+  // Index 1: Text Left, Image Right (stage-image-right)
+  // Index 2: Image Left, Text Right (stage-image-left)
+  // Index 3: Text Left, Image Right (stage-image-right)
+  const isImageLeft = reverse !== undefined ? !reverse : (index !== undefined ? index % 2 === 0 : true);
 
   // Resolve image and metric from props, verified ID/name lookup, or category fallback
   const normalizedId = (project.id || '').toLowerCase();
@@ -60,134 +68,151 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    // 3D Tilt angles (high-impact physical tilt +/- 13.5 deg)
-    const rotateX = ((y - centerY) / centerY) * -13.5;
-    const rotateY = ((x - centerX) / centerX) * 13.5;
+    const rotateX = ((y - centerY) / centerY) * -8.5;
+    const rotateY = ((x - centerX) / centerX) * 8.5;
 
     setTiltStyle({
-      transform: `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(12px)`,
+      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`,
       transition: 'transform 0.08s ease-out',
     });
 
     setGlarePos({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.42,
+      opacity: 0.35,
     });
   };
 
   const handleMouseLeave = () => {
     setTiltStyle({
-      transform: 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
+      transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
       transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
     });
     setGlarePos((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
-    <div
-      ref={cardRef}
-      className="project-case-item card-3d-interactive"
-      style={tiltStyle}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      tabIndex={0}
-      role="button"
-      aria-label={`View ${project.name} case study`}
-      onClick={() => onSelect(project)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(project);
-        }
-      }}
+    <article
+      className={`project-stage-row project-case-item ${isImageLeft ? 'stage-image-left' : 'stage-image-right'}`}
+      id={`project-card-${project.id}`}
     >
-      {/* 3D Kinetic Electric Border Beam */}
-      <div className="card-3d-border-beam" aria-hidden="true" />
-
-      {/* 3D Dynamic Specular Light Glare */}
+      {/* Media Column (Image on one side) */}
       <div
-        className="card-3d-glare"
-        style={{
-          background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.28), transparent 75%)`,
-          opacity: glarePos.opacity,
+        className="project-stage-media"
+        onClick={() => onSelect(project)}
+        role="button"
+        tabIndex={0}
+        aria-label={`Open case study for ${project.name}`}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(project);
+          }
         }}
-        aria-hidden="true"
-      />
+      >
+        <div
+          ref={cardRef}
+          className="project-media-card card-3d-interactive"
+          style={tiltStyle}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          {/* 3D Kinetic Electric Border Beam */}
+          <div className="card-3d-border-beam" aria-hidden="true" />
 
-      {/* Top Visual Preview Media with 3D Spatial Depth */}
-      {resolvedImageUrl ? (
-        <div className="project-card-media">
-          <img
-            src={resolvedImageUrl}
-            alt={`${project.name} interface preview`}
-            className="project-card-media-img"
-            loading="lazy"
+          {/* Specular Light Glare */}
+          <div
+            className="card-3d-glare"
+            style={{
+              background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.26), transparent 75%)`,
+              opacity: glarePos.opacity,
+            }}
+            aria-hidden="true"
           />
-          <div className="project-status-pill">
-            <span className="pulse-dot-emerald" />
-            <span>{project.status}</span>
-          </div>
-          {resolvedMetric && (
-            <div className="project-metric-pill">
-              <strong>{resolvedMetric.value}</strong>
-              <span>{resolvedMetric.label}</span>
+
+          {resolvedImageUrl ? (
+            <img
+              src={resolvedImageUrl}
+              alt={`${project.name} interface preview`}
+              className="project-media-img"
+              loading="lazy"
+            />
+          ) : (
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                background: 'linear-gradient(135deg, #070B14 0%, #111A2E 50%, #0A1122 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <span className="pulse-dot-emerald" />
             </div>
           )}
         </div>
-      ) : (
-        <div
-          className="project-card-media"
-          style={{
-            background: 'linear-gradient(135deg, #0d131f 0%, #172033 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+      </div>
+
+      {/* Content Column (Text on the other side) */}
+      <div className="project-stage-content">
+        <div className="project-stage-header">
+          <span className="project-category-badge">{project.category}</span>
+          <span className="project-status-badge">{project.status}</span>
+          {resolvedMetric && (
+            <span className="project-metric-tag">
+              <strong>{resolvedMetric.value}</strong> {resolvedMetric.label}
+            </span>
+          )}
+        </div>
+
+        <h3
+          className="project-stage-title"
+          onClick={() => onSelect(project)}
+          role="button"
+          tabIndex={0}
+          title="Click to view full context"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelect(project);
+            }
           }}
         >
-          <div className="project-status-pill">
-            <span className="pulse-dot-emerald" />
-            <span>{project.status}</span>
-          </div>
-        </div>
-      )}
+          {project.name}
+        </h3>
 
-      <div style={{ padding: '20px 24px 0 24px', flex: '1 1 auto', position: 'relative', zIndex: 3 }}>
-        <div className="project-meta-line" style={{ marginBottom: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {index !== undefined && (
-              <span className="project-sequence-badge">
-                0{index + 1}
-              </span>
-            )}
-            <span style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>{project.category}</span>
-          </div>
-          {!resolvedImageUrl && <span>{project.status}</span>}
-        </div>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>{project.name}</h3>
-        <p className="project-case-summary" style={{ fontSize: '0.9375rem', lineHeight: 1.55 }}>
+        <p className="project-stage-summary">
           {project.summary}
         </p>
 
-        <div className="project-quote-text" style={{ margin: '14px 0', fontSize: '0.875rem' }}>
-          &ldquo;{project.feedback.length > 110 ? `${project.feedback.substring(0, 110)}...` : project.feedback}&rdquo; &mdash;{' '}
-          <em>{project.feedbackAuthor}</em>
-        </div>
+        {project.feedback && (
+          <blockquote className="project-stage-quote">
+            &ldquo;{project.feedback}&rdquo;
+            {project.feedbackAuthor && (
+              <footer>&mdash; <em>{project.feedbackAuthor}</em></footer>
+            )}
+          </blockquote>
+        )}
 
-        <div className="project-tech-tags" style={{ marginTop: 'auto', paddingTop: '10px' }}>
+        <div className="project-tech-tags">
           {project.techStack.map((tech) => (
             <span key={tech} className="project-tech-tag">
               {tech}
             </span>
           ))}
         </div>
-      </div>
 
-      <div style={{ padding: '16px 24px 20px 24px', position: 'relative', zIndex: 3 }}>
-        <span className="text-link" style={{ fontSize: '0.875rem', fontWeight: 600 }}>
-          View Project Case Study &rarr;
-        </span>
+        <div className="project-stage-actions">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => onSelect(project)}
+          >
+            View Full Context &rarr;
+          </button>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };

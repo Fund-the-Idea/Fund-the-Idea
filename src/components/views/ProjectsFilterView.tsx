@@ -31,7 +31,7 @@ export const ProjectsFilterView: React.FC<ProjectsFilterViewProps> = ({ initialP
     const streamEl = streamRef.current;
     if (!streamEl) return;
 
-    const nodes = streamEl.querySelectorAll<HTMLElement>('.project-flow-node');
+    const nodes = streamEl.querySelectorAll<HTMLElement>('.project-stream-row');
     if (!nodes.length) return;
 
     const observer = new IntersectionObserver(
@@ -47,7 +47,7 @@ export const ProjectsFilterView: React.FC<ProjectsFilterViewProps> = ({ initialP
       },
       {
         root: null,
-        rootMargin: '-20% 0px -40% 0px',
+        rootMargin: '-15% 0px -35% 0px',
         threshold: 0.2,
       }
     );
@@ -58,13 +58,6 @@ export const ProjectsFilterView: React.FC<ProjectsFilterViewProps> = ({ initialP
 
   const handleSelectCategoryForContact = (cat: string) => {
     router.push(`/contact?type=${cat.toLowerCase()}`);
-  };
-
-  const scrollToProject = (index: number) => {
-    const el = document.getElementById(`project-flow-item-${index}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
   };
 
   return (
@@ -94,7 +87,7 @@ export const ProjectsFilterView: React.FC<ProjectsFilterViewProps> = ({ initialP
               <span className="pulse-dot-emerald" />
               <div className="telemetry-info">
                 <span className="telemetry-index">
-                  VENTURE 0{activeProjectIndex + 1} / 0{filteredProjects.length}
+                  ACTIVE VENTURE
                 </span>
                 {currentProject && (
                   <span className="telemetry-name" title={currentProject.name}>
@@ -107,88 +100,27 @@ export const ProjectsFilterView: React.FC<ProjectsFilterViewProps> = ({ initialP
         </div>
       </div>
 
-      {/* Alternating Flowing Stream Container */}
-      <div className="projects-flowing-stream" ref={streamRef}>
-        {/* Background Serpentine Flow Line Track */}
-        <div className="flowing-stream-track-backdrop" aria-hidden="true" />
-
+      {/* Alternating Projects Stream Container */}
+      <div className="projects-editorial-grid" ref={streamRef}>
         {filteredProjects.length === 0 ? (
           <p style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '48px 0' }}>
             No projects found in this category.
           </p>
         ) : (
-          filteredProjects.map((project, index) => {
-            const isLeft = index % 2 === 0;
-            const flowClass = isLeft ? 'flow-left' : 'flow-right';
-            const isLast = index === filteredProjects.length - 1;
-
-            return (
-              <React.Fragment key={project.id}>
-                {/* Project Card Node */}
-                <div
-                  id={`project-flow-item-${index}`}
-                  className={`project-flow-node ${flowClass} ${activeProjectIndex === index ? 'is-active-venture' : ''}`}
-                  data-index={index}
-                >
-                  <div className="project-flow-header">
-                    <span className="flow-step-marker">
-                      0{index + 1} &middot; {isLeft ? 'LEFT PHASE' : 'RIGHT PHASE'}
-                    </span>
-                    <span className="flow-category-marker">{project.category}</span>
-                  </div>
-
-                  <ProjectCard
-                    project={project}
-                    index={index}
-                    onSelect={(p) => setSelectedProject(p)}
-                  />
-                </div>
-
-                {/* Serpentine Connecting Flow Ray between Steps */}
-                {!isLast && (
-                  <div className={`stream-serpentine-connector ${isLeft ? 'connector-left-to-right' : 'connector-right-to-left'}`} aria-hidden="true">
-                    <svg viewBox="0 0 800 120" preserveAspectRatio="none" className="stream-connector-svg">
-                      <defs>
-                        <linearGradient id={`streamGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.8" />
-                          <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.9" />
-                          <stop offset="100%" stopColor="#10B981" stopOpacity="0.8" />
-                        </linearGradient>
-                      </defs>
-                      {isLeft ? (
-                        /* Curves from Left (30%) down to Right (70%) */
-                        <path
-                          d="M 240 10 C 240 80, 560 40, 560 110"
-                          fill="none"
-                          stroke={`url(#streamGrad-${index})`}
-                          strokeWidth="2.5"
-                          strokeDasharray="6 6"
-                          className="stream-animated-path"
-                        />
-                      ) : (
-                        /* Curves from Right (70%) down to Left (30%) */
-                        <path
-                          d="M 560 10 C 560 80, 240 40, 240 110"
-                          fill="none"
-                          stroke={`url(#streamGrad-${index})`}
-                          strokeWidth="2.5"
-                          strokeDasharray="6 6"
-                          className="stream-animated-path"
-                        />
-                      )}
-                    </svg>
-
-                    <div className="stream-flow-down-indicator">
-                      <span className="pulse-dot-emerald" />
-                      <span className="stream-flow-label">
-                        FLOW 0{index + 1} &rarr; 0{index + 2}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })
+          filteredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              id={`project-flow-item-${index}`}
+              className={`project-stream-row ${activeProjectIndex === index ? 'is-active-venture' : ''}`}
+              data-index={index}
+            >
+              <ProjectCard
+                project={project}
+                index={index}
+                onSelect={(p) => setSelectedProject(p)}
+              />
+            </div>
+          ))
         )}
       </div>
 
