@@ -6,6 +6,7 @@ import { Project } from '@/types';
 interface ProjectCardProps {
   project: Project;
   onSelect: (project: Project) => void;
+  index?: number;
 }
 
 const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
@@ -26,7 +27,7 @@ const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value:
   'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
   const [glarePos, setGlarePos] = useState<{ x: number; y: number; opacity: number }>({
@@ -153,7 +154,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
       <div style={{ padding: '20px 24px 0 24px', flex: '1 1 auto', position: 'relative', zIndex: 3 }}>
         <div className="project-meta-line" style={{ marginBottom: '10px' }}>
-          <span style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>{project.category}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {index !== undefined && (
+              <span className="project-sequence-badge">
+                0{index + 1}
+              </span>
+            )}
+            <span style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>{project.category}</span>
+          </div>
           {!resolvedImageUrl && <span>{project.status}</span>}
         </div>
         <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>{project.name}</h3>
