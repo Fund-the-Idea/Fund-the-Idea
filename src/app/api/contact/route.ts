@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { prisma } from '@/lib/prisma';
+import { sendLeadNotificationEmail } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, category, message } = body;
+    const { name, email, phone, category, message, conceptStage, primaryNeed } = body;
 
     // Server-side input validation
     if (!name || !email || !phone || !message) {
@@ -24,7 +23,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const recipientEmail = 'offfice.fundtheidea@gmail.com';
+    const recipientEmail = (process.env.ADMIN_EMAIL || 'office.fundtheidea@gmail.com').trim();
     const timestamp = new Date().toISOString();
 
     const cleanName = String(name).trim();
@@ -32,6 +31,14 @@ export async function POST(request: Request) {
     const cleanPhone = String(phone).trim();
     const cleanCategory = String(category || 'General').trim();
     const cleanMessage = String(message).trim();
+    const cleanConceptStage = conceptStage ? String(conceptStage).trim() : undefined;
+    const cleanPrimaryNeed = primaryNeed ? String(primaryNeed).trim() : undefined;
+
+    // Format message for database display including stage & need if provided
+    const stagePrefix = (cleanConceptStage || cleanPrimaryNeed)
+      ? `[Stage: ${cleanConceptStage || 'N/A'} | Requirement: ${cleanPrimaryNeed || 'N/A'}]\n\n`
+      : '';
+    const fullMessageForStorage = `${stagePrefix}${cleanMessage}`;
 
     // 1. Primary Persistence: Save directly to Supabase PostgreSQL database
     let dbSubmissionId = `lead_${Date.now()}`;
@@ -42,7 +49,7 @@ export async function POST(request: Request) {
           email: cleanEmail,
           phone: cleanPhone,
           category: cleanCategory,
-          message: cleanMessage,
+          message: fullMessageForStorage,
           status: 'New',
         },
       });
@@ -58,101 +65,48 @@ export async function POST(request: Request) {
       email: cleanEmail,
       phone: cleanPhone,
       category: cleanCategory,
+      conceptStage: cleanConceptStage,
+      primaryNeed: cleanPrimaryNeed,
       message: cleanMessage,
       recipientEmail,
       submittedAt: timestamp,
     };
 
-    // 2. Secondary Persistence: Save to local leads backup file
-    try {
-      const dataDir = path.join(process.cwd(), 'src', 'data');
-      const filePath = path.join(dataDir, 'leads.json');
+    // 2. Automated Email Dispatch to Admin
+    const emailResult = await sendLeadNotificationEmail(newLead);
 
-      let existingLeads: Array<typeof newLead> = [];
+    // Optional webhook dispatch if configured
+    if (process.env.CONTACT_WEBHOOK_URL) {
       try {
-        const fileContent = await fs.readFile(filePath, 'utf-8');
-        existingLeads = JSON.parse(fileContent);
-      } catch {
-        existingLeads = [];
-      }
-
-      existingLeads.push(newLead);
-      await fs.writeFile(filePath, JSON.stringify(existingLeads, null, 2), 'utf-8');
-    } catch (saveError) {
-      console.error('[Contact API] Notice on saving lead file:', saveError);
-    }
-
-    // 2. Email Dispatch via Cloud Provider (Resend or Webhook if environment configured)
-    let emailSent = false;
-    let providerUsed = 'stored';
-
-    if (process.env.RESEND_API_KEY) {
-      try {
-        const res = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: process.env.EMAIL_FROM || 'Fund The Idea <onboarding@resend.dev>',
-            to: [recipientEmail],
-            reply_to: newLead.email,
-            subject: `[Fund The Idea] New Inquiry: ${newLead.category} — ${newLead.name}`,
-            html: `
-              <h2>New Website Inquiry</h2>
-              <p><strong>Name:</strong> ${newLead.name}</p>
-              <p><strong>Email:</strong> ${newLead.email}</p>
-              <p><strong>Phone:</strong> ${newLead.phone}</p>
-              <p><strong>Category:</strong> ${newLead.category}</p>
-              <p><strong>Submitted At:</strong> ${newLead.submittedAt}</p>
-              <hr />
-              <h3>Message:</h3>
-              <p style="white-space: pre-line;">${newLead.message}</p>
-            `,
-          }),
-        });
-
-        if (res.ok) {
-          emailSent = true;
-          providerUsed = 'resend';
-        }
-      } catch (err) {
-        console.error('[Contact API] Resend email dispatch error:', err);
-      }
-    } else if (process.env.CONTACT_WEBHOOK_URL) {
-      try {
-        const res = await fetch(process.env.CONTACT_WEBHOOK_URL, {
+        await fetch(process.env.CONTACT_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newLead),
         });
-        if (res.ok) {
-          emailSent = true;
-          providerUsed = 'webhook';
-        }
       } catch (err) {
-        console.error('[Contact API] Webhook dispatch error:', err);
+        console.error('[Contact API] Webhook dispatch notice:', err);
       }
     }
 
-    // 3. Server-side log for real-time monitoring
+    // 4. Server-side log for real-time monitoring
     console.log('\n======================================================');
-    console.log(`📨 [NEW FORM SUBMISSION ROUTED TO: ${recipientEmail}]`);
-    console.log(`Name:      ${newLead.name}`);
+    console.log(`📨 [NEW IDEA SUBMISSION ROUTED TO: ${recipientEmail}]`);
+    console.log(`Founder:   ${newLead.name}`);
     console.log(`Email:     ${newLead.email}`);
     console.log(`Phone:     ${newLead.phone}`);
     console.log(`Category:  ${newLead.category}`);
+    if (newLead.conceptStage) console.log(`Stage:     ${newLead.conceptStage}`);
+    if (newLead.primaryNeed) console.log(`Need:      ${newLead.primaryNeed}`);
     console.log(`Time:      ${newLead.submittedAt}`);
-    console.log(`Details:   ${newLead.message}`);
-    console.log(`Status:    ${emailSent ? `Dispatched via ${providerUsed}` : 'Saved to data/leads.json'}`);
+    console.log(`Email:     ${emailResult.success ? `Dispatched via ${emailResult.provider}` : `Pending config (${emailResult.error || 'no credentials'})`}`);
     console.log('======================================================\n');
 
     return NextResponse.json({
       success: true,
       message: `Inquiry successfully received and routed to ${recipientEmail}`,
       lead: newLead,
-      emailSent,
+      emailSent: emailResult.success,
+      emailProvider: emailResult.provider,
     });
   } catch (error) {
     console.error('[Contact API Error]:', error);
