@@ -118,130 +118,243 @@ const PROCESS_STAGES: ProcessStage[] = [
 
 export const ProcessTimelineSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+
   const [activeStage, setActiveStage] = useState<string>('01');
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
-    if (!sectionEl) return;
+    const stackEl = stackRef.current;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stages = Array.from(sectionEl.querySelectorAll<HTMLElement>('.process-stage-row'));
+    if (!sectionEl || !stackEl) return;
 
-    if (prefersReducedMotion) {
-      stages.forEach((stage) => stage.classList.add('is-revealed'));
-      return;
-    }
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
 
-    // STAGE 01: Reveal shortly after page load with smooth spring so user visibly sees it come alive
-    const initialTimer = setTimeout(() => {
-      if (stages[0]) {
-        stages[0].classList.add('is-revealed');
+    const stages = Array.from(
+      sectionEl.querySelectorAll<HTMLElement>('.process-stage-row')
+    );
+
+    const spine = stackEl.querySelector<HTMLElement>(
+      '.process-timeline-spine'
+    );
+
+    const updateTimeline = () => {
+      const stackRect = stackEl.getBoundingClientRect();
+
+      /*
+       * Scroll progress through the complete process.
+       *
+       * 0   = beginning of process
+       * 1   = end of process
+       */
+      const viewportPoint = window.innerHeight * 0.48;
+
+      const rawProgress =
+        (viewportPoint - stackRect.top) / Math.max(stackRect.height, 1);
+
+      const progress = Math.min(1, Math.max(0, rawProgress));
+
+      if (spine) {
+        spine.style.setProperty(
+          '--timeline-progress',
+          `${progress * 100}%`
+        );
       }
-    }, 220);
 
-    // If page loaded while already scrolled down
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > 100) {
-      stages.forEach((stage) => {
-        const rect = stage.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.75) {
-          stage.classList.add('is-revealed');
-        }
-      });
-    }
-
-    // Scroll listener to animate subsequent stages alive as user reaches them
-    const handleScroll = () => {
-      const triggerY = window.innerHeight * 0.78;
+      /*
+       * Determine which stage is currently being viewed.
+       */
       let currentActive = '01';
+      let closestDistance = Number.POSITIVE_INFINITY;
 
       stages.forEach((stage) => {
         const rect = stage.getBoundingClientRect();
-        const stageNum = stage.getAttribute('data-stage') || '01';
+        const stageCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(stageCenter - viewportPoint);
 
-        // Check active for quick-nav
-        if (rect.top <= window.innerHeight * 0.5 && rect.bottom >= window.innerHeight * 0.2) {
-          currentActive = stageNum;
-        }
-
-        // Animate alive when element enters viewport
-        if (!stage.classList.contains('is-revealed')) {
-          if (rect.top <= triggerY && rect.bottom >= 0) {
-            stage.classList.add('is-revealed');
-          }
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          currentActive = stage.getAttribute('data-stage') || '01';
         }
       });
 
       setActiveStage(currentActive);
+
+      /*
+       * Add visual state to the markers.
+       */
+      stages.forEach((stage) => {
+        const stageNum = stage.getAttribute('data-stage') || '01';
+        const marker = stage.querySelector<HTMLElement>(
+          '.process-spine-marker'
+        );
+
+        if (marker) {
+          marker.classList.toggle(
+            'is-active',
+            stageNum === currentActive
+          );
+
+          marker.classList.toggle(
+            'is-passed',
+            Number(stageNum) < Number(currentActive)
+          );
+        }
+      });
+    };
+
+    /*
+     * Existing reveal animation.
+     */
+    if (prefersReducedMotion) {
+      stages.forEach((stage) => {
+        stage.classList.add('is-revealed');
+      });
+
+      updateTimeline();
+      return;
+    }
+
+    const initialTimer = window.setTimeout(() => {
+      stages[0]?.classList.add('is-revealed');
+    }, 220);
+
+    /*
+     * Reveal stages as they enter the viewport.
+     */
+    const revealStages = () => {
+      const triggerY = window.innerHeight * 0.78;
+
+      stages.forEach((stage) => {
+        const rect = stage.getBoundingClientRect();
+
+        if (
+          !stage.classList.contains('is-revealed') &&
+          rect.top <= triggerY &&
+          rect.bottom >= 0
+        ) {
+          stage.classList.add('is-revealed');
+        }
+      });
     };
 
     let ticking = false;
-    const onScroll = () => {
+
+    const handleScroll = () => {
       if (!ticking) {
-        requestAnimationFrame(() => {
-          handleScroll();
+        window.requestAnimationFrame(() => {
+          revealStages();
+          updateTimeline();
           ticking = false;
         });
+
         ticking = true;
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    /*
+     * Initial state.
+     */
+    revealStages();
+    updateTimeline();
 
-    // Initial check
-    handleScroll();
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    window.addEventListener('resize', handleScroll, {
+      passive: true,
+    });
 
     return () => {
-      clearTimeout(initialTimer);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.clearTimeout(initialTimer);
+
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, stageNum: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    stageNum: string
+  ) => {
     e.preventDefault();
+
     const targetEl = document.getElementById(`stage-${stageNum}`);
+
     if (targetEl) {
-      const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      const targetTop =
+        targetEl.getBoundingClientRect().top +
+        window.scrollY -
+        100;
+
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth',
+      });
     }
   };
 
   return (
-    <section ref={sectionRef} className="process-alternating-section">
+    <section
+      ref={sectionRef}
+      className="process-alternating-section"
+    >
       <div className="container">
-        {/* Quick Stage Navigation Pill Bar */}
-        <nav className="process-quick-nav" aria-label="Process Stages Quick Navigation">
+
+        {/* Quick Stage Navigation */}
+        <nav
+          className="process-quick-nav"
+          aria-label="Process Stages Quick Navigation"
+        >
           {PROCESS_STAGES.map((stage) => (
             <a
               key={stage.step}
               href={`#stage-${stage.stageNumber}`}
-              onClick={(e) => handleNavClick(e, stage.stageNumber)}
+              onClick={(e) =>
+                handleNavClick(e, stage.stageNumber)
+              }
               className={`process-nav-pill ${
                 activeStage === stage.stageNumber ? 'active' : ''
               }`}
             >
-              <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>
+              <span
+                style={{
+                  color: 'var(--brand-primary)',
+                  fontWeight: 700,
+                }}
+              >
                 {stage.stageNumber}
               </span>
-              <span>{stage.title.split(' ')[0]}</span>
+
+              <span>
+                {stage.title.split(' ')[0]}
+              </span>
             </a>
           ))}
         </nav>
 
-        {/* Alternating Journey Stack with Central Spine */}
-        <div className="process-stages-stack">
-          {/* Desktop Center Timeline Spine */}
-          <div className="process-timeline-spine" aria-hidden="true" />
+        {/* Process Timeline */}
+        <div
+          ref={stackRef}
+          className="process-stages-stack"
+        >
+
+          {/* Central Timeline */}
+          <div
+            className="process-timeline-spine"
+            aria-hidden="true"
+          >
+            {/* Scroll-driven travelling light */}
+            <span className="process-timeline-light" />
+
+            {/* Soft halo around travelling light */}
+            <span className="process-timeline-light-halo" />
+          </div>
 
           {PROCESS_STAGES.map((stage, index) => {
-            // Desktop alternating layout:
-            // Index 0 (Stage 01): Standard -> Content Left, Media Right
-            // Index 1 (Stage 02): Reversed -> Media Left, Content Right (Content on right, below Stage 01!)
-            // Index 2 (Stage 03): Standard -> Content Left, Media Right (Content on left, below Stage 02!)
-            // Index 3 (Stage 04): Reversed -> Media Left, Content Right (Content on right, below Stage 03!)
-            // Index 4 (Stage 05): Standard -> Content Left, Media Right (Content on left, below Stage 04!)
             const isReversed = index % 2 === 1;
 
             return (
@@ -250,16 +363,30 @@ export const ProcessTimelineSection: React.FC = () => {
                 id={`stage-${stage.stageNumber}`}
                 data-stage={stage.stageNumber}
                 className={`process-stage-row ${
-                  isReversed ? 'stage-reversed' : 'stage-standard'
+                  isReversed
+                    ? 'stage-reversed'
+                    : 'stage-standard'
                 }`}
               >
-                {/* Central Milestone Spine Node (Desktop Only) */}
-                <div className="process-spine-marker" aria-hidden="true">
-                  <span>{stage.stageNumber}</span>
+
+                {/* Eclipse Marker */}
+                <div
+                  className={`process-spine-marker ${
+                    activeStage === stage.stageNumber
+                      ? 'is-active'
+                      : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  <span className="process-eclipse-ring" />
+                  <span className="process-eclipse-core">
+                    {stage.stageNumber}
+                  </span>
                 </div>
 
-                {/* Stage Content Column */}
+                {/* Stage Content */}
                 <div className="process-stage-content">
+
                   <div className="process-stage-header">
                     <span className="process-timing-badge">
                       <svg
@@ -272,38 +399,61 @@ export const ProcessTimelineSection: React.FC = () => {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       >
-                        <circle cx="12" cy="12" r="10" />
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                        />
+
                         <polyline points="12 6 12 12 16 14" />
                       </svg>
+
                       {stage.timing}
                     </span>
                   </div>
 
-                  <h2 className="process-stage-title">{stage.title}</h2>
+                  <h2 className="process-stage-title">
+                    {stage.title}
+                  </h2>
 
-                  <p className="process-stage-summary">{stage.summary}</p>
+                  <p className="process-stage-summary">
+                    {stage.summary}
+                  </p>
 
-                  {/* Split Action Box: Founder vs FTI */}
+                  {/* Responsibilities */}
                   <div className="process-responsibilities-grid">
+
                     <div className="process-resp-card founder-card">
-                      <span className="process-resp-role">Founder Responsibility</span>
-                      <span className="process-resp-text">{stage.founderAction}</span>
+                      <span className="process-resp-role">
+                        Founder Responsibility
+                      </span>
+
+                      <span className="process-resp-text">
+                        {stage.founderAction}
+                      </span>
                     </div>
 
                     <div className="process-resp-card fti-card">
-                      <span className="process-resp-role">FTI Coordination</span>
-                      <span className="process-resp-text">{stage.ftiAction}</span>
+                      <span className="process-resp-role">
+                        FTI Coordination
+                      </span>
+
+                      <span className="process-resp-text">
+                        {stage.ftiAction}
+                      </span>
                     </div>
+
                   </div>
 
-                  {/* Deliverable Bar */}
+                  {/* Deliverable */}
                   <div className="process-deliverable-bar">
                     <strong>Deliverable:</strong>
                     <span>{stage.deliverable}</span>
                   </div>
+
                 </div>
 
-                {/* Tailored Media Column */}
+                {/* Stage Media */}
                 <div className="process-stage-media">
                   <ProcessMediaCard
                     step={stage.step}
@@ -315,6 +465,7 @@ export const ProcessTimelineSection: React.FC = () => {
                     imageAlt={stage.imageAlt}
                   />
                 </div>
+
               </article>
             );
           })}
