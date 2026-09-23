@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
 import { SectionIndex } from '@/components/ui/SectionIndex';
+import WhoWeAre from './aboutus/who-we-are';
 
 export const dynamic = 'force-static';
 
@@ -306,6 +307,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <WhoWeAre />
 
       {/* 7. PreFooter CTA */}
       <PreFooterCTA

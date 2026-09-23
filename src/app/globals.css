@@ -5,6 +5,8 @@
    ========================================================================== */
 @import "./privacy-policy//privacy-policy.css";
 @import "./terms-and-conditions/terms-and-condition.css";
+@import "./about/about.css";
+@import "./about/aboutus/capital/capital.css";
 
 :root,
 [data-theme="original"] {

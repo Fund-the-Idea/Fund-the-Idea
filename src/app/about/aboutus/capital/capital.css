@@ -1,0 +1,1072 @@
+/* =========================================================
+   CAPITAL MODAL
+   ========================================================= */
+
+.capital-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+
+  background: rgba(8, 17, 29, 0.58);
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  animation: capitalOverlayIn 0.45s ease forwards;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.capital-modal {
+  position: relative;
+
+  width: min(1080px, 100%);
+  max-height: calc(100vh - 64px);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 46px 50px 50px;
+
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(37, 99, 235, 0.06),
+      transparent 28%
+    ),
+    #ffffff;
+
+  border: 1px solid rgba(20, 45, 65, 0.08);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 40px 100px rgba(3, 20, 35, 0.28),
+    0 10px 35px rgba(3, 20, 35, 0.12);
+
+  scrollbar-width: thin;
+  scrollbar-color: #2563eb transparent;
+
+  animation: capitalModalIn 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+
+/* CUSTOM SCROLLBAR */
+
+.capital-modal::-webkit-scrollbar {
+  width: 7px;
+}
+
+.capital-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.capital-modal::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.55);
+  border-radius: 20px;
+}
+
+.capital-modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.8);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.capital-close {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 20;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(15, 45, 65, 0.1);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  color: #52677e;
+
+  font-size: 32px;
+  font-weight: 300;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.capital-close:hover {
+  transform: rotate(90deg) scale(1.06);
+
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  box-shadow:
+    0 8px 25px rgba(37, 99, 235, 0.15);
+}
+
+.capital-close:active {
+  transform: rotate(90deg) scale(0.96);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.capital-hero {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.02fr) minmax(390px, 0.98fr);
+
+  align-items: center;
+
+  min-height: 390px;
+
+  gap: 24px;
+}
+
+
+/* =========================================================
+   HERO LEFT CONTENT
+   ========================================================= */
+
+.capital-hero-content {
+  position: relative;
+  z-index: 3;
+
+  padding: 12px 0;
+}
+
+
+/* HEADER */
+
+.capital-header {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 24px;
+}
+
+
+/* DOLLAR ICON */
+
+.capital-icon {
+  flex: 0 0 auto;
+
+  width: 76px;
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 2px;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dbeafe,
+      #e5f1ff
+    );
+
+  color: #1d4ed8;
+
+  font-size: 39px;
+  font-weight: 700;
+
+  box-shadow:
+    0 15px 35px rgba(37, 99, 235, 0.1);
+
+  animation: capitalIconIn 0.7s 0.15s ease both;
+}
+
+
+/* HEADING WRAPPER */
+
+.capital-heading-wrap {
+  min-width: 0;
+}
+
+
+/* EYEBROW */
+
+.capital-eyebrow {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: #1d4ed8;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  line-height: 1.4;
+
+  animation: capitalTextIn 0.65s 0.18s ease both;
+}
+
+
+/* MAIN HEADING */
+
+.capital-header h2 {
+  margin: 0;
+
+  max-width: 570px;
+
+  color: #101a30;
+
+  font-size: clamp(42px, 4.2vw, 63px);
+
+  font-weight: 750;
+
+  line-height: 1.02;
+
+  letter-spacing: -2.8px;
+
+  animation: capitalHeadingIn 0.8s 0.1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.capital-header h2 span {
+  display: block;
+
+  color: #2563eb;
+}
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.capital-intro {
+  margin-top: 38px;
+
+  padding-left: 100px;
+
+  animation: capitalTextIn 0.7s 0.3s ease both;
+}
+
+.capital-intro p {
+  margin: 0;
+
+  max-width: 620px;
+
+  color: #637895;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  letter-spacing: 0.05px;
+}
+
+
+/* =========================================================
+   TREE VISUAL
+   ========================================================= */
+
+.capital-visual {
+  position: relative;
+
+  min-height: 390px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: -12px;
+
+  animation: capitalVisualIn 0.9s 0.15s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+
+/* GREEN GLOW BEHIND TREE */
+
+.capital-visual-glow {
+  position: absolute;
+
+  width: 310px;
+  height: 310px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(96, 165, 250, 0.38) 0%,
+      rgba(96, 165, 250, 0.17) 35%,
+      rgba(96, 165, 250, 0.05) 58%,
+      transparent 74%
+    );
+
+  filter: blur(18px);
+
+  animation: capitalGlow 5s ease-in-out infinite;
+}
+
+
+/* TREE */
+
+.capital-tree {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  max-width: 540px;
+
+  height: auto;
+
+  object-fit: contain;
+
+  transform-origin: center bottom;
+
+  filter:
+    drop-shadow(
+      0 20px 25px rgba(0, 80, 50, 0.08)
+    );
+
+  animation: capitalTreeFloat 6s
+    ease-in-out 1s infinite;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.capital-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 4px 0 28px;
+
+  background: #dfe7ed;
+
+  animation: capitalDividerIn 0.7s 0.4s ease both;
+}
+
+
+/* =========================================================
+   CAPITAL GRID
+   ========================================================= */
+
+.capital-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 0 14px 4px;
+
+  animation: capitalCardsIn 0.7s 0.35s ease both;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.capital-card {
+  position: relative;
+
+  min-height: 205px;
+
+  overflow: hidden;
+
+  padding: 26px 27px 28px;
+
+  border: 1px solid #dfe8ef;
+
+  border-radius: 21px;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* DECORATIVE CORNER */
+
+.capital-card::after {
+  content: "";
+
+  position: absolute;
+
+  right: -34px;
+  bottom: -42px;
+
+  width: 102px;
+  height: 102px;
+
+  border-radius: 50%;
+
+  background: rgba(219, 234, 254, 0.65);
+
+  transition:
+    transform 0.5s ease,
+    background 0.4s ease;
+}
+
+
+/* CARD HOVER */
+
+.capital-card:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(37, 99, 235, 0.22);
+
+  box-shadow:
+    0 18px 40px rgba(17, 68, 72, 0.09);
+}
+
+.capital-card:hover::after {
+  transform: scale(1.35);
+
+  background: rgba(219, 234, 254, 0.9);
+}
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.capital-card-icon {
+  position: relative;
+  z-index: 2;
+
+  width: 49px;
+  height: 49px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 14px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 23px;
+  font-weight: 700;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.capital-card:hover .capital-card-icon {
+  transform: translateY(-3px) rotate(-4deg);
+
+  background: #dbeafe;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.capital-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.capital-card h3 {
+  margin: 0 0 12px;
+
+  color: #142039;
+
+  font-size: 19px;
+
+  font-weight: 750;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.3px;
+}
+
+.capital-card p {
+  margin: 0;
+
+  max-width: 470px;
+
+  color: #7386a0;
+
+  font-size: 14.5px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes capitalOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes capitalModalIn {
+  from {
+    opacity: 0;
+    transform:
+      translateY(28px)
+      scale(0.965);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes capitalIconIn {
+  from {
+    opacity: 0;
+    transform:
+      translateY(15px)
+      scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes capitalHeadingIn {
+  from {
+    opacity: 0;
+    transform:
+      translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+}
+
+
+@keyframes capitalTextIn {
+  from {
+    opacity: 0;
+    transform:
+      translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+}
+
+
+@keyframes capitalVisualIn {
+  from {
+    opacity: 0;
+    transform:
+      translateX(35px)
+      scale(0.93);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateX(0)
+      scale(1);
+  }
+}
+
+
+@keyframes capitalTreeFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(0.3deg);
+  }
+}
+
+
+@keyframes capitalGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+
+@keyframes capitalDividerIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+
+@keyframes capitalCardsIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .capital-overlay {
+    padding: 20px;
+  }
+
+  .capital-modal {
+    max-height: calc(100vh - 40px);
+
+    padding: 38px 34px 38px;
+
+    border-radius: 26px;
+  }
+
+  .capital-hero {
+    grid-template-columns: 1fr 0.9fr;
+
+    min-height: 350px;
+
+    gap: 10px;
+  }
+
+  .capital-header {
+    gap: 18px;
+  }
+
+  .capital-icon {
+    width: 64px;
+    height: 64px;
+
+    border-radius: 18px;
+
+    font-size: 32px;
+  }
+
+  .capital-header h2 {
+    font-size: clamp(38px, 5vw, 52px);
+
+    letter-spacing: -2.2px;
+  }
+
+  .capital-intro {
+    padding-left: 82px;
+
+    margin-top: 28px;
+  }
+
+  .capital-intro p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .capital-visual {
+    min-height: 340px;
+  }
+
+  .capital-tree {
+    max-width: 450px;
+  }
+
+  .capital-grid {
+    padding: 0;
+
+    gap: 14px;
+  }
+
+  .capital-card {
+    min-height: 200px;
+
+    padding: 23px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .capital-overlay {
+    align-items: flex-start;
+
+    padding: 12px;
+  }
+
+  .capital-modal {
+    width: 100%;
+
+    max-height: calc(100vh - 24px);
+
+    padding: 30px 20px 28px;
+
+    border-radius: 23px;
+  }
+
+  /* CLOSE */
+
+  .capital-close {
+    top: 13px;
+    right: 13px;
+
+    width: 43px;
+    height: 43px;
+
+    font-size: 27px;
+  }
+
+
+  /* HERO */
+
+  .capital-hero {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+
+    gap: 4px;
+  }
+
+
+  /* LEFT */
+
+  .capital-hero-content {
+    width: 100%;
+
+    padding: 12px 0 0;
+  }
+
+
+  /* HEADER */
+
+  .capital-header {
+    display: block;
+  }
+
+
+  /* ICON */
+
+  .capital-icon {
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 19px;
+
+    border-radius: 17px;
+
+    font-size: 29px;
+  }
+
+
+  /* EYEBROW */
+
+  .capital-eyebrow {
+    margin-bottom: 12px;
+
+    font-size: 10.5px;
+
+    letter-spacing: 1.55px;
+  }
+
+
+  /* HEADING */
+
+  .capital-header h2 {
+    max-width: 100%;
+
+    font-size: clamp(36px, 10vw, 48px);
+
+    line-height: 1.02;
+
+    letter-spacing: -2px;
+  }
+
+
+  /* INTRO */
+
+  .capital-intro {
+    margin-top: 23px;
+
+    padding-left: 0;
+  }
+
+  .capital-intro p {
+    max-width: 100%;
+
+    font-size: 14px;
+
+    line-height: 1.72;
+  }
+
+
+  /* TREE */
+
+  .capital-visual {
+    width: 100%;
+
+    min-height: 0;
+
+    margin: -2px 0 2px;
+
+    padding: 0;
+  }
+
+  .capital-tree {
+    width: 112%;
+
+    max-width: 500px;
+
+    margin: -5px auto -18px;
+  }
+
+  .capital-visual-glow {
+    width: 220px;
+    height: 220px;
+
+    filter: blur(15px);
+  }
+
+
+  /* DIVIDER */
+
+  .capital-divider {
+    margin: 3px 0 19px;
+  }
+
+
+  /* GRID */
+
+  .capital-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+    padding: 0;
+  }
+
+
+  /* CARD */
+
+  .capital-card {
+    min-height: auto;
+
+    padding: 21px 20px 23px;
+
+    border-radius: 18px;
+  }
+
+  .capital-card-icon {
+    width: 44px;
+    height: 44px;
+
+    margin-bottom: 17px;
+
+    border-radius: 13px;
+
+    font-size: 20px;
+  }
+
+  .capital-card h3 {
+    margin-bottom: 8px;
+
+    font-size: 17px;
+  }
+
+  .capital-card p {
+    font-size: 13.5px;
+
+    line-height: 1.65;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .capital-overlay {
+    padding: 8px;
+  }
+
+  .capital-modal {
+    max-height: calc(100vh - 16px);
+
+    padding: 26px 16px 24px;
+
+    border-radius: 20px;
+  }
+
+  .capital-close {
+    top: 10px;
+    right: 10px;
+
+    width: 39px;
+    height: 39px;
+
+    font-size: 24px;
+  }
+
+  .capital-icon {
+    width: 53px;
+    height: 53px;
+
+    margin-bottom: 16px;
+
+    border-radius: 15px;
+
+    font-size: 26px;
+  }
+
+  .capital-eyebrow {
+    font-size: 9.5px;
+
+    letter-spacing: 1.3px;
+  }
+
+  .capital-header h2 {
+    font-size: 34px;
+
+    letter-spacing: -1.7px;
+  }
+
+  .capital-intro {
+    margin-top: 19px;
+  }
+
+  .capital-intro p {
+    font-size: 13.5px;
+  }
+
+  .capital-tree {
+    width: 118%;
+
+    margin-top: -4px;
+    margin-bottom: -20px;
+  }
+
+  .capital-card {
+    padding: 19px;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .capital-overlay,
+  .capital-modal,
+  .capital-icon,
+  .capital-eyebrow,
+  .capital-header h2,
+  .capital-intro,
+  .capital-visual,
+  .capital-tree,
+  .capital-divider,
+  .capital-grid,
+  .capital-visual-glow {
+    animation: none !important;
+  }
+
+  .capital-card,
+  .capital-card-icon,
+  .capital-close,
+  .capital-card::after {
+    transition: none !important;
+  }
+}
