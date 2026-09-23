@@ -8,6 +8,7 @@ import { WhatsAppFab } from '@/components/ui/WhatsAppFab';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 import { BackgroundAtmosphere } from '@/components/ui/BackgroundAtmosphere';
 import { ScrollObserver } from '@/components/ui/ScrollObserver';
+import { CursorFollower } from '@/components/ui/CursorFollower';
 
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
@@ -73,6 +74,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <CursorFollower />
         <ScrollObserver />
         <BackgroundAtmosphere />
         <Navbar />

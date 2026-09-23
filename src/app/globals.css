@@ -5540,3 +5540,78 @@ main,
     transform: none !important;
   }
 }
+
+/* =========================================================
+   GLOBAL CUSTOM CURSOR FOLLOWER
+   Subtle, performant, hardware-accelerated follower
+   ========================================================= */
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 999999;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-cursor-follower.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.custom-cursor-follower.is-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.custom-cursor-follower-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+  border: 1.5px solid var(--brand-primary, #0F52BA);
+  background-color: var(--brand-primary-glow, rgba(15, 82, 186, 0.25));
+  box-shadow: 0 0 12px var(--brand-primary-glow, rgba(15, 82, 186, 0.3));
+  opacity: 0.7;
+  transform: translate(-50%, -50%) scale(1);
+  will-change: transform, border-color, background-color, box-shadow, opacity;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hovering over interactive elements */
+.custom-cursor-follower.is-hovering .custom-cursor-follower-ring {
+  transform: translate(-50%, -50%) scale(1.45);
+  opacity: 0.9;
+  border-color: var(--brand-primary, #0F52BA);
+  background-color: var(--brand-primary-glow, rgba(15, 82, 186, 0.35));
+  box-shadow: 0 0 18px var(--brand-primary-glow, rgba(15, 82, 186, 0.45)),
+              inset 0 0 6px var(--brand-primary-glow, rgba(15, 82, 186, 0.3));
+}
+
+/* Active click / pointerdown */
+.custom-cursor-follower.is-active .custom-cursor-follower-ring {
+  transform: translate(-50%, -50%) scale(0.85);
+  opacity: 1;
+  background-color: var(--brand-primary, #0F52BA);
+  border-color: var(--brand-primary, #0F52BA);
+  box-shadow: 0 0 22px var(--brand-primary-glow, rgba(15, 82, 186, 0.5));
+}
+
+/* Pure touch-only mobile devices with no mouse or fine pointer attached */
+@media (hover: none) and (pointer: coarse) and (not (any-pointer: fine)) {
+  .custom-cursor-follower {
+    display: none !important;
+  }
+}
+

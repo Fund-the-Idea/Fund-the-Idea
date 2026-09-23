@@ -1,0 +1,192 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+
+export const CursorFollower: React.FC = () => {
+  const followerRef = useRef<HTMLDivElement | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // Only disable entirely if device is strictly touch-only with no mouse/fine pointer available
+    const isPureTouchDevice =
+      window.matchMedia('(hover: none) and (pointer: coarse) and (not (any-pointer: fine))').matches;
+
+    if (isPureTouchDevice) {
+      return;
+    }
+
+    const follower = followerRef.current;
+    if (!follower) return;
+
+    // Check if user prefers reduced motion.
+    // Instead of killing the follower, use direct tracking (LERP = 1) so it doesn't cause vestibular lag.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const getLerpFactor = () => (prefersReducedMotion.matches ? 1.0 : 0.18);
+    let lerpFactor = getLerpFactor();
+
+    const handleMotionPreferenceChange = () => {
+      lerpFactor = getLerpFactor();
+    };
+    prefersReducedMotion.addEventListener?.('change', handleMotionPreferenceChange);
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let isVisible = false;
+    let hasPosition = false;
+    let isMoving = false;
+    let rafId: number | null = null;
+
+    const render = () => {
+      if (hasPosition) {
+        currentX += (targetX - currentX) * lerpFactor;
+        currentY += (targetY - currentY) * lerpFactor;
+        follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      }
+
+      rafId = requestAnimationFrame(render);
+    };
+
+    const handlePointerMove = (e: PointerEvent | MouseEvent) => {
+      // Ignore pure touch events on hybrid screens
+      if ('pointerType' in e && e.pointerType === 'touch') {
+        if (isVisible) {
+          isVisible = false;
+          follower.classList.remove('is-visible');
+          follower.classList.add('is-hidden');
+        }
+        return;
+      }
+
+      targetX = e.clientX;
+      targetY = e.clientY;
+
+      if (!hasPosition) {
+        hasPosition = true;
+        currentX = targetX;
+        currentY = targetY;
+        follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      }
+
+      if (!isVisible) {
+        isVisible = true;
+        follower.classList.add('is-visible');
+        follower.classList.remove('is-hidden');
+      }
+
+      if (!isMoving) {
+        isMoving = true;
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const handlePointerLeave = () => {
+      isVisible = false;
+      follower.classList.remove('is-visible');
+      follower.classList.add('is-hidden');
+    };
+
+    const handlePointerEnter = (e: PointerEvent | MouseEvent) => {
+      if ('pointerType' in e && e.pointerType === 'touch') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      currentX = targetX;
+      currentY = targetY;
+      hasPosition = true;
+      follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      isVisible = true;
+      follower.classList.add('is-visible');
+      follower.classList.remove('is-hidden');
+    };
+
+    const handlePointerDown = (e: PointerEvent | MouseEvent) => {
+      if ('pointerType' in e && e.pointerType === 'touch') return;
+      follower.classList.add('is-active');
+    };
+
+    const handlePointerUp = () => {
+      follower.classList.remove('is-active');
+    };
+
+    // Interactive element detection via event delegation
+    const INTERACTIVE_SELECTOR =
+      'a, button, [role="button"], input, textarea, select, label, summary, [tabindex]:not([tabindex="-1"]), [class*="card"], [class*="btn"], [class*="button"], [class*="nav-"], [class*="tab"], img, video, svg, [data-cursor-interactive]';
+
+    const checkInteractive = (element: Element | null): boolean => {
+      if (!element) return false;
+      if (element.closest(INTERACTIVE_SELECTOR)) return true;
+
+      try {
+        const computed = window.getComputedStyle(element);
+        if (computed.cursor === 'pointer') return true;
+      } catch {
+        // In case element is detached or not styled
+      }
+
+      return false;
+    };
+
+    const handlePointerOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (checkInteractive(target)) {
+        follower.classList.add('is-hovering');
+      }
+    };
+
+    const handlePointerOut = (e: MouseEvent) => {
+      const related = e.relatedTarget as HTMLElement | null;
+      if (!checkInteractive(related)) {
+        follower.classList.remove('is-hovering');
+      }
+    };
+
+    // Attach listeners
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('mousemove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    document.documentElement.addEventListener('pointerleave', handlePointerLeave);
+    document.documentElement.addEventListener('pointerenter', handlePointerEnter);
+    document.addEventListener('mouseover', handlePointerOver, { passive: true });
+    document.addEventListener('mouseout', handlePointerOut, { passive: true });
+
+    // Handle window blur / focus
+    window.addEventListener('blur', handlePointerLeave);
+
+    return () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      prefersReducedMotion.removeEventListener?.('change', handleMotionPreferenceChange);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('mousemove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
+      document.documentElement.removeEventListener('pointerleave', handlePointerLeave);
+      document.documentElement.removeEventListener('pointerenter', handlePointerEnter);
+      document.removeEventListener('mouseover', handlePointerOver);
+      document.removeEventListener('mouseout', handlePointerOut);
+      window.removeEventListener('blur', handlePointerLeave);
+    };
+  }, []);
+
+  // Reset interactive/active states on route changes
+  useEffect(() => {
+    if (followerRef.current) {
+      followerRef.current.classList.remove('is-hovering');
+      followerRef.current.classList.remove('is-active');
+    }
+  }, [pathname]);
+
+  return (
+    <div
+      ref={followerRef}
+      className="custom-cursor-follower is-hidden"
+      aria-hidden="true"
+    >
+      <div className="custom-cursor-follower-ring" />
+    </div>
+  );
+};
