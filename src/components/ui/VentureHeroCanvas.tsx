@@ -359,12 +359,6 @@ export const VentureHeroCanvas: React.FC = () => {
       aria-label="Interactive 3D Venture Constellation Network"
     >
       <canvas ref={canvasRef} className="venture-3d-canvas" />
-
-      {/* Floating 3D Telemetry HUD Pill */}
-      <div className="venture-3d-hud-pill">
-        <span className="venture-hud-pulse" />
-        <span className="venture-hud-text">3D Venture Constellation &middot; Drag to Orbit</span>
-      </div>
     </div>
   );
 };

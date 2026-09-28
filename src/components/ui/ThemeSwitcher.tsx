@@ -149,6 +149,7 @@ export const ThemeSwitcher: React.FC = () => {
       className="theme-switcher-root"
       ref={containerRef}
       aria-label="Executive Design & Atmosphere Switcher"
+      style={{ display: 'none' }}
     >
       {isOpen && (
         <div className="theme-switcher-panel" role="dialog" aria-modal="false">
