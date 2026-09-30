@@ -45,7 +45,7 @@ export const FeaturedPartnersSection: React.FC<FeaturedPartnersSectionProps> = (
           </Link>
         </div>
 
-        <div className="partners-directory-grid">
+        <div className={`partners-directory-grid ${partners.length === 1 ? 'is-single' : ''}`}>
           {partners.map((partner) => (
             <PartnerCard
               key={partner.id}

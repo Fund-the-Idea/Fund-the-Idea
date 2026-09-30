@@ -551,8 +551,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {filteredPartners.map((p) => (
                         <tr key={p.id}>
                           <td>
-                            <div className="admin-item-primary">{p.name}</div>
-                            <div className="admin-item-slug">slug: /{p.id}</div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                              {p.logoUrl && (
+                                <img
+                                  src={p.logoUrl}
+                                  alt=""
+                                  style={{ width: '28px', height: '28px', objectFit: 'contain', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}
+                                />
+                              )}
+                              <div>
+                                <div className="admin-item-primary">{p.name}</div>
+                                <div className="admin-item-slug">slug: /{p.id}</div>
+                              </div>
+                            </div>
                           </td>
                           <td>
                             <span className="admin-pill-tag">{p.category}</span>

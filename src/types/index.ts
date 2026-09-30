@@ -10,6 +10,7 @@ export interface Partner {
   stats: string;
   website: string;
   published?: boolean;
+  logoUrl?: string;
 }
 
 export interface Project {

@@ -127,88 +127,21 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const PARTNERS: Partner[] = [
   {
-    id: 'aegis-capital',
-    name: 'Aegis Capital Ventures',
-    category: 'Venture Capital',
-    tag: 'Seed & Pre-Seed Syndication',
-    shortDesc:
-      'Early-stage venture fund backing technical founders in enterprise software, distributed systems, and intelligent infrastructure.',
-    fullProfile:
-      'Aegis Capital participates in pre-seed and seed rounds ranging from $250k to $1.5M. They specialize in enterprise software, data infrastructure, and AI systems with high technical barriers to entry.',
-    services:
-      'Pre-seed syndication, SAFE note structuring, customer introductions to Fortune 500 CISOs and CIOs.',
-    collaboration:
-      'Regular deal-flow review through Fund The Idea; fast-track 10-day diligence process for vetted concept submissions.',
-    stats: '$85M AUM · 48 portfolio companies · 6 exits',
-    website: 'https://aegisvc.example.com',
-    published: true,
-  },
-  {
-    id: 'hyperion-lab',
-    name: 'Hyperion Systems Lab',
+    id: 'rivomind',
+    name: 'RivoMind',
+    logoUrl: '/images/partners/rivomind.jpg',
     category: 'Tech & AI Lab',
-    tag: 'LLMs & High-Performance Computing',
+    tag: 'Next-Gen Software & AI Studio',
     shortDesc:
-      'Advanced engineering lab building custom LLM fine-tuning pipelines, low-latency APIs, and edge computing architectures.',
+      'Premier engineering and technology studio delivering high-performance full-stack architectures, custom AI systems, and venture-grade production applications.',
     fullProfile:
-      'Hyperion provides dedicated engineering squads for projects requiring deep artificial intelligence, high-throughput streaming, or embedded hardware integration.',
+      'RivoMind is our primary technology co-builder and software engineering studio. They specialize in transforming raw product ideas into enterprise-grade web, mobile, and intelligent AI platforms with battle-tested sprint cadences and modern infrastructure.',
     services:
-      'Model fine-tuning, retrieval-augmented generation (RAG), scalable backend architecture, and vector database clustering.',
+      'Full-stack web & native mobile engineering, AI agent systems & LLM fine-tuning, cloud infrastructure, and rapid venture MVP execution.',
     collaboration:
-      'Embeds 2-4 senior engineers into approved Fund The Idea projects for accelerated 8-week production sprints.',
-    stats: '24 production AI models deployed · 100% senior engineering team',
-    website: 'https://hyperionlab.example.com',
-    published: true,
-  },
-  {
-    id: 'apex-studio',
-    name: 'Apex Product Studio',
-    category: 'Product Studio',
-    tag: 'MVP Engineering & UI/UX',
-    shortDesc:
-      'Boutique design and software studio transforming raw ideas into polished, high-converting digital products.',
-    fullProfile:
-      'Apex specializes in rapid product definition, high-fidelity interactive design systems, and rapid full-stack web and mobile development.',
-    services:
-      'UI/UX design systems, Next.js / React Native development, user onboarding optimization, and technical roadmap authoring.',
-    collaboration:
-      'Acts as fractional product & design co-founders during initial venture incubation.',
-    stats: '36 products launched · Average time-to-market: 6 weeks',
-    website: 'https://apexstudio.example.com',
-    published: true,
-  },
-  {
-    id: 'velocity-growth',
-    name: 'Velocity Growth Partners',
-    category: 'Growth Agency',
-    tag: 'B2B SaaS Growth & GTM',
-    shortDesc:
-      'Data-driven go-to-market studio helping newly launched platforms acquire their first 100 paying enterprise accounts.',
-    fullProfile:
-      'Velocity designs and executes full-funnel customer acquisition campaigns, inbound content moats, outbound pipeline automation, and sales motion playbooks.',
-    services:
-      'Go-to-market strategy, outbound sales automation, search positioning, conversion optimization, and customer retention analytics.',
-    collaboration:
-      'Partners with Fund The Idea ventures right before launch to guarantee strong initial traction metrics.',
-    stats: '$18M net new ARR generated for early-stage ventures',
-    website: 'https://velocitygrowth.example.com',
-    published: true,
-  },
-  {
-    id: 'lex-venture',
-    name: 'LexVenture Counsel',
-    category: 'Legal & Mentorship',
-    tag: 'Venture Formation & IP',
-    shortDesc:
-      'Startup legal boutique specialized in founder vesting, Delaware C-Corp incorporation, SAFE documentation, and IP defense.',
-    fullProfile:
-      'LexVenture provides institutional-grade legal foundation for founders to prevent costly cap table or intellectual property disputes down the line.',
-    services:
-      'Delaware C-Corp setup, cap table modeling, SAFE & convertible note issuance, IP assignment, and regulatory review.',
-    collaboration:
-      'Provides standard formation packages and deferred-fee legal counsel for Fund The Idea incubated startups.',
-    stats: '500+ venture formations · $300M+ in financings advised',
-    website: 'https://lexventure.example.com',
+      'Primary engineering partner for Fund The Idea founders; delivers milestone-driven software sprints aligned with capital allocation.',
+    stats: 'Enterprise-grade software delivery · High-velocity engineering squads',
+    website: 'https://rivomind.com',
     published: true,
   },
 ];

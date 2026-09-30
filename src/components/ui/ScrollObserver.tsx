@@ -139,9 +139,57 @@ export const ScrollObserver: React.FC = () => {
       }, 50);
     };
 
+    // 3. Global Card Hover Animation Latency Engine (2.5s persistence)
+    // Ensures card animations, 3D border beams, and elevation linger for 2.5s after cursor leaves
+    const activeCardTimers = new Map<HTMLElement, NodeJS.Timeout>();
+    const CARD_SELECTOR =
+      '.card-3d-interactive, .benchmark-card-3d, .about-pillar-card, .about-metric-card, .about-persona-card, .about-hurdle-card, .process-resp-card, .process-col, .service-row, .metric-col, .partner-entry, .project-media-card, .capability-image-frame, .process-media-card';
+
+    const handleGlobalMouseOver = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(CARD_SELECTOR);
+      if (!card) return;
+
+      const existingTimer = activeCardTimers.get(card);
+      if (existingTimer) {
+        clearTimeout(existingTimer);
+        activeCardTimers.delete(card);
+      }
+      card.classList.add('is-animating');
+    };
+
+    const handleGlobalMouseOut = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(CARD_SELECTOR);
+      if (!card) return;
+
+      const related = e.relatedTarget as Node | null;
+      if (related && card.contains(related)) {
+        return; // Pointer moved to a child element inside the same card
+      }
+
+      const existingTimer = activeCardTimers.get(card);
+      if (existingTimer) {
+        clearTimeout(existingTimer);
+      }
+
+      // Latency of 2.5 seconds (2500ms) before turning animation off
+      const timer = setTimeout(() => {
+        card.classList.remove('is-animating');
+        activeCardTimers.delete(card);
+      }, 2500);
+
+      activeCardTimers.set(card, timer);
+    };
+
+    document.addEventListener('mouseover', handleGlobalMouseOver, { passive: true });
+    document.addEventListener('mouseout', handleGlobalMouseOut, { passive: true });
+
     return () => {
       window.removeEventListener('scroll', updateProgress);
       document.removeEventListener('click', handleAnchorClick);
+      document.removeEventListener('mouseover', handleGlobalMouseOver);
+      document.removeEventListener('mouseout', handleGlobalMouseOut);
+      activeCardTimers.forEach((timer) => clearTimeout(timer));
+      activeCardTimers.clear();
       clearTimeout(timer1);
       clearTimeout(timer2);
       observer.disconnect();

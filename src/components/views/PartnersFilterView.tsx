@@ -24,6 +24,11 @@ export const PartnersFilterView: React.FC<PartnersFilterViewProps> = ({ initialP
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedPartner, setSelectedPartner] = useState<Partner | null>(null);
 
+  const availableCategories = useMemo(() => {
+    const cats = new Set(initialPartners.map((p) => p.category));
+    return ['All', ...Array.from(cats)];
+  }, [initialPartners]);
+
   const filteredPartners = useMemo(() => {
     if (activeCategory === 'All') return initialPartners;
     return initialPartners.filter((p) => p.category === activeCategory);
@@ -36,7 +41,7 @@ export const PartnersFilterView: React.FC<PartnersFilterViewProps> = ({ initialP
   return (
     <>
       <div className="category-filter-nav" id="partnerFilterNav">
-        {CATEGORIES.map((cat) => (
+        {availableCategories.map((cat) => (
           <button
             key={cat}
             className={`filter-tab ${activeCategory === cat ? 'active' : ''}`}
@@ -55,7 +60,7 @@ export const PartnersFilterView: React.FC<PartnersFilterViewProps> = ({ initialP
         ))}
       </div>
 
-      <div className="partners-directory-grid">
+      <div className={`partners-directory-grid ${filteredPartners.length === 1 ? 'is-single' : ''}`}>
         {filteredPartners.length === 0 ? (
           <p style={{ gridColumn: '1/-1', color: 'var(--text-muted)', padding: '24px 0' }}>
             No partners found in this category.

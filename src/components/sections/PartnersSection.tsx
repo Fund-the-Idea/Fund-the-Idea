@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Partner } from '@/types';
 import { SectionIndex } from '@/components/ui/SectionIndex';
 import { Button } from '@/components/ui/Button';
+import { PartnerCard } from '@/components/cards/PartnerCard';
 
 interface PartnersSectionProps {
   initialPartners?: Partner[];
@@ -86,38 +87,18 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           ))}
         </div>
 
-        <div className="partners-directory-grid" id="partnersContainer">
+        <div className={`partners-directory-grid ${filteredPartners.length === 1 ? 'is-single' : ''}`} id="partnersContainer">
           {filteredPartners.length === 0 ? (
             <p style={{ gridColumn: '1/-1', color: 'var(--text-muted)', padding: '24px 0' }}>
               No partners found in this category.
             </p>
           ) : (
             filteredPartners.map((partner) => (
-              <div
+              <PartnerCard
                 key={partner.id}
-                className="partner-entry"
-                tabIndex={0}
-                role="button"
-                aria-label={`View ${partner.name} details`}
-                onClick={() => onOpenPartnerModal(partner)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onOpenPartnerModal(partner);
-                  }
-                }}
-              >
-                <div>
-                  <h3>{partner.name}</h3>
-                  <span className="partner-category-label">
-                    {partner.category} &middot; {partner.tag}
-                  </span>
-                  <p className="partner-entry-desc">{partner.shortDesc}</p>
-                </div>
-                <div>
-                  <span className="text-link">Partner Profile &rarr;</span>
-                </div>
-              </div>
+                partner={partner}
+                onSelect={onOpenPartnerModal}
+              />
             ))
           )}
         </div>

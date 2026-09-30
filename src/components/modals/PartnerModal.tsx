@@ -69,12 +69,35 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({
         </button>
 
         <div className="modal-inner">
-          <h2 id="partnerModalTitle" className="modal-title">
-            {partner.name}
-          </h2>
-          <span className="modal-meta-label">
-            {partner.category} &middot; {partner.tag}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '14px' }}>
+            <div style={{
+              width: '54px',
+              height: '54px',
+              borderRadius: '12px',
+              border: '1px solid var(--border-subtle)',
+              background: '#ffffff',
+              padding: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
+              flexShrink: 0
+            }}>
+              <img
+                src={partner.logoUrl || '/images/partners/rivomind.jpg'}
+                alt={`${partner.name} logo`}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '8px' }}
+              />
+            </div>
+            <div>
+              <h2 id="partnerModalTitle" className="modal-title" style={{ margin: 0 }}>
+                {partner.name}
+              </h2>
+              <span className="modal-meta-label" style={{ display: 'block', marginTop: '4px' }}>
+                {partner.category} &middot; {partner.tag}
+              </span>
+            </div>
+          </div>
           <p className="modal-lead-desc">{partner.fullProfile}</p>
 
           <div className="modal-split-data">

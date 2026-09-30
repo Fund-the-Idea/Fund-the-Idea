@@ -28,7 +28,7 @@ export const HomeInteractivePreview: React.FC<HomeInteractivePreviewProps> = ({
   return (
     <>
       {/* Featured Partners Grid */}
-      <div className="partners-directory-grid">
+      <div className={`partners-directory-grid ${partners.length === 1 ? 'is-single' : ''}`}>
         {partners.map((partner) => (
           <PartnerCard
             key={partner.id}

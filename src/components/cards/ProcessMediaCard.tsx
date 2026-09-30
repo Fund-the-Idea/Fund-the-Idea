@@ -22,6 +22,8 @@ export const ProcessMediaCard: React.FC<ProcessMediaCardProps> = ({
   imageAlt,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isHoverActive, setIsHoverActive] = useState(false);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
   const [glarePos, setGlarePos] = useState<{ x: number; y: number; opacity: number }>({
     x: 50,
@@ -33,6 +35,12 @@ export const ProcessMediaCard: React.FC<ProcessMediaCardProps> = ({
   const [hasError, setHasError] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    setIsHoverActive(true);
+
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -56,17 +64,34 @@ export const ProcessMediaCard: React.FC<ProcessMediaCardProps> = ({
   };
 
   const handleMouseLeave = () => {
-    setTiltStyle({
-      transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
-      transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-    });
-    setGlarePos((prev) => ({ ...prev, opacity: 0 }));
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+    }
+
+    // 2.5s latency: keep 3D tilt, glare, and active animation for 2.5 seconds after cursor leaves
+    leaveTimerRef.current = setTimeout(() => {
+      setTiltStyle({
+        transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
+        transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+      });
+      setGlarePos((prev) => ({ ...prev, opacity: 0 }));
+      setIsHoverActive(false);
+      leaveTimerRef.current = null;
+    }, 2500);
   };
+
+  React.useEffect(() => {
+    return () => {
+      if (leaveTimerRef.current) {
+        clearTimeout(leaveTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div
       ref={cardRef}
-      className="process-media-card card-3d-interactive"
+      className={`process-media-card card-3d-interactive ${isHoverActive ? 'is-animating' : ''}`}
       style={tiltStyle}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}

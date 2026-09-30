@@ -68,7 +68,20 @@ export async function getPartners(options?: { includeUnpublished?: boolean }): P
     });
 
     if (partners && partners.length > 0) {
-      return partners as unknown as Partner[];
+      const enriched = partners.map((p) => {
+        const curated = PARTNERS.find(
+          (cp) => cp.id === p.id || cp.name.toLowerCase() === p.name.toLowerCase()
+        );
+        return {
+          ...p,
+          logoUrl: (p as any).logoUrl || curated?.logoUrl || '/images/partners/rivomind.jpg',
+        } as unknown as Partner;
+      });
+
+      const rivo = enriched.filter((p) => p.name.toLowerCase().includes('rivomind') || p.id === 'rivomind');
+      if (rivo.length > 0) return rivo;
+
+      return fallbackPartners;
     }
 
     // Fall back to curated partners if database has no records yet
