@@ -28,7 +28,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm install
+        run: npm install --include=dev
 
       - name: Generate Prisma Client
         run: npx prisma generate
@@ -47,7 +47,6 @@ jobs:
 
     env:
       NEXT_TELEMETRY_DISABLED: 1
-      NODE_ENV: production
       # Dummy/Placeholder database URL to satisfy Prisma schema during static page builds
       DATABASE_URL: "postgresql://ci_runner:ci_runner_pass@localhost:5432/ci_db"
 
@@ -72,10 +71,12 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
 
       - name: Install Dependencies
-        run: npm install
+        run: npm install --include=dev
 
       - name: Generate Prisma Client
         run: npx prisma generate
 
       - name: Build Next.js Application
+        env:
+          NODE_ENV: production
         run: npm run build
