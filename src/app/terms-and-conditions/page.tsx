@@ -253,7 +253,7 @@ export default function TermsAndConditionsPage() {
 
                   <li>
                     Do not attempt to gain unauthorized access to another
-                    user's account or platform systems.
+                    user&apos;s account or platform systems.
                   </li>
 
                   <li>
@@ -331,14 +331,14 @@ export default function TermsAndConditionsPage() {
                 <h2>Intellectual Property</h2>
 
                 <p>
-                  Fund The Idea's website, software, interface, branding,
+                  Fund The Idea&apos;s website, software, interface, branding,
                   logos, graphics, text, design, and platform functionality
                   are protected by applicable intellectual-property laws.
                 </p>
 
                 <p>
                   Users must not copy, reproduce, modify, distribute, sell,
-                  or commercially exploit Fund The Idea's proprietary
+                  or commercially exploit Fund The Idea&apos;s proprietary
                   materials without appropriate authorization.
                 </p>
 
@@ -528,7 +528,7 @@ export default function TermsAndConditionsPage() {
 
                 <p>
                   Updated terms will be published on this page. The
-                  "Last updated" date will be changed when appropriate.
+                  &quot;Last updated&quot; date will be changed when appropriate.
                 </p>
 
                 <p>

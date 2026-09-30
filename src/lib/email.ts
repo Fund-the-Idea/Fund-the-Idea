@@ -194,7 +194,6 @@ ${lead.message}
       const pass = process.env.SMTP_PASS.trim();
 
       // Dynamically load nodemailer to prevent missing module errors during builds
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const nodemailerModule = await import('nodemailer' as any).catch(() => null);
       if (!nodemailerModule) {
         throw new Error('nodemailer package is not installed. Run: npm install');

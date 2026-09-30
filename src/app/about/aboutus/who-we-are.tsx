@@ -304,7 +304,7 @@ export default function WhoWeAre() {
 
                 <div>
                   <strong>Technology</strong>
-                  <span>Build what's next</span>
+                  <span>Build what&apos;s next</span>
                 </div>
               </div>
 
