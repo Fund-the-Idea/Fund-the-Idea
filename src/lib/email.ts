@@ -1,5 +1,3 @@
-// Type-only import to ensure static typecheck passes seamlessly
-import type nodemailer from 'nodemailer';
 
 export interface EmailLeadPayload {
   name: string;
@@ -224,8 +222,8 @@ ${lead.message}
 
       console.log(`[Email Service] Notification successfully sent to ${adminEmail} via SMTP. ID: ${info.messageId}`);
       return { success: true, provider: 'smtp', messageId: info.messageId };
-    } catch (smtpError: any) {
-      console.error('[Email Service] SMTP dispatch error:', smtpError?.message || smtpError);
+    } catch (smtpError: unknown) {
+      console.error('[Email Service] SMTP dispatch error:', smtpError instanceof Error ? smtpError.message : smtpError);
       // Fall through to Resend if available
     }
   }
@@ -257,8 +255,8 @@ ${lead.message}
         const errData = await res.text();
         console.error('[Email Service] Resend API error response:', errData);
       }
-    } catch (resendError: any) {
-      console.error('[Email Service] Resend dispatch error:', resendError?.message || resendError);
+    } catch (resendError: unknown) {
+      console.error('[Email Service] Resend dispatch error:', resendError instanceof Error ? resendError.message : resendError);
     }
   }
 
