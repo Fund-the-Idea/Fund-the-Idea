@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 
 interface ContactFormProps {
   initialCategory?: string;
-  onSuccessSubmit: (lead: LeadFormData, whatsappUrl: string, mailtoUrl: string) => void;
+  onSuccessSubmit: (lead: LeadFormData, whatsappUrl: string) => void;
 }
 
 interface CategoryConfig {
@@ -16,72 +16,22 @@ interface CategoryConfig {
   badge: string;
   icon: string;
   description: string;
-  subField1: {
-    label: string;
-    options: string[];
-    default: string;
-  };
-  subField2: {
-    label: string;
-    options: string[];
-    default: string;
-  };
 }
 
 const INQUIRY_CATEGORIES: CategoryConfig[] = [
   {
     id: 'Idea Support',
-    label: 'Submit Concept / Idea Support',
+    label: 'Idea Support & Funding',
     badge: 'Founders',
     icon: 'idea',
-    description: 'Pitch a platform concept for syndicated funding & dedicated studio engineering.',
-    subField1: {
-      label: 'Current Project Maturity',
-      options: [
-        'Concept / Whitepaper',
-        'Technical Architecture Spec',
-        'Working Functional Prototype',
-        'Early Revenue & Traction',
-      ],
-      default: 'Concept / Whitepaper',
-    },
-    subField2: {
-      label: 'Primary Partnership Requirement',
-      options: [
-        'Pre-Seed / Seed Capital',
-        'Dedicated Engineering Studio',
-        'Operator Mentorship & Advisory',
-        'Customer Acquisition & GTM',
-      ],
-      default: 'Pre-Seed / Seed Capital',
-    },
+    description: 'Pitch an early concept for syndicated funding & dedicated studio development.',
   },
   {
     id: 'Investment',
     label: 'Investor Syndicate Ingestion',
     badge: 'Investors',
     icon: 'capital',
-    description: 'Co-invest alongside leading seed syndicates and vetted venture studios.',
-    subField1: {
-      label: 'Investor Profile & Ticket Size',
-      options: [
-        'Angel / Private Office ($10k - $50k)',
-        'Syndicate Co-Lead ($50k - $250k)',
-        'Institutional VC / Fund ($250k+)',
-        'Strategic Ecosystem Allocator',
-      ],
-      default: 'Angel / Private Office ($10k - $50k)',
-    },
-    subField2: {
-      label: 'Primary Sector Focus',
-      options: [
-        'AI & Autonomous SaaS',
-        'HealthTech & Digital Health',
-        'ClimateTech & Clean Energy',
-        'FinTech & Global Settlement',
-      ],
-      default: 'AI & Autonomous SaaS',
-    },
+    description: 'Co-invest alongside leading syndicates and vetted venture studios.',
   },
   {
     id: 'Development',
@@ -89,107 +39,13 @@ const INQUIRY_CATEGORIES: CategoryConfig[] = [
     badge: 'Studios',
     icon: 'code',
     description: 'Deploy engineering squads to build production platforms with funded founders.',
-    subField1: {
-      label: 'Studio Core Capability',
-      options: [
-        'Full-Stack Web & Mobile Engineering',
-        'AI, LLM & Machine Learning Lab',
-        'Cloud Infrastructure & DevOps',
-        'Product Design System & UI/UX',
-      ],
-      default: 'Full-Stack Web & Mobile Engineering',
-    },
-    subField2: {
-      label: 'Available Studio Capacity',
-      options: [
-        'Immediate Deployment (Within 2 Weeks)',
-        'Dedicated Squad Pod (Next Quarter)',
-        'Equity / Co-Founding Engineering',
-        'Technical Due Diligence & Audit',
-      ],
-      default: 'Immediate Deployment (Within 2 Weeks)',
-    },
-  },
-  {
-    id: 'Mentorship',
-    label: 'Sector Advisory & Executive Mentorship',
-    badge: 'Mentors',
-    icon: 'mentor',
-    description: 'Advise venture founders through technical hurdles, regulatory rails, and scaling.',
-    subField1: {
-      label: 'Domain Advisory Expertise',
-      options: [
-        'Healthcare & Clinical Compliance',
-        'Venture Scale & Seed Fundraising',
-        'Enterprise AI & Architecture',
-        'Regulatory & FinTech Operations',
-      ],
-      default: 'Healthcare & Clinical Compliance',
-    },
-    subField2: {
-      label: 'Involvement Model',
-      options: [
-        'Strategic Advisory Board',
-        'Hands-on Weekly Founder Mentorship',
-        'Commercial Introductions & BD',
-        'Angel Advisor / Co-Investor',
-      ],
-      default: 'Strategic Advisory Board',
-    },
-  },
-  {
-    id: 'Marketing',
-    label: 'Growth, Marketing & GTM',
-    badge: 'Growth',
-    icon: 'growth',
-    description: 'Accelerate user acquisition, corporate pilots, and international market launch.',
-    subField1: {
-      label: 'Growth Focus Area',
-      options: [
-        'B2B Enterprise Pipeline & Sales',
-        'Product-Led Growth (PLG) & Virality',
-        'Founder PR & Brand Positioning',
-        'Global Cross-Border Expansion',
-      ],
-      default: 'B2B Enterprise Pipeline & Sales',
-    },
-    subField2: {
-      label: 'Target Geography',
-      options: [
-        'North America (US & Canada)',
-        'Europe & UK',
-        'Asia-Pacific & Emerging Markets',
-        'Global Multi-Region',
-      ],
-      default: 'North America (US & Canada)',
-    },
   },
   {
     id: 'Other',
     label: 'General Inquiry & Ecosystem Desk',
     badge: 'General',
     icon: 'other',
-    description: 'Press inquiries, institutional partnerships, and bespoke venture questions.',
-    subField1: {
-      label: 'Inquiry Nature',
-      options: [
-        'Press, Media & Speaking Request',
-        'Institutional Ecosystem Partnership',
-        'Careers & Studio Joining',
-        'General Question / Feedback',
-      ],
-      default: 'Press, Media & Speaking Request',
-    },
-    subField2: {
-      label: 'Estimated Timeline',
-      options: [
-        'Urgent (Within 48 Hours)',
-        'This Month',
-        'Quarterly / Future Planning',
-        'Exploratory',
-      ],
-      default: 'Urgent (Within 48 Hours)',
-    },
+    description: 'Press inquiries, ecosystem partnerships, and bespoke venture questions.',
   },
 ];
 
@@ -364,8 +220,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     phone: '',
     email: '',
     category: initialConfig.id,
-    conceptStage: initialConfig.subField1.default,
-    primaryNeed: initialConfig.subField2.default,
     message: '',
   });
 
@@ -382,8 +236,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       setFormData((prev) => ({
         ...prev,
         category: matched.id,
-        conceptStage: matched.subField1.default,
-        primaryNeed: matched.subField2.default,
       }));
     }
   }, [initialCategory]);
@@ -397,8 +249,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     setFormData((prev) => ({
       ...prev,
       category: matched.id,
-      conceptStage: matched.subField1.default,
-      primaryNeed: matched.subField2.default,
     }));
   };
 
@@ -431,22 +281,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
-          </svg>
-        );
-      case 'mentor':
-        return (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
-        );
-      case 'growth':
-        return (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-            <polyline points="17 6 23 6 23 12" />
           </svg>
         );
       default:
@@ -511,22 +345,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       setIsSubmitting(false);
     }
 
-    const stageNote = formData.conceptStage
-      ? `${activeCategoryConfig.subField1.label}: ${formData.conceptStage}\n${activeCategoryConfig.subField2.label}: ${formData.primaryNeed}\n`
-      : '';
-
     const waText = encodeURIComponent(
-      `*NEW INQUIRY — FUND THE IDEA*\nName: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nInquiry Category: ${activeCategoryConfig.label}\n${stageNote}Details:\n${leadData.message}`
+      `*NEW INQUIRY — FUND THE IDEA*\nName: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nInquiry Category: ${activeCategoryConfig.label}\n\nDetails:\n${leadData.message}`
     );
     const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`;
 
-    const emailSubj = encodeURIComponent(`Inquiry: [${leadData.category}] ${leadData.name}`);
-    const emailBody = encodeURIComponent(
-      `Full Name: ${leadData.name}\nPhone: ${leadData.phone}\nEmail: ${leadData.email}\nCategory: ${activeCategoryConfig.label}\n${stageNote}\nOverview:\n${leadData.message}\n`
-    );
-    const mailtoUrl = `mailto:${SITE_CONFIG.adminEmail}?subject=${emailSubj}&body=${emailBody}`;
-
-    onSuccessSubmit(leadData, waUrl, mailtoUrl);
+    onSuccessSubmit(leadData, waUrl);
 
     // Reset form
     setFormData({
@@ -534,8 +358,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       phone: '',
       email: '',
       category: initialConfig.id,
-      conceptStage: initialConfig.subField1.default,
-      primaryNeed: initialConfig.subField2.default,
       message: '',
     });
     setErrors({});
@@ -544,7 +366,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   return (
     <form id="contactForm" noValidate onSubmit={handleSubmit}>
       {/* 1. Master Category Dropdown */}
-      <div style={{ marginBottom: '16px' }}>
+      <div style={{ marginBottom: '20px' }}>
         <SmartDropdown
           label="Select Inquiry Type"
           value={formData.category}
@@ -561,32 +383,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         />
       </div>
 
-      {/* 2. Contextual 2-Column Aligned Sub-Dropdowns */}
-      <div className="smart-dropdown-subgrid">
-        <SmartDropdown
-          label={activeCategoryConfig.subField1.label}
-          value={formData.conceptStage || activeCategoryConfig.subField1.default}
-          options={activeCategoryConfig.subField1.options.map((opt) => ({
-            value: opt,
-            label: opt,
-          }))}
-          onChange={(val) => setFormData((prev) => ({ ...prev, conceptStage: val }))}
-          ariaLabel={activeCategoryConfig.subField1.label}
-        />
-
-        <SmartDropdown
-          label={activeCategoryConfig.subField2.label}
-          value={formData.primaryNeed || activeCategoryConfig.subField2.default}
-          options={activeCategoryConfig.subField2.options.map((opt) => ({
-            value: opt,
-            label: opt,
-          }))}
-          onChange={(val) => setFormData((prev) => ({ ...prev, primaryNeed: val }))}
-          ariaLabel={activeCategoryConfig.subField2.label}
-        />
-      </div>
-
-      {/* 3. Standard Inputs */}
+      {/* 2. Standard Responsive Inputs */}
       <div className="form-grid-2">
         <div className="form-row">
           <label className="form-label" htmlFor="leadName">
@@ -687,7 +484,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </Button>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center', flexWrap: 'wrap' }}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14, flexShrink: 0 }}>
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />

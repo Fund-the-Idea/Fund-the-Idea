@@ -312,15 +312,19 @@ export const VentureHeroCanvas: React.FC = () => {
     };
   }, []);
 
-  // Interactive mouse / touch drag handlers
+  // Interactive mouse drag handlers (touch left free for native vertical page scrolling)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     isInteracting.current = true;
     prevMousePos.current = { x: e.clientX, y: e.clientY };
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    try {
+      (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {}
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isInteracting.current) {
+      if (e.pointerType === 'touch') return;
       // Subtle mouse tilt when hovering
       const rect = containerRef.current?.getBoundingClientRect();
       if (!rect) return;
@@ -342,7 +346,9 @@ export const VentureHeroCanvas: React.FC = () => {
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     isInteracting.current = false;
     try {
-      (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      if ((e.target as HTMLElement).hasPointerCapture?.(e.pointerId)) {
+        (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      }
     } catch {}
   };
 

@@ -35,18 +35,18 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -9.5;
-    const rotateY = ((x - centerX) / centerX) * 9.5;
+    const rotateX = ((y - centerY) / centerY) * -7.0;
+    const rotateY = ((x - centerX) / centerX) * 7.0;
 
     setTiltStyle({
-      transform: `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`,
+      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`,
       transition: 'transform 0.08s ease-out',
     });
 
     setGlarePos({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.35,
+      opacity: 0.28,
     });
   };
 
@@ -55,16 +55,15 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
       clearTimeout(leaveTimerRef.current);
     }
 
-    // 2.5s latency: keep 3D tilt, glare, and active animation for 2.5 seconds after cursor leaves
     leaveTimerRef.current = setTimeout(() => {
       setTiltStyle({
-        transform: 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
-        transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+        transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
+        transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
       });
       setGlarePos((prev) => ({ ...prev, opacity: 0 }));
       setIsHoverActive(false);
       leaveTimerRef.current = null;
-    }, 2500);
+    }, 1800);
   };
 
   useEffect(() => {
@@ -84,10 +83,8 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
   const capabilities = [
     'Next.js & React',
     'Custom AI & LLMs',
-    'Cloud Infrastructure',
-    'Enterprise Web Apps',
-    'Native Mobile Apps',
-    'Milestone Sprints',
+    'Cloud & DevOps',
+    'Rapid MVPs',
   ];
 
   return (
@@ -115,14 +112,14 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
       <div
         className="card-3d-glare"
         style={{
-          background: `radial-gradient(circle 440px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.28), transparent 75%)`,
+          background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.25), transparent 75%)`,
           opacity: glarePos.opacity,
         }}
         aria-hidden="true"
       />
 
       <div className="flagship-partner-inner">
-        {/* Left Column: Media & Animated Logo Showcase Frame */}
+        {/* Media & Animated Logo Showcase Frame */}
         <div className="flagship-partner-media-col">
           <div className="flagship-logo-display-frame">
             <div className="flagship-logo-ambient-aura" aria-hidden="true" />
@@ -133,8 +130,8 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
                 src={logoSrc}
                 alt={`${partner.name} logo`}
                 className="flagship-logo-img"
-                width={140}
-                height={140}
+                width={76}
+                height={76}
                 loading="eager"
                 decoding="async"
                 onError={(e) => {
@@ -150,17 +147,15 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
                 <span className="fallback-symbol">R</span>
               </div>
             )}
-
-
           </div>
         </div>
 
-        {/* Right Column: Narrative, Capabilities & Actions */}
+        {/* Narrative, Capabilities & Actions */}
         <div className="flagship-partner-content-col">
           <div className="flagship-partner-eyebrow">
-            <span>PRIMARY TECHNOLOGY LAB</span>
+            <span>FEATURED TECH STUDIO</span>
             <span className="eyebrow-divider">&middot;</span>
-            <span>{partner.tag || 'Next-Gen Software & AI Studio'}</span>
+            <span>{partner.tag || 'AI & Full-Stack Lab'}</span>
           </div>
 
           <h2 className="flagship-partner-name">{partner.name}</h2>
@@ -179,21 +174,15 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
             ))}
           </div>
 
-          {/* Key Value Propositions */}
-          <div className="flagship-features-grid">
-            <div className="flagship-feature-item">
-              <span className="feature-icon"></span>
-              <div>
-                <strong>5-Day Technical Scoping</strong>
-                <span>Architecture feasibility and sprint roadmap scoping</span>
-              </div>
+          {/* Compact Value Highlights */}
+          <div className="flagship-highlights-strip">
+            <div className="flagship-highlight-pill">
+              <span className="highlight-icon"></span>
+              <span>5-Day Technical Scoping</span>
             </div>
-            <div className="flagship-feature-item">
-              <span className="feature-icon"></span>
-              <div>
-                <strong>100% Founder IP Ownership</strong>
-                <span>Direct code commits, mutual NDA, and zero hidden warrants</span>
-              </div>
+            <div className="flagship-highlight-pill">
+              <span className="highlight-icon"></span>
+              <span>100% Founder IP Ownership</span>
             </div>
           </div>
 
@@ -207,14 +196,14 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
                 onSelect(partner);
               }}
             >
-              Explore Partner Profile &rarr;
+              Explore Studio Profile &rarr;
             </button>
             <a
               href="/contact?type=partner"
               className="text-link"
               onClick={(e) => e.stopPropagation()}
             >
-              Partner Collaboration &rarr;
+              Collaborate &rarr;
             </a>
           </div>
         </div>

@@ -1,20 +1,27 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 export const CursorFollower: React.FC = () => {
   const followerRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
+  const [isEnabled, setIsEnabled] = useState(false);
 
   useEffect(() => {
-    // Only disable entirely if device is strictly touch-only with no mouse/fine pointer available
-    const isPureTouchDevice =
-      window.matchMedia('(hover: none) and (pointer: coarse) and (not (any-pointer: fine))').matches;
+    const isTouchOrSmall =
+      typeof window !== 'undefined' &&
+      (window.innerWidth <= 1024 ||
+        window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+        'ontouchstart' in window);
 
-    if (isPureTouchDevice) {
-      return;
+    if (!isTouchOrSmall) {
+      setIsEnabled(true);
     }
+  }, []);
+
+  useEffect(() => {
+    if (!isEnabled) return;
 
     const follower = followerRef.current;
     if (!follower) return;
@@ -170,7 +177,7 @@ export const CursorFollower: React.FC = () => {
       document.removeEventListener('mouseout', handlePointerOut);
       window.removeEventListener('blur', handlePointerLeave);
     };
-  }, []);
+  }, [isEnabled]);
 
   // Reset interactive/active states on route changes
   useEffect(() => {
@@ -179,6 +186,10 @@ export const CursorFollower: React.FC = () => {
       followerRef.current.classList.remove('is-active');
     }
   }, [pathname]);
+
+  if (!isEnabled) {
+    return null;
+  }
 
   return (
     <div

@@ -21,16 +21,9 @@ export const ContactView: React.FC = () => {
         return 'Investment';
       case 'development':
       case 'studio':
-        return 'Development';
-      case 'marketing':
-      case 'growth':
-        return 'Marketing';
       case 'partner':
       case 'partnership':
-        return 'Partnership';
-      case 'mentorship':
-      case 'mentor':
-        return 'Mentorship';
+        return 'Development';
       default:
         return 'Idea Support';
     }
@@ -38,12 +31,10 @@ export const ContactView: React.FC = () => {
 
   const [submittedLead, setSubmittedLead] = useState<LeadFormData | null>(null);
   const [successWhatsAppUrl, setSuccessWhatsAppUrl] = useState('');
-  const [successMailtoUrl, setSuccessMailtoUrl] = useState('');
 
-  const handleSuccessSubmit = (lead: LeadFormData, waUrl: string, mailtoUrl: string) => {
+  const handleSuccessSubmit = (lead: LeadFormData, waUrl: string) => {
     setSubmittedLead(lead);
     setSuccessWhatsAppUrl(waUrl);
-    setSuccessMailtoUrl(mailtoUrl);
   };
 
   return (
@@ -54,12 +45,12 @@ export const ContactView: React.FC = () => {
         description="Whether you have an early concept that needs capital and software development, or represent a venture syndicate or studio, submit a confidential briefing."
       />
 
-      <section style={{ padding: '80px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+      <section className="contact-view-section">
         <div className="container contact-open-layout">
-          {/* Left Column: Founder Trust & Assessment Lifecycle Rail */}
+          {/* Left Column: Direct Desk & Founder Trust */}
           <div className="contact-details-block">
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 700, marginBottom: '12px' }}>
-              Venture Assessment Lifecycle
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '12px', letterSpacing: '-0.02em' }}>
+              Direct Venture Desk
             </h2>
             <p
               style={{
@@ -69,52 +60,34 @@ export const ContactView: React.FC = () => {
                 marginBottom: '24px',
               }}
             >
-              Every concept submitted undergoes structured diligence by operating partners and technical leads. Here is what happens once you submit:
+              Share your vision. Our managing partners and engineering leads review every submission within 48 hours under mutual non-disclosure.
             </p>
 
-            {/* 3-Step Visual Roadmap */}
-            <div className="trust-timeline-list">
-              <div className="trust-timeline-step">
-                <div className="trust-step-dot">1</div>
-                <div className="trust-step-content">
-                  <h4>Confidential Ingestion</h4>
-                  <p>Encrypted receipt logged under mutual non-disclosure. Your IP and source code remain 100% yours.</p>
+            {/* Quick Trust Highlights */}
+            <div className="contact-trust-grid">
+              <div className="contact-trust-card">
+                <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
+                  ⚡ 48-Hour Review SLA
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                  Direct review by partners. No automated reject filters.
                 </div>
               </div>
 
-              <div className="trust-timeline-step">
-                <div className="trust-step-dot">2</div>
-                <div className="trust-step-content">
-                  <h4>48-Hour Technical Review</h4>
-                  <p>Senior engineering studio architects evaluate technical feasibility, stack choices, and product scope.</p>
+              <div className="contact-trust-card">
+                <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
+                  🔒 100% IP Ownership
                 </div>
-              </div>
-
-              <div className="trust-timeline-step">
-                <div className="trust-step-dot">3</div>
-                <div className="trust-step-content">
-                  <h4>Syndicate &amp; Studio Match</h4>
-                  <p>Vetted opportunities are paired with co-investors, dedicated dev studios, and sector advisors.</p>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                  Strict mutual NDA. Your concept &amp; code remain yours.
                 </div>
-              </div>
-            </div>
-
-            {/* 48-Hour Review SLA Guarantee Banner */}
-            <div className="trust-sla-banner" style={{ marginBottom: '24px' }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <div>
-                <h5>48-Hour Response Commitment</h5>
-                <p>Direct review by managing partners within two business days. No boilerplate automated rejection queues.</p>
               </div>
             </div>
 
             {/* Direct Channels */}
-            <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '20px', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '14px' }}>
-                Direct Partner Desk
+            <div className="contact-channels-group">
+              <h3 className="contact-channels-heading">
+                Direct Channels
               </h3>
 
               <div className="contact-channel-item">
@@ -135,21 +108,14 @@ export const ContactView: React.FC = () => {
                 <a href={SITE_CONFIG.links.email} className="channel-link">
                   {SITE_CONFIG.adminEmail}
                 </a>
-                <span className="channel-caption">Pitch decks, studio portfolios, and term sheet drafts</span>
+                <span className="channel-caption">Pitch decks, portfolios, and term sheets</span>
               </div>
-            </div>
-
-            <div className="confidentiality-notice">
-              <strong>100% Confidentiality Guarantee</strong>
-              <br />
-              All concept details and IP submitted to Fund The Idea are protected under strict confidentiality.
-              Your idea, code, and intellectual property remain entirely yours.
             </div>
           </div>
 
-          {/* Right Column: Interactive Form */}
+          {/* Right Column: Clean Streamlined Form */}
           <div>
-            <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '32px' }}>
+            <div className="contact-form-container">
               <ContactForm
                 initialCategory={getInitialCategory(rawType)}
                 onSuccessSubmit={handleSuccessSubmit}
@@ -163,7 +129,6 @@ export const ContactView: React.FC = () => {
       <SuccessModal
         lead={submittedLead}
         whatsappUrl={successWhatsAppUrl}
-        mailtoUrl={successMailtoUrl}
         isOpen={!!submittedLead}
         onClose={() => setSubmittedLead(null)}
       />
