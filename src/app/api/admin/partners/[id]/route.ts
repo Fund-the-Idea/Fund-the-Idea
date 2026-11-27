@@ -2,11 +2,15 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
 export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -72,9 +76,11 @@ export async function PUT(
     revalidatePath('/');
     revalidatePath('/partners');
 
+    logAdminAction(session.email, 'update', 'partner', id);
+
     return NextResponse.json({ success: true, partner: updated });
   } catch (error) {
-    console.error('[Admin Update Partner Error]:', error);
+    logApiError('[Admin Update Partner Error]', error);
     return NextResponse.json({ error: 'Failed to update partner.' }, { status: 500 });
   }
 }
@@ -83,6 +89,9 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -117,17 +126,22 @@ export async function PATCH(
     revalidatePath('/');
     revalidatePath('/partners');
 
+    logAdminAction(session.email, 'patch_published', 'partner', id);
+
     return NextResponse.json({ success: true, partner: updated });
   } catch (error) {
-    console.error('[Admin Patch Partner Error]:', error);
+    logApiError('[Admin Patch Partner Error]', error);
     return NextResponse.json({ error: 'Failed to update partner status.' }, { status: 500 });
   }
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -151,9 +165,11 @@ export async function DELETE(
     revalidatePath('/');
     revalidatePath('/partners');
 
+    logAdminAction(session.email, 'delete', 'partner', id);
+
     return NextResponse.json({ success: true, message: 'Partner removed successfully.' });
   } catch (error) {
-    console.error('[Admin Delete Partner Error]:', error);
+    logApiError('[Admin Delete Partner Error]', error);
     return NextResponse.json({ error: 'Failed to delete partner.' }, { status: 500 });
   }
 }

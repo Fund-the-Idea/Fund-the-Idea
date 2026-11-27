@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { logApiError } from '@/lib/security';
 
 export async function GET() {
   const session = await getAdminSession();
@@ -14,7 +15,7 @@ export async function GET() {
     });
     return NextResponse.json({ ideas });
   } catch (error) {
-    console.error('[Admin Get Ideas Error]:', error);
+    logApiError('[Admin Get Ideas Error]', error);
     return NextResponse.json({ error: 'Failed to fetch idea submissions.' }, { status: 500 });
   }
 }

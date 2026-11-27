@@ -2,11 +2,15 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
 export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -94,9 +98,11 @@ export async function PUT(
     revalidatePath('/');
     revalidatePath('/projects');
 
+    logAdminAction(session.email, 'update', 'project', id);
+
     return NextResponse.json({ success: true, project: updated });
   } catch (error) {
-    console.error('[Admin Update Project Error]:', error);
+    logApiError('[Admin Update Project Error]', error);
     return NextResponse.json({ error: 'Failed to update project.' }, { status: 500 });
   }
 }
@@ -105,6 +111,9 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -139,17 +148,22 @@ export async function PATCH(
     revalidatePath('/');
     revalidatePath('/projects');
 
+    logAdminAction(session.email, 'patch_published', 'project', id);
+
     return NextResponse.json({ success: true, project: updated });
   } catch (error) {
-    console.error('[Admin Patch Project Error]:', error);
+    logApiError('[Admin Patch Project Error]', error);
     return NextResponse.json({ error: 'Failed to update project status.' }, { status: 500 });
   }
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -173,9 +187,11 @@ export async function DELETE(
     revalidatePath('/');
     revalidatePath('/projects');
 
+    logAdminAction(session.email, 'delete', 'project', id);
+
     return NextResponse.json({ success: true, message: 'Project removed successfully.' });
   } catch (error) {
-    console.error('[Admin Delete Project Error]:', error);
+    logApiError('[Admin Delete Project Error]', error);
     return NextResponse.json({ error: 'Failed to delete project.' }, { status: 500 });
   }
 }

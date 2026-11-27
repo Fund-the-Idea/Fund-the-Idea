@@ -224,6 +224,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -333,7 +334,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(leadData),
+        body: JSON.stringify({ ...leadData, website: honeypot }),
       });
 
       const stored = JSON.parse(localStorage.getItem('fti_leads') || '[]');
@@ -365,6 +366,16 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   return (
     <form id="contactForm" noValidate onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="website"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+      />
       {/* 1. Master Category Dropdown */}
       <div style={{ marginBottom: '20px' }}>
         <SmartDropdown

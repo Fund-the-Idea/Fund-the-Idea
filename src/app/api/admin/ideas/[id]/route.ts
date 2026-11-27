@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -33,17 +37,22 @@ export async function PATCH(
       data: { status: String(status).trim() },
     });
 
+    logAdminAction(session.email, 'update_status', 'idea', id);
+
     return NextResponse.json({ success: true, idea: updated });
   } catch (error) {
-    console.error('[Admin Update Idea Status Error]:', error);
+    logApiError('[Admin Update Idea Status Error]', error);
     return NextResponse.json({ error: 'Failed to update submission status.' }, { status: 500 });
   }
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -64,9 +73,11 @@ export async function DELETE(
       where: { id },
     });
 
+    logAdminAction(session.email, 'delete', 'idea', id);
+
     return NextResponse.json({ success: true, message: 'Submission deleted successfully.' });
   } catch (error) {
-    console.error('[Admin Delete Idea Error]:', error);
+    logApiError('[Admin Delete Idea Error]', error);
     return NextResponse.json({ error: 'Failed to delete submission.' }, { status: 500 });
   }
 }

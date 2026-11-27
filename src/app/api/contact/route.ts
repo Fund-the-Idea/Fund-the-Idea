@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendLeadNotificationEmail } from '@/lib/email';
+import { getClientIp, rateLimit, rateLimitResponse, logApiError } from '@/lib/security';
 
 export async function POST(request: Request) {
+  const rl = rateLimit(`contact:${getClientIp(request)}`, 5, 60 * 60 * 1000);
+  if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec);
+
   try {
     const body = await request.json();
-    const { name, email, phone, category, message, conceptStage, primaryNeed } = body;
+    const { name, email, phone, category, message, conceptStage, primaryNeed, website } = body;
+
+    if (website && String(website).trim()) {
+      return NextResponse.json({ error: 'Invalid submission.' }, { status: 400 });
+    }
 
     // Server-side input validation
     if (!name || !email || !phone || !message) {
@@ -75,16 +83,21 @@ export async function POST(request: Request) {
     // 2. Automated Email Dispatch to Admin
     const emailResult = await sendLeadNotificationEmail(newLead);
 
-    // Optional webhook dispatch if configured
+    // Optional webhook dispatch if configured (HTTPS only)
     if (process.env.CONTACT_WEBHOOK_URL) {
       try {
-        await fetch(process.env.CONTACT_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newLead),
-        });
+        const webhookUrl = new URL(process.env.CONTACT_WEBHOOK_URL);
+        if (webhookUrl.protocol !== 'https:') {
+          console.warn('[Contact API] Skipping non-HTTPS CONTACT_WEBHOOK_URL.');
+        } else {
+          await fetch(webhookUrl.toString(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newLead),
+          });
+        }
       } catch (err) {
-        console.error('[Contact API] Webhook dispatch notice:', err);
+        logApiError('[Contact API] Webhook dispatch notice', err);
       }
     }
 
@@ -109,7 +122,7 @@ export async function POST(request: Request) {
       emailProvider: emailResult.provider,
     });
   } catch (error) {
-    console.error('[Contact API Error]:', error);
+    logApiError('[Contact API Error]', error);
     return NextResponse.json(
       { error: 'An error occurred while processing your request.' },
       { status: 500 }

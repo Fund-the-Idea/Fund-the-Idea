@@ -17,6 +17,16 @@ export interface EmailDispatchResult {
   error?: string;
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[ch] ?? ch));
+}
+
 /**
  * Sends an email notification to the Admin when a user submits an idea / enquiry.
  */
@@ -56,6 +66,15 @@ ${lead.message}
 Reply directly to this email to contact the founder.
   `.trim();
 
+  const safeName = escapeHtml(lead.name);
+  const safeEmail = escapeHtml(lead.email);
+  const safePhone = escapeHtml(lead.phone);
+  const safeCategory = escapeHtml(lead.category);
+  const safeStage = lead.conceptStage ? escapeHtml(lead.conceptStage) : '';
+  const safeNeed = lead.primaryNeed ? escapeHtml(lead.primaryNeed) : '';
+  const safeMessage = escapeHtml(lead.message);
+  const safeSubject = escapeHtml(subject);
+
   // Premium styled HTML email
   const htmlContent = `
 <!DOCTYPE html>
@@ -63,7 +82,7 @@ Reply directly to this email to contact the founder.
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${subject}</title>
+  <title>${safeSubject}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #F8F9FA; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1A1A1A;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F8F9FA; padding: 36px 16px;">
@@ -92,18 +111,18 @@ Reply directly to this email to contact the founder.
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 18px 20px;">
                 <tr>
                   <td width="35%" style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Founder</td>
-                  <td width="65%" style="padding: 6px 0; font-size: 14px; font-weight: 600; color: #111827;">${lead.name}</td>
+                  <td width="65%" style="padding: 6px 0; font-size: 14px; font-weight: 600; color: #111827;">${safeName}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Work Email</td>
                   <td style="padding: 6px 0; font-size: 14px; color: #0F52BA;">
-                    <a href="mailto:${lead.email}" style="color: #0F52BA; text-decoration: none; font-weight: 500;">${lead.email} &rarr;</a>
+                    <a href="mailto:${encodeURIComponent(lead.email)}" style="color: #0F52BA; text-decoration: none; font-weight: 500;">${safeEmail} &rarr;</a>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Contact Number</td>
                   <td style="padding: 6px 0; font-size: 14px; color: #111827;">
-                    <a href="tel:${lead.phone}" style="color: #111827; text-decoration: none;">${lead.phone}</a>
+                    <a href="tel:${encodeURIComponent(lead.phone)}" style="color: #111827; text-decoration: none;">${safePhone}</a>
                     ${waUrl ? ` &middot; <a href="${waUrl}" target="_blank" style="color: #059669; text-decoration: none; font-weight: 600; font-size: 12px;">WhatsApp &rarr;</a>` : ''}
                   </td>
                 </tr>
@@ -111,19 +130,19 @@ Reply directly to this email to contact the founder.
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Vertical / Category</td>
                   <td style="padding: 6px 0; font-size: 14px; font-weight: 600; color: #111827;">
                     <span style="display: inline-block; background: #DBEAFE; color: #1E40AF; padding: 2px 10px; border-radius: 4px; font-size: 12px;">
-                      ${lead.category}
+                      ${safeCategory}
                     </span>
                   </td>
                 </tr>
-                ${lead.conceptStage ? `
+                ${safeStage ? `
                 <tr>
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Project Maturity</td>
-                  <td style="padding: 6px 0; font-size: 13px; font-weight: 500; color: #374151;">${lead.conceptStage}</td>
+                  <td style="padding: 6px 0; font-size: 13px; font-weight: 500; color: #374151;">${safeStage}</td>
                 </tr>` : ''}
-                ${lead.primaryNeed ? `
+                ${safeNeed ? `
                 <tr>
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Primary Need</td>
-                  <td style="padding: 6px 0; font-size: 13px; font-weight: 500; color: #374151;">${lead.primaryNeed}</td>
+                  <td style="padding: 6px 0; font-size: 13px; font-weight: 500; color: #374151;">${safeNeed}</td>
                 </tr>` : ''}
                 <tr>
                   <td style="padding: 6px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280;">Submission Time</td>
@@ -140,7 +159,7 @@ Reply directly to this email to contact the founder.
                 Concept Briefing &amp; Details
               </h3>
               <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #0F52BA; border-radius: 6px; padding: 18px 20px; font-size: 14px; line-height: 1.6; color: #1F2937; white-space: pre-line;">
-${lead.message}
+${safeMessage}
               </div>
             </td>
           </tr>
@@ -151,7 +170,7 @@ ${lead.message}
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                    <a href="mailto:${lead.email}?subject=Re:%20Fund%20The%20Idea%20Inquiry%20%E2%80%94%20${encodeURIComponent(lead.name)}" 
+                    <a href="mailto:${encodeURIComponent(lead.email)}?subject=Re:%20Fund%20The%20Idea%20Inquiry%20%E2%80%94%20${encodeURIComponent(lead.name)}" 
                        style="display: inline-block; background-color: #0F52BA; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 12px 22px; border-radius: 6px; text-decoration: none; margin: 4px;">
                       Reply by Email &rarr;
                     </a>

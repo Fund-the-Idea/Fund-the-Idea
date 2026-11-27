@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
 export async function GET() {
   const session = await getAdminSession();
@@ -15,12 +16,15 @@ export async function GET() {
     });
     return NextResponse.json({ partners });
   } catch (error) {
-    console.error('[Admin Get Partners Error]:', error);
+    logApiError('[Admin Get Partners Error]', error);
     return NextResponse.json({ error: 'Failed to fetch partners.' }, { status: 500 });
   }
 }
 
 export async function POST(request: Request) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -97,9 +101,11 @@ export async function POST(request: Request) {
     revalidatePath('/');
     revalidatePath('/partners');
 
+    logAdminAction(session.email, 'create', 'partner', partner.id);
+
     return NextResponse.json({ success: true, partner });
   } catch (error) {
-    console.error('[Admin Create Partner Error]:', error);
+    logApiError('[Admin Create Partner Error]', error);
     return NextResponse.json({ error: 'Failed to create partner.' }, { status: 500 });
   }
 }

@@ -5,10 +5,12 @@ import path from 'path';
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const rawId = (searchParams.get('id') || '').toLowerCase().trim();
-  const id = path.basename(rawId);
+  if (!/^[a-z0-9-]+$/.test(rawId)) {
+    return NextResponse.json({ error: 'Invalid project ID' }, { status: 400 });
+  }
 
   const publicDir = path.join(process.cwd(), 'public', 'images', 'projects');
-  const destFile = path.join(publicDir, `${id}.jpg`);
+  const destFile = path.join(publicDir, `${rawId}.jpg`);
 
   if (fs.existsSync(destFile)) {
     const data = fs.readFileSync(destFile);

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
 export async function GET() {
   const session = await getAdminSession();
@@ -15,12 +16,15 @@ export async function GET() {
     });
     return NextResponse.json({ projects });
   } catch (error) {
-    console.error('[Admin Get Projects Error]:', error);
+    logApiError('[Admin Get Projects Error]', error);
     return NextResponse.json({ error: 'Failed to fetch projects.' }, { status: 500 });
   }
 }
 
 export async function POST(request: Request) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -119,9 +123,11 @@ export async function POST(request: Request) {
     revalidatePath('/');
     revalidatePath('/projects');
 
+    logAdminAction(session.email, 'create', 'project', project.id);
+
     return NextResponse.json({ success: true, project });
   } catch (error) {
-    console.error('[Admin Create Project Error]:', error);
+    logApiError('[Admin Create Project Error]', error);
     return NextResponse.json({ error: 'Failed to create project.' }, { status: 500 });
   }
 }

@@ -4,28 +4,43 @@ import { cookies } from 'next/headers';
 const SESSION_COOKIE_NAME = 'admin_session';
 
 function getSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    'fti-admin-secure-signing-key-default-2026'
-  );
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (!secret || secret.length < 32) {
+    throw new Error('ADMIN_SESSION_SECRET must be set and at least 32 characters long.');
+  }
+  return secret;
+}
+
+function timingSafeStringEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
 export function verifyAdminCredentials(email?: string | null, password?: string | null): boolean {
   if (!email || !password) return false;
 
   const configuredEmail = process.env.ADMIN_EMAIL?.trim();
+  const configuredHash = process.env.ADMIN_PASSWORD_HASH?.trim();
   const configuredPassword = process.env.ADMIN_PASSWORD?.trim();
 
-  if (!configuredEmail || !configuredPassword) {
-    console.warn('[Admin Auth] ADMIN_EMAIL or ADMIN_PASSWORD not configured in environment.');
+  if (!configuredEmail || (!configuredHash && !configuredPassword)) {
+    console.warn('[Admin Auth] ADMIN_EMAIL or ADMIN_PASSWORD_HASH not configured in environment.');
     return false;
   }
 
-  const emailMatch = email.trim().toLowerCase() === configuredEmail.toLowerCase();
-  const passwordMatch = password.trim() === configuredPassword;
+  const emailMatch = timingSafeStringEqual(email.trim().toLowerCase(), configuredEmail.toLowerCase());
+  if (!emailMatch) return false;
 
-  return emailMatch && passwordMatch;
+  if (configuredHash) {
+    const [salt, storedHex] = configuredHash.split(':');
+    if (!salt || !storedHex) return false;
+    const derived = crypto.scryptSync(password.trim(), salt, 64);
+    const stored = Buffer.from(storedHex, 'hex');
+    return derived.length === stored.length && crypto.timingSafeEqual(derived, stored);
+  }
+
+  return timingSafeStringEqual(password.trim(), configuredPassword!);
 }
 
 export function createSessionToken(email: string): string {
@@ -56,7 +71,9 @@ export function verifySessionToken(token?: string | null): { email: string } | n
       .update(encodedPayload)
       .digest('base64url');
 
-    if (signature !== expectedSignature) {
+    const sigBuf = Buffer.from(signature, 'utf8');
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+    if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
       return null;
     }
 

@@ -1,9 +1,15 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { getAdminSession } from '@/lib/auth';
 
 export async function GET() {
   if (process.env.NODE_ENV === 'production') {
     return new Response(null, { status: 404 });
+  }
+
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   try {
@@ -36,12 +42,6 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       message: 'SMTP credentials verified successfully! Nodemailer is authenticated with Gmail.',
-      config: {
-        host,
-        port,
-        user,
-        passLength: pass.length,
-      },
     });
   } catch (error: unknown) {
     return NextResponse.json({

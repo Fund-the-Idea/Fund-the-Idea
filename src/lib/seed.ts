@@ -8,6 +8,7 @@ export async function seedDatabaseIfEmpty() {
     if (partnerCount === 0) {
       console.log('Seeding initial partners into database...');
       for (const p of PARTNERS) {
+        if (!/^[a-z0-9-]+$/.test(p.id) || !p.name.trim() || !p.category.trim()) continue;
         await prisma.partner.create({
           data: {
             id: p.id,
@@ -31,6 +32,7 @@ export async function seedDatabaseIfEmpty() {
     if (projectCount === 0) {
       console.log('Seeding initial projects into database...');
       for (const p of PROJECTS) {
+        if (!/^[a-z0-9-]+$/.test(p.id) || !p.name.trim() || !p.category.trim()) continue;
         await prisma.project.create({
           data: {
             id: p.id,
