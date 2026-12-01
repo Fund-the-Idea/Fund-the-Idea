@@ -1,15 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const transitioningRef = useRef(false);
+  const routeResolveRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,10 +24,86 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route transition
+  // Close mobile drawer on route transition and signal pending curtain reveal
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (routeResolveRef.current) {
+      const resolve = routeResolveRef.current;
+      routeResolveRef.current = null;
+      requestAnimationFrame(() => resolve());
+    }
   }, [pathname]);
+
+  const handleNavClick = async (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+    const currentUrl = window.location.pathname + window.location.search;
+    if (currentUrl === href) {
+      setMobileMenuOpen(false);
+      return;
+    }
+
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !curtainRef.current) {
+      router.push(href);
+      return;
+    }
+
+    if (transitioningRef.current) return;
+    transitioningRef.current = true;
+
+    const curtain = curtainRef.current;
+    const x = e.clientX || window.innerWidth / 2;
+    const y = e.clientY || window.innerHeight / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    const closed = `circle(0px at ${x}px ${y}px)`;
+    const open = `circle(${radius}px at ${x}px ${y}px)`;
+
+    try {
+      curtain.style.display = 'block';
+      curtain.style.clipPath = closed;
+
+      const targetPath = href.split('?')[0];
+      const samePath = targetPath === pathname;
+
+      // Cover the entire viewport first so heavy destination mounts never drop cover frames
+      await curtain.animate(
+        [{ clipPath: closed }, { clipPath: open }],
+        { duration: 240, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' }
+      ).finished;
+
+      const routeChanged = new Promise<void>((resolve) => {
+        if (samePath) {
+          setTimeout(resolve, 50);
+          return;
+        }
+        routeResolveRef.current = resolve;
+        setTimeout(() => {
+          if (routeResolveRef.current === resolve) {
+            routeResolveRef.current = null;
+            resolve();
+          }
+        }, 600);
+      });
+
+      router.push(href);
+      await routeChanged;
+
+      await curtain.animate(
+        [{ clipPath: open }, { clipPath: closed }],
+        { duration: 240, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' }
+      ).finished;
+    } finally {
+      curtain.style.display = 'none';
+      curtain.style.clipPath = closed;
+      transitioningRef.current = false;
+    }
+  };
 
   // Lock body scroll and handle Escape key when mobile menu is open
   useEffect(() => {
@@ -55,7 +135,7 @@ export const Navbar: React.FC = () => {
     { label: 'Contact Us', href: '/contact' },
   ];
 
-  if (pathname?.startsWith('/admin')) {
+  if (pathname?.startsWith('/admin') || pathname === '/') {
     return null;
   }
 
@@ -63,7 +143,7 @@ export const Navbar: React.FC = () => {
     <>
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
         <div className="container navbar-inner">
-          <Link href="/" className="brand-logo" aria-label="Fund The Idea Home">
+          <Link href="/" className="brand-logo" aria-label="Fund The Idea Home" onMouseEnter={() => router.prefetch('/')} onClick={(e) => handleNavClick(e, '/')}>
             <Image
               src="/icon.png"
               alt="Fund The Idea Logo"
@@ -84,6 +164,8 @@ export const Navbar: React.FC = () => {
                     <Link
                       href={item.href}
                       className={`nav-link ${isActive ? 'active' : ''}`}
+                      onMouseEnter={() => router.prefetch(item.href)}
+                      onClick={(e) => handleNavClick(e, item.href)}
                       style={
                         isActive
                           ? {
@@ -104,7 +186,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="nav-actions">
-            <Link href="/contact?type=idea" className="btn btn-primary btn-sm">
+            <Link href="/contact?type=idea" className="btn btn-primary btn-sm" onMouseEnter={() => router.prefetch('/contact?type=idea')} onClick={(e) => handleNavClick(e, '/contact?type=idea')}>
               Submit an Idea
             </Link>
             <button
@@ -138,7 +220,7 @@ export const Navbar: React.FC = () => {
                 key={item.href}
                 href={item.href}
                 className={`mobile-link ${isActive ? 'active' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.label}
               </Link>
@@ -148,7 +230,7 @@ export const Navbar: React.FC = () => {
             href="/contact?type=idea"
             className="btn btn-primary"
             style={{ marginTop: '8px' }}
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, '/contact?type=idea')}
           >
             Submit an Idea
           </Link>
@@ -162,6 +244,19 @@ export const Navbar: React.FC = () => {
           aria-hidden="true"
         />
       )}
+
+      <div
+        ref={curtainRef}
+        aria-hidden="true"
+        style={{
+          display: 'none',
+          position: 'fixed',
+          inset: 0,
+          zIndex: 9999,
+          backgroundColor: '#0C1B48',
+          pointerEvents: 'all',
+        }}
+      />
     </>
   );
 };

@@ -51,7 +51,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
       // Subtle dynamic grid
       const gridSize = 64;
       ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(15, 82, 186, 0.035)';
+      ctx.strokeStyle = 'rgba(12, 27, 72, 0.035)';
       for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -87,7 +87,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
         // Particle circle
         ctx.beginPath();
         ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p1.alpha})`;
+        ctx.fillStyle = `rgba(98, 167, 234, ${p1.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -99,7 +99,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 180)})`;
+            ctx.strokeStyle = `rgba(98, 167, 234, ${0.1 * (1 - dist / 180)})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

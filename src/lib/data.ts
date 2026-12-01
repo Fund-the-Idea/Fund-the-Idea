@@ -1,23 +1,35 @@
+import { unstable_cache } from 'next/cache';
 import { prisma } from './prisma';
 import { Partner, Project, IdeaSubmission } from '@/types';
 import { PARTNERS, PROJECTS } from '@/data/content';
 
-export async function getProjects(options?: { includeUnpublished?: boolean }): Promise<Project[]> {
-  const fallbackProjects = options?.includeUnpublished
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error(`DB query timed out after ${ms}ms`)), ms)
+    ),
+  ]);
+}
+
+async function fetchProjectsFromDb(includeUnpublished: boolean): Promise<Project[]> {
+  const fallbackProjects = includeUnpublished
     ? PROJECTS
     : PROJECTS.filter((p) => p.published !== false);
 
-  // If no DATABASE_URL is configured, gracefully return curated projects
   if (!process.env.DATABASE_URL) {
     return fallbackProjects;
   }
 
   try {
-    const where = options?.includeUnpublished ? {} : { published: true };
-    const projects = await prisma.project.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-    });
+    const where = includeUnpublished ? {} : { published: true };
+    const projects = await withTimeout(
+      prisma.project.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+      }),
+      1200
+    );
 
     if (projects && projects.length > 0) {
       const CATEGORY_DEFAULT_IMAGES: Record<string, { image: string; metric: { value: string; label: string } }> = {
@@ -50,22 +62,35 @@ export async function getProjects(options?: { includeUnpublished?: boolean }): P
   }
 }
 
-export async function getPartners(options?: { includeUnpublished?: boolean }): Promise<Partner[]> {
-  const fallbackPartners = options?.includeUnpublished
+const getCachedPublicProjects = unstable_cache(
+  () => fetchProjectsFromDb(false),
+  ['public-projects'],
+  { revalidate: 60, tags: ['projects'] }
+);
+
+export async function getProjects(options?: { includeUnpublished?: boolean }): Promise<Project[]> {
+  if (options?.includeUnpublished) return fetchProjectsFromDb(true);
+  return getCachedPublicProjects();
+}
+
+async function fetchPartnersFromDb(includeUnpublished: boolean): Promise<Partner[]> {
+  const fallbackPartners = includeUnpublished
     ? PARTNERS
     : PARTNERS.filter((p) => p.published !== false);
 
-  // If no DATABASE_URL is configured, gracefully return curated partners
   if (!process.env.DATABASE_URL) {
     return fallbackPartners;
   }
 
   try {
-    const where = options?.includeUnpublished ? {} : { published: true };
-    const partners = await prisma.partner.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-    });
+    const where = includeUnpublished ? {} : { published: true };
+    const partners = await withTimeout(
+      prisma.partner.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+      }),
+      1200
+    );
 
     if (partners && partners.length > 0) {
       const enriched = partners.map((p) => {
@@ -90,6 +115,17 @@ export async function getPartners(options?: { includeUnpublished?: boolean }): P
     console.warn('[Database] PostgreSQL unreachable or uninitialized; using curated partners fallback.');
     return fallbackPartners;
   }
+}
+
+const getCachedPublicPartners = unstable_cache(
+  () => fetchPartnersFromDb(false),
+  ['public-partners'],
+  { revalidate: 60, tags: ['partners'] }
+);
+
+export async function getPartners(options?: { includeUnpublished?: boolean }): Promise<Partner[]> {
+  if (options?.includeUnpublished) return fetchPartnersFromDb(true);
+  return getCachedPublicPartners();
 }
 
 export async function getIdeaSubmissions(): Promise<IdeaSubmission[]> {
