@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
       path: '/',
-      maxAge: 7 * 24 * 60 * 60, // 7 days
+      maxAge: 24 * 60 * 60, // 24 hours
     });
 
     logAdminAction(String(email).trim().toLowerCase(), 'login_success', 'session');

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import Link from 'next/link';
 import { ServiceItem } from '@/types';
 import { CapabilityMediaCard } from '@/components/cards/CapabilityMediaCard';
 
@@ -99,7 +98,6 @@ export const CapabilityChapterItem: React.FC<CapabilityChapterItemProps> = ({ se
     };
   }, [index]);
 
-  const chapterNumber = `0${index + 1} / CAPABILITY`;
   const deliverablesItems = service.deliverables
     .split(', ')
     .map((item) => item.trim());
@@ -127,10 +125,6 @@ export const CapabilityChapterItem: React.FC<CapabilityChapterItemProps> = ({ se
 
         {/* Content Column (Text unfolds smoothly on the opposite side) */}
         <div className="capability-content-col capability-stage-content">
-          <div className="capability-index-wrap">
-            <span className="capability-index-tag">{chapterNumber}</span>
-          </div>
-
           <h2 className="capability-title">{service.name}</h2>
 
           <p className="capability-description">{service.summary}</p>
@@ -144,15 +138,6 @@ export const CapabilityChapterItem: React.FC<CapabilityChapterItemProps> = ({ se
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="capability-action-group">
-            <Link
-              href={`/contact?type=${encodeURIComponent(service.name.toLowerCase())}`}
-              className="btn btn-secondary btn-sm"
-            >
-              Inquire About {service.name} &rarr;
-            </Link>
           </div>
         </div>
       </div>

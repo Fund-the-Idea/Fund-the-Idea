@@ -1,0 +1,384 @@
+/* =============================================================================
+   Partners — Tactile Partner Dossiers (Unpinned Scroll-Entry + Ink Stamp)
+   Scoped strictly under .fps. Matches the paper/ink/crayon typography of
+   AboutHandwritingSection (.ahw), ServicesNoticeBoard (.snb), and
+   ProcessPeelSection (.pcs).
+   Default / reduced-motion render is the completed static state.
+   ============================================================================= */
+
+.fps {
+  --fps-ink: #121212;
+  --fps-body: #3b3934;
+  --fps-muted: #6e6a61;
+  --fps-red: #d24b3e;
+  --fps-font-sans: var(--font-lm-sans, 'Figtree'), var(--font-sans, 'Instrument Sans'), ui-sans-serif, system-ui, sans-serif;
+  --fps-font-crayon: var(--font-crayon, 'Walter Turncoat'), 'Comic Sans MS', cursive;
+  --fps-font-hand: var(--font-hand, 'Shantell Sans'), 'Segoe Print', 'Bradley Hand', cursive;
+  --fps-gutter: clamp(16px, 4vw, 56px);
+  --fps-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--bg-canvas, #f8f6f1);
+  border-bottom: 1px solid var(--border-subtle, rgba(18, 18, 18, 0.1));
+  color: var(--fps-ink);
+  font-family: var(--fps-font-sans);
+}
+
+.fps-stage {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 40px);
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--fps-gutter));
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 104px) var(--fps-gutter);
+}
+
+/* ---------- Header ---------- */
+.fps-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.fps-head__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fps-head__title {
+  margin: 0;
+  font-family: var(--fps-font-crayon);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 1.25rem + 2.5vw, 2.95rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--fps-ink);
+}
+
+.fps-head__sub {
+  margin: 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--fps-body);
+  max-width: 52ch;
+}
+
+.fps-head__link {
+  white-space: nowrap;
+}
+
+/* ---------- Dossier Grid ---------- */
+.fps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 720px) {
+  .fps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .fps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.fps-grid.is-single {
+  display: flex;
+  justify-content: center;
+}
+
+.fps-grid.is-single .fps-slot {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* ---------- Slot & Physical Dossier Card ---------- */
+.fps-slot {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  transform: rotate(var(--fps-tilt, 0deg));
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+
+.fps-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: clamp(18px, 2.8vw, 28px);
+  border-radius: 14px;
+  background-color: var(--fps-paper, #fbf6ea);
+  border: 1px solid var(--fps-border, rgba(18, 18, 18, 0.12));
+  box-shadow:
+    0 10px 24px -10px rgba(45, 32, 14, 0.16),
+    0 2px 6px -1px rgba(45, 32, 14, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.fps-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--fps-noise);
+  opacity: 0.28;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Subtle masking tape strip at top-left */
+.fps-tape {
+  position: absolute;
+  top: -7px;
+  left: 22px;
+  width: 58px;
+  height: 18px;
+  background: var(--fps-tape, rgba(243, 223, 158, 0.74));
+  border-left: 1px dashed rgba(18, 18, 18, 0.12);
+  border-right: 1px dashed rgba(18, 18, 18, 0.12);
+  transform: rotate(var(--fps-tape-tilt, -3deg));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fps-card:hover,
+.fps-card:focus-visible {
+  transform: translateY(-5px) rotate(0.4deg);
+  border-color: color-mix(in srgb, var(--fps-accent, #b93f33) 40%, transparent);
+  box-shadow:
+    0 20px 36px -12px rgba(45, 32, 14, 0.22),
+    0 6px 14px -4px rgba(45, 32, 14, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.fps-card:focus-visible {
+  outline: 2px solid var(--fps-accent, #b93f33);
+  outline-offset: 3px;
+}
+
+/* ---------- Card Top Row: Logo + Ink Stamp ---------- */
+.fps-card__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.fps-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(18, 18, 18, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -3px rgba(18, 18, 18, 0.12);
+}
+
+.fps-logo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fps-logo__fallback {
+  font-family: var(--fps-font-crayon);
+  font-size: 1.5rem;
+  color: var(--fps-accent, #b93f33);
+  line-height: 1;
+}
+
+/* Ink Stamp Badge */
+.fps-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 2px solid var(--fps-accent, #b93f33);
+  color: var(--fps-accent, #b93f33);
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--fps-font-hand);
+  font-size: clamp(0.66rem, 0.62rem + 0.2vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  transform: rotate(-4deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  will-change: transform, opacity;
+}
+
+/* ---------- Card Body ---------- */
+.fps-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fps-name {
+  margin: 0;
+  font-family: var(--fps-font-crayon);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.65rem);
+  line-height: 1.15;
+  color: var(--fps-ink);
+  overflow-wrap: break-word;
+}
+
+.fps-tag-wrap {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding-bottom: 6px;
+}
+
+.fps-tag {
+  font-family: var(--fps-font-hand);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fps-accent, #b93f33);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.fps-underline-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fps-underline-path {
+  fill: none;
+  stroke: var(--fps-accent, #b93f33);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.fps-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--fps-body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- Card Footer ---------- */
+.fps-card__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(18, 18, 18, 0.14);
+}
+
+.fps-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fps-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(18, 18, 18, 0.1);
+  color: var(--fps-body);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.fps-cta {
+  font-family: var(--fps-font-hand);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fps-accent, #b93f33);
+  white-space: nowrap;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 480px) {
+  .fps-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .fps-slot {
+    transform: none;
+  }
+}
+
+.fps-card:hover .fps-cta {
+  transform: translateX(3px);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fps-slot,
+  .fps-card,
+  .fps-stamp,
+  .fps-underline-path {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fps-underline-path {
+    stroke-dashoffset: 0 !important;
+  }
+}

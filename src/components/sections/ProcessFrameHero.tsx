@@ -22,7 +22,7 @@ const PROCESS_STEP_IMAGES = [
   "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
 ];
 
-const STEP_COLORS = ["#62A7EA", "#F2EA1E", "#5E9BFF", "#A37BFF", "#10B981"];
+const STEP_COLORS = ["#d24b3e", "#fd9d82", "#7fc9f0", "#2f6b44", "#b93f33"];
 
 const STEP_ICONS = [
   <FileText key="1" size={16} />,

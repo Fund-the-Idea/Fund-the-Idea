@@ -20,32 +20,18 @@ interface CategoryConfig {
 
 const INQUIRY_CATEGORIES: CategoryConfig[] = [
   {
-    id: 'Idea Support',
-    label: 'Idea Support & Funding',
+    id: 'Innovators',
+    label: 'Innovators',
     badge: 'Founders',
     icon: 'idea',
     description: 'Pitch an early concept for syndicated funding & dedicated studio development.',
   },
   {
-    id: 'Investment',
-    label: 'Investor Syndicate Ingestion',
+    id: 'Investors',
+    label: 'Investors',
     badge: 'Investors',
     icon: 'capital',
     description: 'Co-invest alongside leading syndicates and vetted venture studios.',
-  },
-  {
-    id: 'Development',
-    label: 'Studio & Engineering Network',
-    badge: 'Studios',
-    icon: 'code',
-    description: 'Deploy engineering squads to build production platforms with funded founders.',
-  },
-  {
-    id: 'Other',
-    label: 'General Inquiry & Ecosystem Desk',
-    badge: 'General',
-    icon: 'other',
-    description: 'Press inquiries, ecosystem partnerships, and bespoke venture questions.',
   },
 ];
 
@@ -208,7 +194,7 @@ const SmartDropdown: React.FC<SmartDropdownProps> = ({
 };
 
 export const ContactForm: React.FC<ContactFormProps> = ({
-  initialCategory = 'Idea Support',
+  initialCategory = 'Innovators',
   onSuccessSubmit,
 }) => {
   const initialConfig =
@@ -384,9 +370,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           options={INQUIRY_CATEGORIES.map((cat) => ({
             value: cat.id,
             label: cat.label,
-            badge: cat.badge,
             icon: cat.icon,
-            subtext: cat.description,
           }))}
           onChange={handleCategorySelect}
           renderCustomIcon={renderIcon}
@@ -458,7 +442,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
         <div className="form-row span-2">
           <label className="form-label" htmlFor="leadMessage">
-            {formData.category === 'Idea Support'
+            {formData.category === 'Innovators'
               ? 'Concept Briefing & Target Problem *'
               : 'Inquiry Overview & Details *'}
           </label>
@@ -467,7 +451,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             className={`form-textarea ${errors.message ? 'error' : ''}`}
             rows={4}
             placeholder={
-              formData.category === 'Idea Support'
+              formData.category === 'Innovators'
                 ? 'Describe the problem you are solving, your envisioned solution, target users, and what milestones you intend to reach with our capital and development team...'
                 : 'Explain your syndicate thesis, studio development capacity, or advisory background...'
             }
@@ -491,16 +475,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           disabled={isSubmitting}
           style={{ width: '100%', justifyContent: 'center' }}
         >
-          {isSubmitting ? 'Submitting Confidential Briefing...' : 'Submit Confidential Briefing \u2192'}
+          {isSubmitting ? 'Submitting...' : 'Submit'}
         </Button>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center', flexWrap: 'wrap' }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14, flexShrink: 0 }}>
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span>Protected under strict mutual non-disclosure &middot; 48-hour review SLA</span>
       </div>
     </form>
   );

@@ -20,7 +20,6 @@ export default async function ProjectsPage() {
   return (
     <>
       <PageHeader
-        indexTag="PROJECTS"
         title="Completed and ongoing projects"
         description="A curated selection of software platforms, AI applications, and clinical workflows built, funded, and scaled through the Fund The Idea network."
         actions={
@@ -39,8 +38,8 @@ export default async function ProjectsPage() {
       <PreFooterCTA
         title="Have an idea in AI, HealthTech, ClimateTech, or FinTech?"
         description="Let our studio partners build your production platform while syndicated capital covers your development runway."
-        primaryBtnText="Submit Your Project"
-        primaryBtnHref="/contact?type=idea"
+        primaryBtnText="Contact Us"
+        primaryBtnHref="/contact"
       />
     </>
   );

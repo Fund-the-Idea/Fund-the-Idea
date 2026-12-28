@@ -16,7 +16,6 @@ export default function ProcessPage() {
   return (
     <>
       <PageHeader
-        indexTag="PROCESS"
         title="From concept to scaled venture"
         description="A transparent, five-stage lifecycle designed to take concepts from raw notes to institutional ventures with zero wasted motion."
       />
@@ -27,8 +26,8 @@ export default function ProcessPage() {
       <PreFooterCTA
         title="Ready to enter Step 1?"
         description="Submit your idea today. Initial review takes 5 business days, completely free and strictly confidential."
-        primaryBtnText="Submit Concept Briefing"
-        primaryBtnHref="/contact?type=idea"
+        primaryBtnText="Contact Us"
+        primaryBtnHref="/contact"
       />
     </>
   );

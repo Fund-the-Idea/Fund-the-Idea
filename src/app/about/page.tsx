@@ -2,8 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PreFooterCTA } from '@/components/cta/PreFooterCTA';
-import { SectionIndex } from '@/components/ui/SectionIndex';
-import WhoWeAre from './aboutus/who-we-are';
 
 export const dynamic = 'force-static';
 
@@ -17,13 +15,12 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        indexTag="ABOUT US"
         title="Built to eliminate the execution bottleneck"
         description="Transforming promising concepts into launched software companies by uniting early capital, dedicated engineering studios, and vertical domain visionaries."
       />
 
       {/* Key Venture Metrics Bar */}
-      <section style={{ padding: '72px 0 80px', borderBottom: '1px solid var(--border-subtle)' }}>
+      <section style={{ padding: '72px 0 80px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-canvas)' }}>
         <div className="container">
           <div className="about-metrics-strip">
             <div className="about-metric-card">
@@ -61,7 +58,6 @@ export default function AboutPage() {
 
           {/* 3. The Three Disciplines (Pillars Grid) */}
           <div className="section-header-block">
-            <SectionIndex>THE 3 DISCIPLINES / ARCHITECTURE</SectionIndex>
             <h2 className="section-heading">The three pillars of enduring ventures</h2>
             <p className="section-subheading">
               Why great software companies require all three disciplines aligned from day zero.
@@ -69,21 +65,21 @@ export default function AboutPage() {
           </div>
 
           <div className="about-pillars-grid">
-            <div className="about-pillar-card" style={{ '--pillar-accent': '#38BDF8' } as React.CSSProperties}>
+            <div className="about-pillar-card" style={{ '--pillar-accent': '#d24b3e' } as React.CSSProperties}>
               <h3 className="about-pillar-title">Domain Visionaries</h3>
               <p className="about-pillar-desc">
                 Industry practitioners who understand acute pain points in healthcare, logistics, climate, or commerce. We pair you with technical firepower so you never need to build alone.
               </p>
             </div>
 
-            <div className="about-pillar-card" style={{ '--pillar-accent': '#A855F7' } as React.CSSProperties}>
+            <div className="about-pillar-card" style={{ '--pillar-accent': '#7fc9f0' } as React.CSSProperties}>
               <h3 className="about-pillar-title">Dedicated Tech Studios</h3>
               <p className="about-pillar-desc">
                 Pre-vetted engineering labs with battle-tested CI/CD pipelines, automated testing, modern cloud infrastructure, and fractional CTO oversight for every sprint.
               </p>
             </div>
 
-            <div className="about-pillar-card" style={{ '--pillar-accent': '#10B981' } as React.CSSProperties}>
+            <div className="about-pillar-card" style={{ '--pillar-accent': '#2f6b44' } as React.CSSProperties}>
               <h3 className="about-pillar-title">Aligned Capital Syndicates</h3>
               <p className="about-pillar-desc">
                 Early-stage angel syndicates and micro-funds deploying milestone-based capital into transparent escrow. Funds release only against verified software deliverables.
@@ -94,7 +90,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Visual Editorial Split — The Venture Coordination Model */}
-      <section style={{ padding: '88px 0', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}>
+      <section style={{ padding: '88px 0', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-canvas)' }}>
         <div className="container">
           <div className="about-editorial-grid">
             <div className="about-editorial-media">
@@ -108,7 +104,6 @@ export default function AboutPage() {
             </div>
 
             <div className="about-editorial-content">
-              <SectionIndex>VENTURE COORDINATION THESIS</SectionIndex>
               <h2 className="section-heading" style={{ marginBottom: '24px' }}>
                 Solving the coordination failure in early-stage tech
               </h2>
@@ -163,10 +158,9 @@ export default function AboutPage() {
       </section>
 
       {/* 5. The 4 Critical Hurdles (Problem vs. Solution Matrix) */}
-      <section style={{ padding: '88px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+      <section style={{ padding: '88px 0', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-canvas)' }}>
         <div className="container">
           <div className="section-header-block">
-            <SectionIndex>HURDLES SOLVED / EXECUTION MATRIX</SectionIndex>
             <h2 className="section-heading">How we de-risk the 4 fatal startup hurdles</h2>
             <p className="section-subheading">
               Eliminating the primary failure points that kill promising early-stage technology concepts.
@@ -250,10 +244,9 @@ export default function AboutPage() {
       </section>
 
       {/* 6. Incentive Alignment Personas */}
-      <section style={{ padding: '88px 0', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)' }}>
+      <section style={{ padding: '88px 0', background: 'var(--bg-canvas)', borderBottom: '1px solid var(--border-subtle)' }}>
         <div className="container">
           <div className="section-header-block">
-            <SectionIndex>INCENTIVE ALIGNMENT / ECOSYSTEM</SectionIndex>
             <h2 className="section-heading">How we align incentives with zero conflict</h2>
             <p className="section-subheading">
               Our model removes traditional agency conflict by ensuring every participant wins together.
@@ -262,59 +255,35 @@ export default function AboutPage() {
 
           <div className="about-personas-grid">
             <div className="about-persona-card persona-founder">
-              <span className="about-persona-role">For Idea Creators</span>
               <h3 className="about-persona-title">Domain Experts</h3>
               <p className="about-persona-body">
                 Retain complete intellectual property ownership. We pair you with verified capital allocators and software studios so you never navigate technical hiring or predatory terms alone.
               </p>
-              <div className="about-persona-benefit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" strokeWidth="2.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                <span>Mutual NDA & 100% IP Protection</span>
-              </div>
             </div>
 
             <div className="about-persona-card persona-investor">
-              <span className="about-persona-role">For Investors</span>
               <h3 className="about-persona-title">Syndicates & Angels</h3>
               <p className="about-persona-body">
                 Receive curated, de-risked ventures where technical architecture and market feasibility have been audited by software labs. Capital deploys against verified milestone deliverables.
               </p>
-              <div className="about-persona-benefit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2.5">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-                <span>Milestone-Verified Escrow</span>
-              </div>
             </div>
 
             <div className="about-persona-card persona-studio">
-              <span className="about-persona-role">For Tech Studios</span>
               <h3 className="about-persona-title">Software Studios</h3>
               <p className="about-persona-body">
                 Build high-impact products with committed founder domain experts and guaranteed milestone budgeting, eliminating unbillable spec work and ambiguous scope creep.
               </p>
-              <div className="about-persona-benefit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A855F7" strokeWidth="2.5">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-                <span>Guaranteed Sprint Funding</span>
-              </div>
             </div>
           </div>
         </div>
       </section>
-      <WhoWeAre />
 
       {/* 7. PreFooter CTA */}
       <PreFooterCTA
         title="Have an idea ready to evaluate?"
         description="Submit your concept summary confidentially. Our managing desk provides initial feasibility feedback within 5 business days."
-        primaryBtnText="Submit Concept Briefing"
-        primaryBtnHref="/contact?type=idea"
+        primaryBtnText="Contact Us"
+        primaryBtnHref="/contact"
       />
     </>
   );

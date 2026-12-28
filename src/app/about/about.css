@@ -4,25 +4,25 @@
 ========================================================= */
 
 .about-page {
-  --fti-bg: #f7fafc;
+  --fti-bg: #f8f6f1;
   --fti-white: #ffffff;
-  --fti-dark: #0b1220;
-  --fti-dark-soft: #172033;
-  --fti-text: #334155;
-  --fti-muted: #64748b;
-  --fti-light: #94a3b8;
-  --fti-border: #e2e8f0;
-  --fti-green: #2563eb;
-  --fti-green-dark: #1d4ed8;
-  --fti-blue: #2563eb;
-  --fti-cyan: #06b6d4;
+  --fti-dark: #121212;
+  --fti-dark-soft: #1e1e1c;
+  --fti-text: #4a4a48;
+  --fti-muted: #767570;
+  --fti-light: #9b9992;
+  --fti-border: rgba(18, 18, 18, 0.12);
+  --fti-green: #d24b3e;
+  --fti-green-dark: #b93f33;
+  --fti-blue: #d24b3e;
+  --fti-cyan: #fd9d82;
 
   width: 100%;
   min-height: 100vh;
 
   color: var(--fti-dark);
 
-  background: var(--fti-white);
+  background: var(--fti-bg);
 
   overflow: hidden;
 
@@ -97,13 +97,13 @@
   border-radius: 10px;
 }
 
-.section-heading {
+.about-page .section-heading {
   max-width: 800px;
 
   margin-bottom: 55px;
 }
 
-.section-heading h2 {
+.about-page .section-heading h2 {
   margin: 0 0 18px;
 
   color: var(--fti-dark);
@@ -117,7 +117,7 @@
   font-weight: 800;
 }
 
-.section-heading h2 span {
+.about-page .section-heading h2 span {
   display: inline;
 
   background: linear-gradient(
@@ -132,7 +132,7 @@
   color: transparent;
 }
 
-.section-heading p {
+.about-page .section-heading p {
   max-width: 680px;
 
   margin: 0;
@@ -162,19 +162,19 @@
   background:
     radial-gradient(
       circle at 10% 30%,
-      rgba(37, 99, 235, 0.12),
+      rgba(210, 75, 62, 0.12),
       transparent 32%
     ),
     radial-gradient(
       circle at 90% 20%,
-      rgba(37, 99, 235, 0.1),
+      rgba(210, 75, 62, 0.1),
       transparent 30%
     ),
     linear-gradient(
       135deg,
       #ffffff 0%,
-      #f7fafc 55%,
-      #f3f7ff 100%
+      #f8f6f1 55%,
+      #f1ede4 100%
     );
 
   overflow: hidden;
@@ -191,7 +191,7 @@
   top: -300px;
   right: -220px;
 
-  border: 1px solid rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(210, 75, 62, 0.1);
 
   border-radius: 50%;
 
@@ -209,7 +209,7 @@
   bottom: -250px;
   left: -200px;
 
-  border: 1px solid rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(210, 75, 62, 0.08);
 
   border-radius: 50%;
 
@@ -293,10 +293,10 @@
   background:
     linear-gradient(
       90deg,
-      #1d4ed8,
-      #2563eb,
-      #06b6d4,
-      #2563eb
+      #b93f33,
+      #d24b3e,
+      #fd9d82,
+      #d24b3e
     );
 
   background-size: 250% 100%;
@@ -469,7 +469,7 @@
     linear-gradient(
       180deg,
       #f8fafc,
-      #f3f7ff
+      #f1ede4
     );
 }
 
@@ -487,7 +487,7 @@
 
   border-radius: 50%;
 
-  background: rgba(37, 99, 235, 0.05);
+  background: rgba(210, 75, 62, 0.05);
 
   filter: blur(30px);
 }
@@ -543,7 +543,7 @@
 
   border-radius: 50%;
 
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(210, 75, 62, 0.08);
 
   transition: transform 0.5s ease;
 }
@@ -551,7 +551,7 @@
 .why-card:hover {
   transform: translateY(-9px);
 
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: rgba(210, 75, 62, 0.25);
 
   box-shadow:
     0 25px 55px rgba(15, 23, 42, 0.09);
@@ -730,7 +730,7 @@
   background:
     radial-gradient(
       circle,
-      rgba(37, 99, 235, 0.15),
+      rgba(210, 75, 62, 0.15),
       transparent 70%
     );
 
@@ -874,7 +874,7 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(37, 99, 235, 0.12),
+      rgba(210, 75, 62, 0.12),
       transparent 45%
     ),
     var(--fti-dark);
@@ -903,7 +903,7 @@
 
   margin-bottom: -15px;
 
-  color: rgba(37, 99, 235, 0.35);
+  color: rgba(210, 75, 62, 0.35);
 
   font-family: Georgia, serif;
 
@@ -1009,8 +1009,8 @@
   background:
     linear-gradient(
       135deg,
-      #f3f7ff,
-      #f7fafc
+      #f1ede4,
+      #f8f6f1
     );
   padding: 80px 0 !important;
 }
@@ -1152,7 +1152,7 @@
     linear-gradient(
       135deg,
       #ffffff,
-      #f7fafc
+      #f8f6f1
     );
 }
 
@@ -1168,7 +1168,7 @@
   background:
     radial-gradient(
       circle at 50% 40%,
-      rgba(37, 99, 235, 0.18),
+      rgba(210, 75, 62, 0.18),
       transparent 45%
     ),
     linear-gradient(
@@ -1337,7 +1337,7 @@
   background:
     radial-gradient(
       circle at 50% 30%,
-      rgba(37, 99, 235, 0.2),
+      rgba(210, 75, 62, 0.2),
       transparent 40%
     ),
     linear-gradient(
@@ -1850,12 +1850,12 @@
   background:
     radial-gradient(
       circle at 15% 50%,
-      rgba(37, 99, 235, 0.08),
+      rgba(210, 75, 62, 0.08),
       transparent 30%
     ),
     radial-gradient(
       circle at 85% 50%,
-      rgba(37, 99, 235, 0.08),
+      rgba(210, 75, 62, 0.08),
       transparent 32%
     ),
     #ffffff;
@@ -1911,7 +1911,7 @@
 
   margin-bottom: 28px;
 
-  color: #1d4ed8;
+  color: #b93f33;
 
   font-size: 12px;
 
@@ -1929,7 +1929,7 @@
 
   height: 1px;
 
-  background: #2563eb;
+  background: #d24b3e;
 
   transform-origin: center;
 
@@ -1974,8 +1974,8 @@
   background:
     linear-gradient(
       90deg,
-      #1d4ed8,
-      #2563eb,
+      #b93f33,
+      #d24b3e,
       #60a5fa
     );
 
@@ -2177,8 +2177,8 @@
   background:
     radial-gradient(
       circle,
-      rgba(37, 99, 235, 0.2),
-      rgba(37, 99, 235, 0.07) 40%,
+      rgba(210, 75, 62, 0.2),
+      rgba(210, 75, 62, 0.07) 40%,
       transparent 72%
     );
 
@@ -2199,7 +2199,7 @@
   background:
     radial-gradient(
       circle,
-      rgba(37, 99, 235, 0.12),
+      rgba(210, 75, 62, 0.12),
       transparent 70%
     );
 
@@ -2222,7 +2222,7 @@
   left: 50%;
 
   border: 1px solid
-    rgba(37, 99, 235, 0.22);
+    rgba(210, 75, 62, 0.22);
 
   border-radius: 50%;
 
@@ -2260,7 +2260,7 @@
   height: 520px;
 
   border-color:
-    rgba(37, 99, 235, 0.1);
+    rgba(210, 75, 62, 0.1);
 
   border-style: dashed;
 
@@ -2282,13 +2282,13 @@
 
   border-radius: 50%;
 
-  background: #2563eb;
+  background: #d24b3e;
 
   box-shadow:
-    0 0 0 5px rgba(37, 99, 235,
+    0 0 0 5px rgba(210, 75, 62,
       0.1
     ),
-    0 0 25px rgba(37, 99, 235,
+    0 0 25px rgba(210, 75, 62,
       0.5
     );
 }
@@ -2329,7 +2329,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(210, 75, 62, 0.22);
   border-radius: 50%;
   background:
     radial-gradient(
@@ -2340,7 +2340,7 @@
     );
   box-shadow:
     0 30px 80px rgba(15, 23, 42, 0.12),
-    inset 0 0 35px rgba(37, 99, 235, 0.08);
+    inset 0 0 35px rgba(210, 75, 62, 0.08);
   animation:
     logoCoreFloat 6s ease-in-out infinite alternate;
   z-index: 4;
@@ -2354,7 +2354,7 @@
 .logo-core:hover {
   transform: scale(1.06);
   box-shadow:
-    0 38px 90px rgba(37, 99, 235, 0.22),
+    0 38px 90px rgba(210, 75, 62, 0.22),
     inset 0 0 45px rgba(56, 189, 248, 0.22);
 }
 
@@ -2427,7 +2427,7 @@
       #eff6ff,
       #eff6ff
     );
-  color: #1d4ed8;
+  color: #b93f33;
   font-size: 14px;
   font-weight: 800;
   transition:
@@ -2505,10 +2505,10 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #d24b3e;
   opacity: 0.6;
   box-shadow:
-    0 0 15px rgba(37, 99, 235, 0.5);
+    0 0 15px rgba(210, 75, 62, 0.5);
 }
 
 .particle-one {
@@ -3415,7 +3415,7 @@
 
   background: #eff6ff;
 
-  color: #2563eb;
+  color: #d24b3e;
 
   box-shadow:
     0 8px 25px rgba(5, 157, 112, 0.15);
@@ -3437,7 +3437,7 @@
 
   margin-bottom: 12px;
 
-  color: #1d4ed8;
+  color: #b93f33;
 
   font-size: 12px;
   font-weight: 800;
@@ -3513,7 +3513,7 @@
 
   margin-bottom: 7px;
 
-  color: #1d4ed8;
+  color: #b93f33;
 
   font-size: 11px;
   font-weight: 800;
@@ -3598,7 +3598,7 @@
 
   background: #eff6ff;
 
-  color: #2563eb;
+  color: #d24b3e;
 
   font-size: 12px;
 
@@ -3697,7 +3697,7 @@
 
   background: #eff6ff;
 
-  color: #2563eb;
+  color: #d24b3e;
 
   font-size: 12px;
 
@@ -3746,7 +3746,7 @@
 
   border-radius: 10px;
 
-  background: #2563eb;
+  background: #d24b3e;
 
   color: #ffffff;
 
@@ -4355,78 +4355,6 @@
 
 
 /* =========================================================
-   MOVING LIGHT RING
-========================================================= */
-
-.approach-illustration::before {
-  content: "";
-
-  position: absolute;
-
-  z-index: 2;
-
-  width: 94%;
-  height: 82%;
-
-  left: 3%;
-  top: 9%;
-
-  border-radius: 48%;
-
-  padding: 2px;
-
-  background:
-    conic-gradient(
-      from 0deg,
-
-      transparent 0deg,
-
-      transparent 210deg,
-
-      rgba(0, 255, 180, 0.05) 225deg,
-
-      rgba(0, 255, 180, 0.25) 240deg,
-
-      rgba(0, 255, 190, 0.95) 252deg,
-
-      rgba(90, 255, 220, 1) 260deg,
-
-      rgba(0, 255, 170, 0.35) 270deg,
-
-      transparent 285deg,
-
-      transparent 360deg
-    );
-
-  animation:
-    rotateApproachLight 4.5s linear infinite;
-
-  filter:
-    blur(0.5px)
-    drop-shadow(0 0 5px rgba(0, 255, 180, 0.75))
-    drop-shadow(0 0 14px rgba(0, 255, 180, 0.45))
-    drop-shadow(0 0 28px rgba(0, 255, 180, 0.25));
-
-  pointer-events: none;
-
-  /*
-     Hollow center so the image remains visible.
-  */
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-
-  -webkit-mask-composite: xor;
-
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-
-  mask-composite: exclude;
-}
-
-
-/* =========================================================
    SOFT AMBIENT GLOW
 ========================================================= */
 
@@ -4595,23 +4523,6 @@
 
   animation:
     particleFloatFive 4.2s ease-in-out infinite;
-}
-
-
-/* =========================================================
-   ANIMATION - MOVING LIGHT
-========================================================= */
-
-@keyframes rotateApproachLight {
-
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-
 }
 
 
@@ -5001,7 +4912,7 @@
 
   margin-top: 5px;
 
-  color: #2563eb;
+  color: #d24b3e;
 }
 
 
@@ -5151,110 +5062,6 @@
 
 
 /* =========================================================
-   MOVING LIGHT ORBIT
-========================================================= */
-
-.vision-light-orbit {
-  position: absolute;
-
-  z-index: 3;
-
-  width: 108%;
-
-  height: 105%;
-
-  left: -4%;
-
-  top: -2.5%;
-
-  border-radius: 30px;
-
-  pointer-events: none;
-
-  background:
-    conic-gradient(
-      from 0deg,
-
-      transparent 0deg,
-
-      transparent 35deg,
-
-      rgba(0, 255, 180, 0.03) 48deg,
-
-      rgba(0, 255, 180, 0.95) 58deg,
-
-      rgba(125, 255, 225, 1) 63deg,
-
-      rgba(0, 255, 180, 0.2) 72deg,
-
-      transparent 90deg,
-
-      transparent 220deg,
-
-      rgba(0, 255, 180, 0.06) 240deg,
-
-      rgba(0, 255, 180, 0.65) 250deg,
-
-      transparent 270deg,
-
-      transparent 360deg
-    );
-
-  filter:
-    blur(0.6px)
-    drop-shadow(0 0 5px rgba(0, 255, 180, 0.85))
-    drop-shadow(0 0 14px rgba(0, 255, 180, 0.55))
-    drop-shadow(0 0 28px rgba(0, 255, 180, 0.25));
-
-  animation:
-    visionOrbitMove 5s linear infinite;
-
-  /*
-     Make the center transparent so
-     the actual photograph stays visible.
-  */
-
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-
-  -webkit-mask-composite: xor;
-
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-
-  mask-composite: exclude;
-
-  padding: 2px;
-}
-
-
-/* =========================================================
-   SECOND LIGHT
-========================================================= */
-
-.vision-light-orbit-two {
-  width: 103%;
-
-  height: 100%;
-
-  left: -1.5%;
-
-  top: 0;
-
-  opacity: 0.35;
-
-  filter:
-    blur(1px)
-    drop-shadow(0 0 10px rgba(0, 255, 180, 0.55));
-
-  animation:
-    visionOrbitMoveReverse 8s linear infinite;
-}
-
-
-/* =========================================================
    IMAGE FLOAT
 ========================================================= */
 
@@ -5293,40 +5100,6 @@
     opacity: 0.9;
 
     transform: scale(1.08);
-  }
-
-}
-
-
-/* =========================================================
-   MOVING LIGHT
-========================================================= */
-
-@keyframes visionOrbitMove {
-
-  from {
-    transform:
-      rotate(0deg);
-  }
-
-  to {
-    transform:
-      rotate(360deg);
-  }
-
-}
-
-
-@keyframes visionOrbitMoveReverse {
-
-  from {
-    transform:
-      rotate(360deg);
-  }
-
-  to {
-    transform:
-      rotate(0deg);
   }
 
 }
@@ -5416,16 +5189,6 @@
     aspect-ratio: 16 / 9;
   }
 
-  .vision-light-orbit {
-    width: 106%;
-
-    height: 102%;
-
-    left: -3%;
-
-    top: -1%;
-  }
-
 }
 
 
@@ -5453,16 +5216,6 @@
     border-radius: 15px;
   }
 
-  .vision-light-orbit {
-    width: 108%;
-
-    height: 104%;
-
-    left: -4%;
-
-    top: -2%;
-  }
-
 }
 
 
@@ -5473,9 +5226,7 @@
 @media (prefers-reduced-motion: reduce) {
 
   .vision-image-card,
-  .vision-image-glow,
-  .vision-light-orbit,
-  .vision-light-orbit-two {
+  .vision-image-glow {
     animation: none !important;
   }
 

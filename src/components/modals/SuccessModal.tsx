@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 import { LeadFormData } from '@/types';
-import { SITE_CONFIG } from '@/data/config';
 import { Button } from '@/components/ui/Button';
 
 interface SuccessModalProps {
@@ -80,40 +79,13 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
             </svg>
           </div>
 
-          <h3 id="successModalTitle" className="modal-title" style={{ fontSize: '1.4rem', marginBottom: '8px' }}>
-            Briefing Submitted Directly
-          </h3>
-
-          <p className="modal-lead-desc" style={{ fontSize: '0.9375rem', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '20px' }}>
-            Thank you <strong>{lead.name}</strong>. Your confidential briefing under <strong>{lead.category}</strong> has been transmitted directly to <strong>{SITE_CONFIG.adminEmail}</strong> and our partner syndicate desk.
-          </p>
-
-          {/* Submission Details Card */}
-          <div
-            style={{
-              background: 'var(--bg-subtle)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '14px 16px',
-              textAlign: 'left',
-              fontSize: '0.8125rem',
-              lineHeight: 1.5,
-              marginBottom: '22px',
-            }}
+          <p
+            id="successModalTitle"
+            className="modal-lead-desc"
+            style={{ fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', marginBottom: '24px' }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Status:</span>
-              <span style={{ fontWeight: 600, color: 'var(--whatsapp-green)' }}>Delivered &amp; Logged</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Target Desk:</span>
-              <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{SITE_CONFIG.adminEmail}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Review SLA:</span>
-              <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>Within 48 hours (under mutual NDA)</span>
-            </div>
-          </div>
+            Thank you for reaching out to Fund The Idea, we will get back to you very soon!
+          </p>
 
           {/* Action Buttons */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { getAdminSession, SESSION_COOKIE_NAME } from '@/lib/auth';
-import { logAdminAction, logApiError } from '@/lib/security';
+import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
 
-export async function POST() {
+export async function POST(request: Request) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   try {
     const session = await getAdminSession();
     const cookieStore = await cookies();

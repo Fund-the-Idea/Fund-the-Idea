@@ -9,15 +9,15 @@ export const ScrollObserver: React.FC = () => {
   useEffect(() => {
     document.documentElement.classList.add('has-scroll-reveal');
 
-    // 1. Top reading progress bar
+    // 1. Top reading progress bar (GPU-composited scaleX instead of layout-triggering width)
     const progressBar = document.getElementById('scrollProgressBar');
     const updateProgress = () => {
       if (!progressBar) return;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const scrollHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-      progressBar.style.width = `${progress}%`;
+      const progress = scrollHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollHeight)) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
     };
 
     window.addEventListener('scroll', updateProgress, { passive: true });
@@ -59,69 +59,89 @@ export const ScrollObserver: React.FC = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const primeOrReveal = (el: HTMLElement, staggerIndex: number = 0) => {
-      if (el.closest('[data-local-reveal]')) return;
-      if (el.classList.contains('is-revealed')) return;
+    const HEADER_SELECTOR = '.section-header-block, .about-intro-text, .prefooter-inner, [data-scroll]';
+    const STAGGER_CONTAINER_SELECTOR =
+      '.hurdles-list, .services-directory, .process-flow-cols, .partners-directory-grid, .projects-editorial-grid, .footer-layout, .process-action-box, .about-hurdles-matrix, .about-pillars-grid, .about-metrics-strip, .about-personas-grid';
+    const CARD_REVEAL_SELECTOR =
+      '.service-row, .process-col, .partner-entry, .project-case-item, .project-stage-row, .hurdle-row, .about-hurdle-card, .about-pillar-card, .about-metric-card, .about-persona-card';
 
-      const rect = el.getBoundingClientRect();
-      const isAlreadyOnScreen = rect.top < window.innerHeight && rect.bottom > 0;
+    const scanRoot = (root: ParentNode) => {
+      const pending: Array<{ el: HTMLElement; staggerIndex: number; onScreen: boolean }> = [];
+      const seen = new Set<HTMLElement>();
+      const vh = window.innerHeight;
 
-      el.classList.add('scroll-reveal-item');
-      el.setAttribute('data-stagger', (staggerIndex % 6).toString());
+      const queueElement = (el: HTMLElement, staggerIndex: number) => {
+        if (seen.has(el)) return;
+        if (el.classList.contains('is-revealed') || el.classList.contains('scroll-reveal-item')) return;
+        if (el.closest('[data-local-reveal]')) return;
+        seen.add(el);
+        const rect = el.getBoundingClientRect();
+        pending.push({
+          el,
+          staggerIndex,
+          onScreen: rect.top < vh && rect.bottom > 0,
+        });
+      };
 
-      if (prefersReducedMotion) {
-        el.classList.add('is-revealed');
-        return;
-      }
+      // Batch all DOM reads before any class/attribute writes
+      root.querySelectorAll<HTMLElement>(HEADER_SELECTOR).forEach((el) => queueElement(el, 0));
 
-      if (isAlreadyOnScreen) {
-        // Sequenced spring entrance so user visibly sees elements come alive on page load
-        setTimeout(() => {
-          el.classList.add('is-revealed');
-        }, 60 + (staggerIndex % 6) * 80);
-      } else {
-        // Below the fold — observe and animate IN when user scrolls to it
-        observer.observe(el);
-      }
-    };
-
-    const scanAndObserve = () => {
-      // 1. Standalone section headers and intro narrative blocks
-      const headers = document.querySelectorAll<HTMLElement>(
-        '.section-header-block, .about-intro-text, .prefooter-inner, [data-scroll]'
-      );
-      headers.forEach((el) => {
-        primeOrReveal(el, 0);
-      });
-
-      // 2. Staggered card containers
-      const staggerContainers = document.querySelectorAll(
-        '.hurdles-list, .services-directory, .process-flow-cols, .partners-directory-grid, .projects-editorial-grid, .footer-layout, .process-action-box, .about-hurdles-matrix, .about-pillars-grid, .about-metrics-strip, .about-personas-grid'
-      );
-      staggerContainers.forEach((container) => {
-        const items = Array.from(container.children) as HTMLElement[];
-        items.forEach((item, index) => {
-          primeOrReveal(item, index);
+      root.querySelectorAll(STAGGER_CONTAINER_SELECTOR).forEach((container) => {
+        Array.from(container.children).forEach((item, index) => {
+          if (item instanceof HTMLElement) queueElement(item, index);
         });
       });
 
-      // 3. Standalone cards fallback
-      const cards = document.querySelectorAll<HTMLElement>(
-        '.service-row, .process-col, .partner-entry, .project-case-item, .project-stage-row, .hurdle-row, .about-hurdle-card, .about-pillar-card, .about-metric-card, .about-persona-card'
-      );
-      cards.forEach((card, index) => {
-        primeOrReveal(card, index);
+      root.querySelectorAll<HTMLElement>(CARD_REVEAL_SELECTOR).forEach((card, index) => {
+        queueElement(card, index);
       });
+
+      if (root instanceof HTMLElement) {
+        if (root.matches(HEADER_SELECTOR)) queueElement(root, 0);
+        else if (root.matches(CARD_REVEAL_SELECTOR)) queueElement(root, 0);
+      }
+
+      // Now perform all DOM writes
+      for (const { el, staggerIndex, onScreen } of pending) {
+        el.classList.add('scroll-reveal-item');
+        el.setAttribute('data-stagger', (staggerIndex % 6).toString());
+
+        if (prefersReducedMotion) {
+          el.classList.add('is-revealed');
+        } else if (onScreen) {
+          setTimeout(() => {
+            el.classList.add('is-revealed');
+          }, 60 + (staggerIndex % 6) * 80);
+        } else {
+          observer.observe(el);
+        }
+      }
     };
 
-    scanAndObserve();
+    scanRoot(document);
 
-    // Secondary scans to catch client-island hydration (Partners, Projects)
-    const timer1 = setTimeout(scanAndObserve, 250);
-    const timer2 = setTimeout(scanAndObserve, 750);
+    // Scope MutationObserver strictly to newly added DOM subtrees (no full-document re-scans)
+    const pendingRoots = new Set<HTMLElement>();
+    let mutationRaf: number | null = null;
+    const flushPendingRoots = () => {
+      mutationRaf = null;
+      pendingRoots.forEach((node) => {
+        if (node.isConnected) scanRoot(node);
+      });
+      pendingRoots.clear();
+    };
 
-    const mutationObserver = new MutationObserver(() => {
-      scanAndObserve();
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            pendingRoots.add(node);
+          }
+        });
+      }
+      if (pendingRoots.size > 0 && mutationRaf === null) {
+        mutationRaf = requestAnimationFrame(flushPendingRoots);
+      }
     });
 
     if (document.body) {
@@ -132,10 +152,10 @@ export const ScrollObserver: React.FC = () => {
     (window as unknown as { replayAnimations: () => void }).replayAnimations = () => {
       const items = document.querySelectorAll<HTMLElement>('.scroll-reveal-item');
       items.forEach((item) => {
-        item.classList.remove('is-revealed');
+        item.classList.remove('is-revealed', 'scroll-reveal-item');
       });
       setTimeout(() => {
-        scanAndObserve();
+        scanRoot(document);
       }, 50);
     };
 
@@ -190,8 +210,7 @@ export const ScrollObserver: React.FC = () => {
       document.removeEventListener('mouseout', handleGlobalMouseOut);
       activeCardTimers.forEach((timer) => clearTimeout(timer));
       activeCardTimers.clear();
-      clearTimeout(timer1);
-      clearTimeout(timer2);
+      if (mutationRaf !== null) cancelAnimationFrame(mutationRaf);
       observer.disconnect();
       mutationObserver.disconnect();
     };

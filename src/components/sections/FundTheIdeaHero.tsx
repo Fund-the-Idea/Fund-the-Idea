@@ -664,7 +664,7 @@ const LumoraIntroLine = (props: SVGProps<SVGSVGElement>) => {
         id="intro-line"
         d="M-14 98 C 20 98, 44 44, 82 42 C 122 40, 136 90, 98 98 C 66 104, 58 66, 112 62 C 190 56, 250 106, 330 92 C 400 80, 430 58, 500 66 C 556 72, 588 96, 616 92"
         fill="none"
-        stroke="#e04a3c"
+        stroke="#d24b3e"
         strokeWidth="11"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -1274,6 +1274,17 @@ const LogoIntro = () => {
 
 /* ----------------------------- Sections ----------------------------- */
 
+const dispatchHeroNavigate = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  if (!href.startsWith('/')) return;
+  e.preventDefault();
+  window.dispatchEvent(
+    new CustomEvent('fti:navigate', {
+      detail: { href, clientX: e.clientX, clientY: e.clientY },
+    })
+  );
+};
+
 const HeroNavbar = memo(() => {
   const { BRAND, NAV_LINKS, COPY } = useHero();
   const [open, setOpen] = useState(false);
@@ -1301,7 +1312,11 @@ const HeroNavbar = memo(() => {
                 style={revealStyle({ delay: NAV_INTRO.links.start + i * NAV_INTRO.links.stagger, y: 6, duration: 0.4 })}
                 className="lm-enter"
               >
-                <Link href={link.href} className="lm-nav-link">
+                <Link
+                  href={link.href}
+                  className="lm-nav-link"
+                  onClick={(e) => dispatchHeroNavigate(e, link.href)}
+                >
                   {link.label}
                 </Link>
               </li>
@@ -1310,7 +1325,11 @@ const HeroNavbar = memo(() => {
         </nav>
 
         <div style={revealStyle({ delay: NAV_INTRO.cta, y: 5, scale: 0.96, duration: 0.45 })} className="lm-enter">
-          <Link href={COPY.navCta.href} className="lm-nav-cta">
+          <Link
+            href={COPY.navCta.href}
+            className="lm-nav-cta"
+            onClick={(e) => dispatchHeroNavigate(e, COPY.navCta.href)}
+          >
             {COPY.navCta.label}
             <ArrowRight aria-hidden className="lm-nav-arrow" strokeWidth={2} />
           </Link>
@@ -1343,7 +1362,14 @@ const HeroNavbar = memo(() => {
             <ul className="lm-mobile-menu-list">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} onClick={() => setOpen(false)} className="lm-mobile-menu-link">
+                  <Link
+                    href={link.href}
+                    onClick={(e) => {
+                      setOpen(false);
+                      dispatchHeroNavigate(e, link.href);
+                    }}
+                    className="lm-mobile-menu-link"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -1384,11 +1410,19 @@ const HeroContent = memo(() => {
 
       <HeroReveal delay={INTRO.cta}>
         <div className="lm-cta-row">
-          <Link href={COPY.primaryCta.href} className="lm-primary-cta">
+          <Link
+            href={COPY.primaryCta.href}
+            className="lm-primary-cta"
+            onClick={(e) => dispatchHeroNavigate(e, COPY.primaryCta.href)}
+          >
             {COPY.primaryCta.label}
             <ArrowRight aria-hidden className="lm-primary-arrow" strokeWidth={2} />
           </Link>
-          <Link href={COPY.secondaryCta.href} className="lm-secondary-cta">
+          <Link
+            href={COPY.secondaryCta.href}
+            className="lm-secondary-cta"
+            onClick={(e) => dispatchHeroNavigate(e, COPY.secondaryCta.href)}
+          >
             {COPY.secondaryCta.label}
           </Link>
         </div>

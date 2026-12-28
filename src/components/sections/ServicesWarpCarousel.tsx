@@ -6,19 +6,19 @@ import { WarpCarousel, type WarpCard } from '@/components/ui/warp-carousel';
 
 const CARD_PALETTES: Array<{ mesh: string[]; glow: string; accent: string }> = [
   {
-    mesh: ['#081233', '#0C1B48', '#143375', '#255CA8', '#62A7EA', '#0C1B48'],
-    glow: '#62A7EA',
-    accent: '#F2EA1E',
+    mesh: ['#141414', '#241614', '#4a1f1a', '#8c3227', '#d24b3e', '#141414'],
+    glow: '#d24b3e',
+    accent: '#fd9d82',
   },
   {
-    mesh: ['#0C1B48', '#122A6B', '#1E468E', '#4C8BD1', '#62A7EA', '#081233'],
-    glow: '#62A7EA',
-    accent: '#F2EA1E',
+    mesh: ['#171312', '#2b1b18', '#54261f', '#9e382d', '#b93f33', '#171312'],
+    glow: '#b93f33',
+    accent: '#fd9d82',
   },
   {
-    mesh: ['#07102E', '#0C1B48', '#173A7A', '#3B78C4', '#62A7EA', '#0E245C'],
-    glow: '#62A7EA',
-    accent: '#F2EA1E',
+    mesh: ['#141414', '#21191a', '#3d2224', '#7a3335', '#d24b3e', '#141414'],
+    glow: '#d24b3e',
+    accent: '#fcaf93',
   },
 ];
 
@@ -34,7 +34,7 @@ export const ServicesWarpCarousel: React.FC = () => {
         const title = words.length > 1 ? `${words[0]} &\n${words.slice(1).join(' & ')}` : service.name;
         return {
           title,
-          titleColor: '#F2EA1E',
+          titleColor: '#f8f6f1',
           value: '',
           description: service.summary,
           footer: service.deliverables,

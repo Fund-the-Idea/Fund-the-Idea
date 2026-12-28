@@ -46,7 +46,9 @@ export async function sendLeadNotificationEmail(lead: EmailLeadPayload): Promise
   const cleanPhoneForWa = lead.phone.replace(/[^0-9]/g, '');
   const waUrl = cleanPhoneForWa ? `https://wa.me/${cleanPhoneForWa}` : '';
 
-  const subject = `[Fund The Idea] New Idea Submission: ${lead.category} — ${lead.name}`;
+  const safeSingleLineCategory = lead.category.replace(/[\r\n\x00-\x1F\x7F]/g, ' ').trim();
+  const safeSingleLineName = lead.name.replace(/[\r\n\x00-\x1F\x7F]/g, ' ').trim();
+  const subject = `[Fund The Idea] New Idea Submission: ${safeSingleLineCategory} — ${safeSingleLineName}`;
 
   // Plain text version for fallback
   const stageInfoText = lead.conceptStage ? `Stage: ${lead.conceptStage}\nPrimary Need: ${lead.primaryNeed || 'N/A'}\n` : '';

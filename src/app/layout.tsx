@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans, Archivo, Figtree } from 'next/font/google';
+import { Walter_Turncoat, Shantell_Sans } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/data/config';
 import { Navbar } from '@/components/layout/Navbar';
@@ -9,26 +9,18 @@ import { BackgroundAtmosphere } from '@/components/ui/BackgroundAtmosphere';
 import { ScrollObserver } from '@/components/ui/ScrollObserver';
 import { CursorFollower } from '@/components/ui/CursorFollower';
 
-const instrumentSans = Instrument_Sans({
+const walterTurncoat = Walter_Turncoat({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-crayon',
+});
+
+const shantellSans = Shantell_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-sans',
-});
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: 'variable',
-  axes: ['wdth'],
-  display: 'swap',
-  variable: '--font-lm-display',
-});
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-lm-sans',
+  variable: '--font-hand',
 });
 
 export const metadata: Metadata = {
@@ -49,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0C1B48',
+  themeColor: '#f8f6f1',
 };
 
 export default function RootLayout({
@@ -58,13 +50,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${archivo.variable} ${figtree.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${walterTurncoat.variable} ${shantellSans.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                document.documentElement.setAttribute('data-bg', 'grid');
+                document.documentElement.setAttribute('data-bg', 'spotlight');
               } catch (e) {}
               if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
                 navigator.serviceWorker.getRegistrations().then(function(regs) {

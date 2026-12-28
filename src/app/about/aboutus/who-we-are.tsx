@@ -262,18 +262,6 @@ export default function WhoWeAre() {
 
               <div className="logo-glow" />
 
-              <div className="orbit orbit-one">
-                <span className="orbit-dot dot-one" />
-              </div>
-
-              <div className="orbit orbit-two">
-                <span className="orbit-dot dot-two" />
-              </div>
-
-              <div className="orbit orbit-three">
-                <span className="orbit-dot dot-three" />
-              </div>
-
               <div className="logo-core">
                 <div className="logo-core-glow" />
 
@@ -829,12 +817,6 @@ export default function WhoWeAre() {
       {/* Ambient glow */}
 
       <div className="vision-image-glow" />
-
-      {/* Moving light */}
-
-      <div className="vision-light-orbit" />
-
-      <div className="vision-light-orbit vision-light-orbit-two" />
 
       {/* Image */}
 
