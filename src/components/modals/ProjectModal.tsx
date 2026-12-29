@@ -1,8 +1,19 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Project } from '@/types';
 import { Button } from '@/components/ui/Button';
+import { resolveDriveImageUrl } from '@/lib/drive';
+
+function getSafeExternalUrl(url?: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
 
 interface ProjectModalProps {
   project: Project | null;
@@ -12,21 +23,24 @@ interface ProjectModalProps {
 }
 
 const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
-  'AI & SaaS': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'HealthTech': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'ClimateTech': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'FinTech': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'AI & SaaS': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'HealthTech': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'ClimateTech': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'FinTech': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
 const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value: string; label: string } }> = {
-  'omniflow-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'neuropulse-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'pulsesync-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'auraflow-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'verdegrid-analytics': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'verdantgrid': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'kitepay-settlement': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
-  'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'omniflow-ai': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse-ai': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'pulsesync-health': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow-health': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'verdegrid-analytics': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'verdantgrid': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'kitepay-settlement': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge-global': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({
@@ -36,6 +50,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onSelectCategory,
 }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const [imgSrc, setImgSrc] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (!project) return;
+    const nId = (project.id || '').toLowerCase();
+    const nName = (project.name || '').toLowerCase();
+    const catAsset = PROJECT_CATEGORY_ASSETS[project.category] || PROJECT_CATEGORY_ASSETS['AI & SaaS'];
+    const fb =
+      PROJECT_FALLBACK_IMAGES[project.id] ||
+      PROJECT_FALLBACK_IMAGES[nId] ||
+      Object.entries(PROJECT_FALLBACK_IMAGES).find(
+        ([k]) => nName.includes(k.split('-')[0]) || nId.includes(k.split('-')[0])
+      )?.[1] ||
+      catAsset;
+    const driveUrl = resolveDriveImageUrl(project.driveLink);
+    setImgSrc(driveUrl || fb?.image || catAsset?.image || project.imageUrl);
+  }, [project]);
 
   useEffect(() => {
     if (isOpen) {
@@ -67,7 +99,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     )?.[1] ||
     categoryAsset;
 
-  const resolvedImageUrl = project.imageUrl || fallback?.image || categoryAsset?.image;
+  const driveImageUrl = resolveDriveImageUrl(project.driveLink);
+  const physicalFallbackUrl = fallback?.image || categoryAsset?.image || project.imageUrl;
+  const resolvedImageUrl = imgSrc || driveImageUrl || physicalFallbackUrl;
   const resolvedMetric = project.highlightMetric || fallback?.metric || categoryAsset?.metric;
 
   const handleSubmitIdeaClick = () => {
@@ -109,6 +143,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 src={resolvedImageUrl}
                 alt={`${project.name} preview`}
                 className="project-modal-hero-img"
+                onError={() => {
+                  if (physicalFallbackUrl && resolvedImageUrl !== physicalFallbackUrl) {
+                    setImgSrc(physicalFallbackUrl);
+                  }
+                }}
               />
             </div>
           )}
@@ -219,14 +258,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <Button variant="secondary" size="sm" onClick={onClose}>
               Close
             </Button>
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary btn-sm"
-            >
-              Deployment Link &rarr;
-            </a>
+            {getSafeExternalUrl(project.liveUrl) && (
+              <a
+                href={getSafeExternalUrl(project.liveUrl)!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+              >
+                Deployment Link &rarr;
+              </a>
+            )}
             <Button variant="primary" size="sm" onClick={handleSubmitIdeaClick}>
               Submit Similar Concept
             </Button>

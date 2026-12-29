@@ -11,20 +11,56 @@ export const CapabilitiesAtmosphere: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
+    let animId: number | null = null;
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
+    let canvasRect = canvas.getBoundingClientRect();
 
+    // Cache static 64px grid on an offscreen canvas so we don't stroke 40+ paths every frame
+    const gridCanvas = document.createElement('canvas');
+    const gridCtx = gridCanvas.getContext('2d');
+    const drawStaticGrid = () => {
+      gridCanvas.width = width;
+      gridCanvas.height = height;
+      if (!gridCtx) return;
+      gridCtx.clearRect(0, 0, width, height);
+      const gridSize = 64;
+      gridCtx.lineWidth = 0.5;
+      gridCtx.strokeStyle = 'rgba(12, 27, 72, 0.035)';
+      gridCtx.beginPath();
+      for (let x = 0; x < width; x += gridSize) {
+        gridCtx.moveTo(x, 0);
+        gridCtx.lineTo(x, height);
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        gridCtx.moveTo(0, y);
+        gridCtx.lineTo(width, y);
+      }
+      gridCtx.stroke();
+    };
+    drawStaticGrid();
+
+    const updateRect = () => {
+      if (canvas) canvasRect = canvas.getBoundingClientRect();
+    };
     const handleResize = () => {
       if (!canvas) return;
       width = canvas.width = canvas.offsetWidth;
       height = canvas.height = canvas.offsetHeight;
+      canvasRect = canvas.getBoundingClientRect();
+      drawStaticGrid();
     };
     window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('scroll', updateRect, { passive: true });
 
     // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      return () => {
+        window.removeEventListener('resize', handleResize);
+        window.removeEventListener('scroll', updateRect);
+      };
+    }
 
     // Elegant, subtle drifting particles
     const particleCount = 26;
@@ -37,33 +73,24 @@ export const CapabilitiesAtmosphere: React.FC = () => {
       alpha: Math.random() * 0.25 + 0.15,
     }));
 
-    let mouse = { x: -1000, y: -1000 };
+    const mouse = { x: -1000, y: -1000 };
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      mouse.x = e.clientX - canvasRect.left;
+      mouse.y = e.clientY - canvasRect.top;
     };
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
+    let isOnScreen = true;
+    const isRunning = () => isOnScreen && !document.hidden;
 
-      // Subtle dynamic grid
-      const gridSize = 64;
-      ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(15, 82, 186, 0.035)';
-      for (let x = 0; x < width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
+    const render = () => {
+      if (!isRunning()) {
+        animId = null;
+        return;
       }
-      for (let y = 0; y < height; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
-      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(gridCanvas, 0, 0);
 
       // Draw connection lines between nearby particles
       for (let i = 0; i < particles.length; i++) {
@@ -79,7 +106,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
         const dxM = p1.x - mouse.x;
         const dyM = p1.y - mouse.y;
         const distM = Math.sqrt(dxM * dxM + dyM * dyM);
-        if (distM < 160) {
+        if (distM > 0 && distM < 160) {
           p1.x += (dxM / distM) * 0.6;
           p1.y += (dyM / distM) * 0.6;
         }
@@ -87,7 +114,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
         // Particle circle
         ctx.beginPath();
         ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p1.alpha})`;
+        ctx.fillStyle = `rgba(98, 167, 234, ${p1.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -99,7 +126,7 @@ export const CapabilitiesAtmosphere: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 180)})`;
+            ctx.strokeStyle = `rgba(98, 167, 234, ${0.1 * (1 - dist / 180)})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -109,11 +136,30 @@ export const CapabilitiesAtmosphere: React.FC = () => {
       animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const syncLoop = () => {
+      if (isRunning() && animId === null) {
+        animId = requestAnimationFrame(render);
+      } else if (!isRunning() && animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isOnScreen = entry.isIntersecting;
+      syncLoop();
+    });
+    observer.observe(canvas);
+    document.addEventListener('visibilitychange', syncLoop);
+
+    syncLoop();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncLoop);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', updateRect);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);

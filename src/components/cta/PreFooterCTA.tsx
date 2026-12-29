@@ -33,9 +33,9 @@ export const PreFooterCTA: React.FC<PreFooterCTAProps> = ({
           <h2
             style={{
               fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-              fontWeight: 700,
+              fontWeight: 400,
               lineHeight: 1.2,
-              letterSpacing: '-0.025em',
+              letterSpacing: '-0.01em',
               marginBottom: '16px',
             }}
           >

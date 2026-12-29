@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
-import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
+import { verifySameOrigin, logAdminAction, logApiError, sanitizeHttpUrl } from '@/lib/security';
 
 export async function PUT(
   request: Request,
@@ -38,6 +38,7 @@ export async function PUT(
       workDelivered,
       techStack,
       liveUrl,
+      driveLink,
       feedback,
       feedbackAuthor,
       metrics,
@@ -53,7 +54,15 @@ export async function PUT(
     if (!problem || !String(problem).trim()) errors.problem = 'Problem statement is required.';
     if (!solution || !String(solution).trim()) errors.solution = 'Solution details are required.';
     if (!workDelivered || !String(workDelivered).trim()) errors.workDelivered = 'Work Delivered is required.';
-    if (!liveUrl || !String(liveUrl).trim()) errors.liveUrl = 'Live URL is required.';
+    const cleanLiveUrl = sanitizeHttpUrl(liveUrl ? String(liveUrl) : '');
+    if (!cleanLiveUrl) errors.liveUrl = 'Live URL must be a valid http(s) URL.';
+    const hasDriveUpdate = driveLink !== undefined;
+    const cleanDriveLink = hasDriveUpdate && driveLink && String(driveLink).trim()
+      ? sanitizeHttpUrl(String(driveLink))
+      : null;
+    if (hasDriveUpdate && driveLink && String(driveLink).trim() && !cleanDriveLink) {
+      errors.driveLink = 'Drive link must be a valid http(s) URL.';
+    }
     if (!feedback || !String(feedback).trim()) errors.feedback = 'Founder feedback / testimonial is required.';
     if (!feedbackAuthor || !String(feedbackAuthor).trim()) errors.feedbackAuthor = 'Feedback Author is required.';
     if (!metrics || !String(metrics).trim()) errors.metrics = 'Key Metrics are required.';
@@ -87,7 +96,8 @@ export async function PUT(
         solution: String(solution).trim(),
         workDelivered: String(workDelivered).trim(),
         techStack: parsedTechStack,
-        liveUrl: String(liveUrl).trim(),
+        liveUrl: cleanLiveUrl!,
+        driveLink: hasDriveUpdate ? cleanDriveLink : existing.driveLink,
         feedback: String(feedback).trim(),
         feedbackAuthor: String(feedbackAuthor).trim(),
         metrics: String(metrics).trim(),
@@ -95,6 +105,7 @@ export async function PUT(
       },
     });
 
+    revalidateTag('projects', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/projects');
 
@@ -145,6 +156,7 @@ export async function PATCH(
       data: { published },
     });
 
+    revalidateTag('projects', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/projects');
 
@@ -184,6 +196,7 @@ export async function DELETE(
       where: { id },
     });
 
+    revalidateTag('projects', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/projects');
 

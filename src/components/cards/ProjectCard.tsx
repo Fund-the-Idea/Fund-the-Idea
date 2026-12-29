@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { Project } from '@/types';
+import { resolveDriveImageUrl } from '@/lib/drive';
 
 interface ProjectCardProps {
   project: Project;
@@ -11,27 +12,28 @@ interface ProjectCardProps {
 }
 
 const PROJECT_CATEGORY_ASSETS: Record<string, { image: string; metric: { value: string; label: string } }> = {
-  'AI & SaaS': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'HealthTech': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'ClimateTech': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'FinTech': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'AI & SaaS': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'HealthTech': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'ClimateTech': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'FinTech': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
 const PROJECT_FALLBACK_IMAGES: Record<string, { image: string; metric?: { value: string; label: string } }> = {
-  'omniflow-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'neuropulse-ai': { image: '/images/projects/omniflow.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
-  'pulsesync-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'auraflow-health': { image: '/images/projects/pulsesync.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
-  'verdegrid-analytics': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'verdantgrid': { image: '/images/projects/verdegrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
-  'kitepay-settlement': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
-  'paybridge-global': { image: '/images/projects/kitepay.svg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'omniflow-ai': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse-ai': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'neuropulse': { image: '/new images/neuropulse.jpg', metric: { value: '+$1.2M', label: 'Seed Round Closed' } },
+  'pulsesync-health': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow-health': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'auraflow': { image: '/new images/auraflow.jpg', metric: { value: '32,000+', label: 'Patients Monitored' } },
+  'verdegrid-analytics': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'verdantgrid': { image: '/new images/verdantgrid.jpg', metric: { value: '14 MW', label: 'Battery Capacity' } },
+  'kitepay-settlement': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge-global': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
+  'paybridge': { image: '/new images/paybridge.jpg', metric: { value: '$38M+', label: 'Monthly Liquidity' } },
 };
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index, reverse }) => {
   const rowRef = useRef<HTMLElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null);
   const dockTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Zigzag layout:
@@ -44,13 +46,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
 
   // Scroll choreography stage: 'idle' (below fold) -> 'centered' (hero pop-up) -> 'docked' (docked to its zigzag side)
   const [animationStage, setAnimationStage] = useState<'idle' | 'centered' | 'docked'>('idle');
-  const [isHoverActive, setIsHoverActive] = useState(false);
-  const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
-  const [glarePos, setGlarePos] = useState<{ x: number; y: number; opacity: number }>({
-    x: 50,
-    y: 50,
-    opacity: 0,
-  });
 
   // Choreographed scroll observation
   useEffect(() => {
@@ -143,62 +138,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
     )?.[1] ||
     categoryAsset;
 
-  const resolvedImageUrl = project.imageUrl || fallback?.image || categoryAsset?.image;
+  const driveImageUrl = resolveDriveImageUrl(project.driveLink);
+  const physicalFallbackUrl = fallback?.image || categoryAsset?.image || project.imageUrl;
+  const resolvedImageUrl = driveImageUrl || physicalFallbackUrl;
+  const [imgSrc, setImgSrc] = useState<string | undefined>(resolvedImageUrl);
   const resolvedMetric = project.highlightMetric || fallback?.metric || categoryAsset?.metric;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
-    setIsHoverActive(true);
-
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -8.5;
-    const rotateY = ((x - centerX) / centerX) * 8.5;
-
-    setTiltStyle({
-      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`,
-      transition: 'transform 0.08s ease-out',
-    });
-
-    setGlarePos({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-      opacity: 0.35,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current);
-    }
-
-    // 2.5s latency: keep 3D tilt, glare, and active animation for 2.5 seconds after cursor leaves
-    leaveTimerRef.current = setTimeout(() => {
-      setTiltStyle({
-        transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
-        transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-      });
-      setGlarePos((prev) => ({ ...prev, opacity: 0 }));
-      setIsHoverActive(false);
-      leaveTimerRef.current = null;
-    }, 2500);
-  };
-
   useEffect(() => {
-    return () => {
-      if (leaveTimerRef.current) {
-        clearTimeout(leaveTimerRef.current);
-      }
-    };
-  }, []);
+    setImgSrc(resolvedImageUrl);
+  }, [resolvedImageUrl]);
 
   return (
     <article
@@ -209,16 +157,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
     >
       {/* Content Column (Text unfolds on the Left side) */}
       <div className="project-stage-content">
-        <div className="project-stage-header">
-          <span className="project-category-badge">{project.category}</span>
-          <span className="project-status-badge">{project.status}</span>
-          {resolvedMetric && (
-            <span className="project-metric-tag">
-              <strong>{resolvedMetric.value}</strong> {resolvedMetric.label}
-            </span>
-          )}
-        </div>
-
         <h3
           className="project-stage-title"
           onClick={() => onSelect(project)}
@@ -281,32 +219,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
           }
         }}
       >
-        <div
-          ref={cardRef}
-          className={`project-media-card card-3d-interactive ${isHoverActive ? 'is-animating' : ''}`}
-          style={tiltStyle}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          {/* 3D Kinetic Electric Border Beam */}
-          <div className="card-3d-border-beam" aria-hidden="true" />
-
-          {/* Specular Light Glare */}
-          <div
-            className="card-3d-glare"
-            style={{
-              background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.26), transparent 75%)`,
-              opacity: glarePos.opacity,
-            }}
-            aria-hidden="true"
-          />
-
-          {resolvedImageUrl ? (
+        <div className="project-media-card">
+          {imgSrc ? (
             <img
-              src={resolvedImageUrl}
+              src={imgSrc}
               alt={`${project.name} interface preview`}
               className="project-media-img"
               loading="lazy"
+              onError={() => {
+                if (physicalFallbackUrl && imgSrc !== physicalFallbackUrl) {
+                  setImgSrc(physicalFallbackUrl);
+                }
+              }}
             />
           ) : (
             <div

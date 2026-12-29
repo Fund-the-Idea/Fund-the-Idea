@@ -5,13 +5,34 @@ interface RateBucket {
   resetAt: number;
 }
 
-// shortcut: in-memory per-instance store, swap for Redis/Upstash on multi-instance deploys
+const MAX_RATE_BUCKETS = 10_000;
 const rateBuckets = new Map<string, RateBucket>();
 
+function pruneRateBuckets(now: number): void {
+  for (const [k, v] of rateBuckets) {
+    if (now >= v.resetAt) rateBuckets.delete(k);
+  }
+  while (rateBuckets.size >= MAX_RATE_BUCKETS) {
+    const oldestKey = rateBuckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    rateBuckets.delete(oldestKey);
+  }
+}
+
 export function getClientIp(request: Request): string {
+  // Prefer platform-verified headers over client-spoofable X-Forwarded-For leftmost entries
+  const vercelIp = request.headers.get('x-vercel-forwarded-for');
+  if (vercelIp) return vercelIp.split(',')[0].trim();
+  const cfIp = request.headers.get('cf-connecting-ip');
+  if (cfIp) return cfIp.trim();
+  const realIp = request.headers.get('x-real-ip');
+  if (realIp) return realIp.trim();
   const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return request.headers.get('x-real-ip')?.trim() || 'unknown';
+  if (forwarded) {
+    const parts = forwarded.split(',').map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  return 'unknown';
 }
 
 export function rateLimit(
@@ -23,6 +44,9 @@ export function rateLimit(
   const bucket = rateBuckets.get(key);
 
   if (!bucket || now >= bucket.resetAt) {
+    if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+      pruneRateBuckets(now);
+    }
     rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
     return { allowed: true, retryAfterSec: 0 };
   }
@@ -43,8 +67,18 @@ export function rateLimitResponse(retryAfterSec: number) {
 }
 
 export function verifySameOrigin(request: Request): boolean {
-  const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase();
-  if (!host) return false;
+  const rawHost = (request.headers.get('host') || request.headers.get('x-forwarded-host') || '').toLowerCase();
+  const expectedHost = process.env.NEXT_PUBLIC_SITE_URL
+    ? (() => {
+        try {
+          return new URL(process.env.NEXT_PUBLIC_SITE_URL).host.toLowerCase();
+        } catch {
+          return rawHost;
+        }
+      })()
+    : rawHost;
+
+  if (!expectedHost) return false;
 
   const origin = request.headers.get('origin');
   const referer = request.headers.get('referer');
@@ -52,10 +86,30 @@ export function verifySameOrigin(request: Request): boolean {
   if (!source) return false;
 
   try {
-    return new URL(source).host.toLowerCase() === host;
+    const parsedHost = new URL(source).host.toLowerCase();
+    return parsedHost === expectedHost || parsedHost === rawHost;
   } catch {
     return false;
   }
+}
+
+export function sanitizeHttpUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function stripControlChars(value: string): string {
+  return value.replace(/[\r\n\x00-\x1F\x7F]/g, ' ').trim();
 }
 
 export function logAdminAction(

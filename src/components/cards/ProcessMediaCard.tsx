@@ -96,9 +96,6 @@ export const ProcessMediaCard: React.FC<ProcessMediaCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* 3D Kinetic Electric Border Beam */}
-      <div className="card-3d-border-beam" aria-hidden="true" />
-
       {/* Specular Light Glare */}
       <div
         className="card-3d-glare"

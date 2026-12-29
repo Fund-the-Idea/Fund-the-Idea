@@ -29,6 +29,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
     workDelivered: '',
     techStack: '',
     liveUrl: '',
+    driveLink: '',
     feedback: '',
     feedbackAuthor: '',
     metrics: '',
@@ -54,6 +55,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
           ? projectToEdit.techStack.join(', ')
           : String(projectToEdit.techStack || ''),
         liveUrl: projectToEdit.liveUrl || '',
+        driveLink: projectToEdit.driveLink || '',
         feedback: projectToEdit.feedback || '',
         feedbackAuthor: projectToEdit.feedbackAuthor || '',
         metrics: projectToEdit.metrics || '',
@@ -72,6 +74,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         workDelivered: '',
         techStack: '',
         liveUrl: '',
+        driveLink: '',
         feedback: '',
         feedbackAuthor: '',
         metrics: '',
@@ -104,7 +107,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
 
     // Client-side verification that every single required text field is non-empty
     for (const [key, value] of Object.entries(formData)) {
-      if (key === 'published') continue;
+      if (key === 'published' || key === 'driveLink') continue;
       if (!value || !String(value).trim()) {
         setError(`Please fill in the required field: "${key}". Every field is mandatory.`);
         return;
@@ -322,6 +325,22 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 onChange={(e) => setFormData({ ...formData, liveUrl: e.target.value })}
               />
             </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">
+              Google Drive Image Link (Primary)
+            </label>
+            <input
+              type="url"
+              className="form-input"
+              placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+              value={formData.driveLink}
+              onChange={(e) => setFormData({ ...formData, driveLink: e.target.value })}
+            />
+            <span className="form-helper">
+              Optional. Paste a public Google Drive share link (&ldquo;Anyone with the link&rdquo;). Falls back to /new images/ when blank or unreachable.
+            </span>
           </div>
 
           <div className="admin-form-grid-2">

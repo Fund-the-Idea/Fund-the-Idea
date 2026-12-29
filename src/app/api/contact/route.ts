@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendLeadNotificationEmail } from '@/lib/email';
-import { getClientIp, rateLimit, rateLimitResponse, logApiError } from '@/lib/security';
+import { getClientIp, rateLimit, rateLimitResponse, logApiError, stripControlChars } from '@/lib/security';
 
 export async function POST(request: Request) {
   const rl = rateLimit(`contact:${getClientIp(request)}`, 5, 60 * 60 * 1000);
@@ -34,13 +34,20 @@ export async function POST(request: Request) {
     const recipientEmail = (process.env.ADMIN_EMAIL || 'office.fundtheidea@gmail.com').trim();
     const timestamp = new Date().toISOString();
 
-    const cleanName = String(name).trim();
-    const cleanEmail = String(email).trim();
-    const cleanPhone = String(phone).trim();
-    const cleanCategory = String(category || 'General').trim();
-    const cleanMessage = String(message).trim();
-    const cleanConceptStage = conceptStage ? String(conceptStage).trim() : undefined;
-    const cleanPrimaryNeed = primaryNeed ? String(primaryNeed).trim() : undefined;
+    const cleanName = stripControlChars(String(name)).slice(0, 120);
+    const cleanEmail = stripControlChars(String(email)).slice(0, 254);
+    const cleanPhone = stripControlChars(String(phone)).slice(0, 32);
+    const cleanCategory = stripControlChars(String(category || 'General')).slice(0, 64);
+    const cleanMessage = String(message).trim().slice(0, 5000);
+    const cleanConceptStage = conceptStage ? stripControlChars(String(conceptStage)).slice(0, 100) : undefined;
+    const cleanPrimaryNeed = primaryNeed ? stripControlChars(String(primaryNeed)).slice(0, 120) : undefined;
+
+    if (!cleanName || !cleanEmail || !cleanPhone || !cleanMessage) {
+      return NextResponse.json(
+        { error: 'Missing required form fields.' },
+        { status: 400 }
+      );
+    }
 
     // Format message for database display including stage & need if provided
     const stagePrefix = (cleanConceptStage || cleanPrimaryNeed)
@@ -50,6 +57,7 @@ export async function POST(request: Request) {
 
     // 1. Primary Persistence: Save directly to Supabase PostgreSQL database
     let dbSubmissionId = `lead_${Date.now()}`;
+    let dbSaved = false;
     try {
       const dbEntry = await prisma.ideaSubmission.create({
         data: {
@@ -62,6 +70,7 @@ export async function POST(request: Request) {
         },
       });
       dbSubmissionId = dbEntry.id;
+      dbSaved = true;
       console.log('[Contact API] Idea submission saved to database:', dbEntry.id);
     } catch (dbError) {
       console.error('[Contact API] Error saving to Supabase database:', dbError);
@@ -82,6 +91,13 @@ export async function POST(request: Request) {
 
     // 2. Automated Email Dispatch to Admin
     const emailResult = await sendLeadNotificationEmail(newLead);
+
+    if (!dbSaved && !emailResult.success) {
+      return NextResponse.json(
+        { error: 'Unable to persist or deliver your inquiry right now. Please try again later.' },
+        { status: 503 }
+      );
+    }
 
     // Optional webhook dispatch if configured (HTTPS only)
     if (process.env.CONTACT_WEBHOOK_URL) {

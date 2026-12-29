@@ -27,6 +27,7 @@ export interface Project {
   feedback: string;
   feedbackAuthor: string;
   metrics: string;
+  driveLink?: string | null;
   published?: boolean;
   imageUrl?: string;
   highlightMetric?: { value: string; label: string };

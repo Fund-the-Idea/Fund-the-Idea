@@ -276,65 +276,12 @@ export const ProcessTimelineSection: React.FC = () => {
     };
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    stageNum: string
-  ) => {
-    e.preventDefault();
-
-    const targetEl = document.getElementById(`stage-${stageNum}`);
-
-    if (targetEl) {
-      const targetTop =
-        targetEl.getBoundingClientRect().top +
-        window.scrollY -
-        100;
-
-      window.scrollTo({
-        top: targetTop,
-        behavior: 'smooth',
-      });
-    }
-  };
-
   return (
     <section
       ref={sectionRef}
       className="process-alternating-section"
     >
       <div className="container">
-
-        {/* Quick Stage Navigation */}
-        <nav
-          className="process-quick-nav"
-          aria-label="Process Stages Quick Navigation"
-        >
-          {PROCESS_STAGES.map((stage) => (
-            <a
-              key={stage.step}
-              href={`#stage-${stage.stageNumber}`}
-              onClick={(e) =>
-                handleNavClick(e, stage.stageNumber)
-              }
-              className={`process-nav-pill ${
-                activeStage === stage.stageNumber ? 'active' : ''
-              }`}
-            >
-              <span
-                style={{
-                  color: 'var(--brand-primary)',
-                  fontWeight: 700,
-                }}
-              >
-                {stage.stageNumber}
-              </span>
-
-              <span>
-                {stage.title.split(' ')[0]}
-              </span>
-            </a>
-          ))}
-        </nav>
 
         {/* Process Timeline */}
         <div
@@ -387,31 +334,6 @@ export const ProcessTimelineSection: React.FC = () => {
                 {/* Stage Content */}
                 <div className="process-stage-content">
 
-                  <div className="process-stage-header">
-                    <span className="process-timing-badge">
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <circle
-                          cx="12"
-                          cy="12"
-                          r="10"
-                        />
-
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-
-                      {stage.timing}
-                    </span>
-                  </div>
-
                   <h2 className="process-stage-title">
                     {stage.title}
                   </h2>
@@ -443,12 +365,6 @@ export const ProcessTimelineSection: React.FC = () => {
                       </span>
                     </div>
 
-                  </div>
-
-                  {/* Deliverable */}
-                  <div className="process-deliverable-bar">
-                    <strong>Deliverable:</strong>
-                    <span>{stage.deliverable}</span>
                   </div>
 
                 </div>

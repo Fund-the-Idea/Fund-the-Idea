@@ -4,6 +4,16 @@ import React, { useEffect, useRef } from 'react';
 import { Partner } from '@/types';
 import { Button } from '@/components/ui/Button';
 
+function getSafeExternalUrl(url?: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 interface PartnerModalProps {
   partner: Partner | null;
   isOpen: boolean;
@@ -131,14 +141,16 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({
             <Button variant="secondary" size="sm" onClick={onClose}>
               Close
             </Button>
-            <a
-              href={partner.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary btn-sm"
-            >
-              Visit Website
-            </a>
+            {getSafeExternalUrl(partner.website) && (
+              <a
+                href={getSafeExternalUrl(partner.website)!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+              >
+                Visit Website
+              </a>
+            )}
             <Button variant="primary" size="sm" onClick={handleContactClick}>
               Contact Us
             </Button>

@@ -1,0 +1,339 @@
+/* =============================================================================
+   About — Three Simultaneous Handwriting Sheets (Scroll-Entry Autoplay)
+   Scoped strictly under .ahw. Default / reduced-motion render is the completed
+   static state; GSAP ScrollTrigger starts all three pens automatically once the
+   section enters the viewport.
+   ============================================================================= */
+
+.ahw {
+  --ahw-ink: #121212;
+  --ahw-body: #3b3934;
+  --ahw-muted: #6e6a61;
+  --ahw-red: #d24b3e;
+  --ahw-font-sans: var(--font-lm-sans, 'Figtree'), var(--font-sans, 'Instrument Sans'), ui-sans-serif, system-ui, sans-serif;
+  --ahw-font-crayon: var(--font-crayon, 'Walter Turncoat'), 'Comic Sans MS', cursive;
+  --ahw-font-hand: var(--font-hand, 'Shantell Sans'), 'Segoe Print', 'Bradley Hand', cursive;
+  --ahw-gutter: clamp(16px, 4vw, 56px);
+  --ahw-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--bg-canvas, #f8f6f1);
+  border-bottom: 1px solid var(--border-subtle, rgba(18, 18, 18, 0.1));
+  color: var(--ahw-ink);
+  font-family: var(--ahw-font-sans);
+}
+
+.ahw-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 3.5vw, 40px);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  max-width: calc(1280px + 2 * var(--ahw-gutter));
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 104px) var(--ahw-gutter);
+}
+
+/* ---------- Header ---------- */
+.ahw-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  flex: none;
+}
+
+.ahw-head__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ahw-head__title {
+  margin: 0;
+  font-family: var(--ahw-font-crayon);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 1.25rem + 2.5vw, 2.95rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ahw-ink);
+}
+
+.ahw-head__actions {
+  display: flex;
+  align-items: center;
+}
+
+.ahw-head__link {
+  white-space: nowrap;
+}
+
+/* ---------- Desk Grid (3 Physical Sheets) ---------- */
+.ahw-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ahw-slot {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 45%;
+  overflow: visible;
+}
+
+.ahw-slot:nth-child(1) {
+  z-index: 3;
+}
+
+.ahw-slot:nth-child(2) {
+  z-index: 2;
+}
+
+.ahw-slot:nth-child(3) {
+  z-index: 1;
+}
+
+/* ---------- Individual Physical Paper Sheet ---------- */
+.ahw-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.4vh, 14px);
+  width: 100%;
+  padding: clamp(20px, 2.6vh, 30px) clamp(18px, 2vw, 26px) clamp(18px, 2.4vh, 26px);
+  overflow: visible;
+}
+
+/* Clipped paper surface holds texture, ruling, border & curl while pens float above */
+.ahw-sheet__surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 2px 4px 3px 5px;
+  background-color: var(--paper, #fbf6ea);
+  background-image:
+    radial-gradient(circle at 86% 14%, rgb(255 255 255 / 0.54) 0%, transparent 56%),
+    var(--ahw-noise);
+  background-blend-mode: normal, multiply;
+  border: 1px solid rgb(80 55 25 / 0.16);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.78) inset,
+    0 2px 5px rgb(55 35 12 / 0.08),
+    0 16px 30px -16px rgb(55 35 12 / 0.24);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ahw-sheet--lined .ahw-sheet__surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, transparent 20px, rgb(210 75 62 / 0.16) 20px 21px, transparent 21px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 26px,
+      rgb(85 115 145 / 0.11) 26px 27px
+    );
+  opacity: 0.85;
+}
+
+.ahw-sheet--grid .ahw-sheet__surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(40 90 132 / 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(40 90 132 / 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.9;
+}
+
+/* Subtle bottom-right paper curl shading */
+.ahw-sheet__surface::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgb(75 50 20 / 0.11) 50%,
+    rgb(255 255 255 / 0.36) 100%
+  );
+  border-radius: 0 0 3px 0;
+}
+
+/* Masking tape strip holding the sheet */
+.ahw-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 20px;
+  margin-left: -34px;
+  z-index: 4;
+  background: var(--tape, rgba(243, 223, 158, 0.72));
+  border-left: 1px dashed rgb(90 70 40 / 0.16);
+  border-right: 1px dashed rgb(90 70 40 / 0.16);
+  box-shadow: 0 1px 3px rgb(55 35 12 / 0.14);
+  transform: rotate(var(--tape-tilt, -3deg));
+  pointer-events: none;
+}
+
+/* ---------- Sheet Header Meta ---------- */
+.ahw-sheet__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgb(80 55 25 / 0.14);
+}
+
+.ahw-sheet__num {
+  font-family: var(--ahw-font-crayon);
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.32rem);
+  line-height: 1;
+  color: var(--ink, var(--ahw-red));
+  mix-blend-mode: multiply;
+}
+
+.ahw-sheet__tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ahw-muted);
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgb(18 18 18 / 0.045);
+  border: 1px solid rgb(18 18 18 / 0.09);
+}
+
+/* ---------- Handwriting Heading + In-SVG Pen ---------- */
+.ahw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ahw-sheet__heading-wrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  overflow: visible;
+}
+
+.ahw-handwriting-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ahw-guides line {
+  stroke: rgb(80 65 45 / 0.16);
+  stroke-width: 0.8;
+  stroke-dasharray: 2.5 3.5;
+}
+
+.ahw-strokes path {
+  mix-blend-mode: multiply;
+}
+
+.ahw-pen-shadow {
+  filter: blur(1.4px);
+}
+
+/* ---------- Description Typing Reveal (Zero CLS) ---------- */
+.ahw-desc {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--ahw-font-hand);
+  font-weight: 500;
+  font-size: clamp(0.84rem, 0.78rem + 0.28vw, 0.98rem);
+  line-height: 1.5;
+  color: #2c2925;
+  mix-blend-mode: multiply;
+}
+
+.ahw-desc__static {
+  display: block;
+}
+
+.ahw-desc__live {
+  display: none;
+}
+
+.ahw[data-ahw-motion='active'] .ahw-desc__static {
+  visibility: hidden;
+}
+
+.ahw[data-ahw-motion='active'] .ahw-desc__live {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.ahw-caret {
+  display: none;
+  width: 1.5px;
+  height: 0.95em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background-color: var(--ink, var(--ahw-ink));
+  border-radius: 1px;
+}
+
+.ahw-caret[data-typing='true'] {
+  display: inline-block;
+}
+
+/* =============================================================================
+   Responsive Three-Column Desktop Desk
+   ============================================================================= */
+@media (min-width: 900px) {
+  .ahw-desk {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 34px);
+  }
+
+  .ahw-sheet {
+    padding: clamp(24px, 3vh, 34px) clamp(20px, 2vw, 28px) clamp(22px, 2.8vh, 30px);
+    gap: clamp(10px, 1.8vh, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahw-desc__static {
+    visibility: visible !important;
+  }
+
+  .ahw-desc__live {
+    display: none !important;
+  }
+}

@@ -105,9 +105,6 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
         }
       }}
     >
-      {/* 3D Kinetic Electric Border Beam */}
-      <div className="card-3d-border-beam" aria-hidden="true" />
-
       {/* Dynamic Specular Light Glare */}
       <div
         className="card-3d-glare"
@@ -123,7 +120,6 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({ partner, onSelect }) =
         <div className="flagship-partner-media-col">
           <div className="flagship-logo-display-frame">
             <div className="flagship-logo-ambient-aura" aria-hidden="true" />
-            <div className="flagship-logo-orbit-ring" aria-hidden="true" />
 
             {!imgError ? (
               <img

@@ -47,12 +47,27 @@ export const CursorFollower: React.FC = () => {
     let rafId: number | null = null;
 
     const render = () => {
-      if (hasPosition) {
-        currentX += (targetX - currentX) * lerpFactor;
-        currentY += (targetY - currentY) * lerpFactor;
-        follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      if (!hasPosition) {
+        isMoving = false;
+        rafId = null;
+        return;
       }
 
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+        follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        isMoving = false;
+        rafId = null;
+        return;
+      }
+
+      currentX += dx * lerpFactor;
+      currentY += dy * lerpFactor;
+      follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
       rafId = requestAnimationFrame(render);
     };
 
@@ -91,6 +106,11 @@ export const CursorFollower: React.FC = () => {
 
     const handlePointerLeave = () => {
       isVisible = false;
+      isMoving = false;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       follower.classList.remove('is-visible');
       follower.classList.add('is-hidden');
     };
@@ -123,16 +143,7 @@ export const CursorFollower: React.FC = () => {
 
     const checkInteractive = (element: Element | null): boolean => {
       if (!element) return false;
-      if (element.closest(INTERACTIVE_SELECTOR)) return true;
-
-      try {
-        const computed = window.getComputedStyle(element);
-        if (computed.cursor === 'pointer') return true;
-      } catch {
-        // In case element is detached or not styled
-      }
-
-      return false;
+      return Boolean(element.closest(INTERACTIVE_SELECTOR));
     };
 
     const handlePointerOver = (e: MouseEvent) => {
@@ -151,7 +162,6 @@ export const CursorFollower: React.FC = () => {
 
     // Attach listeners
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('mousemove', handlePointerMove, { passive: true });
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
     window.addEventListener('pointerup', handlePointerUp, { passive: true });
     document.documentElement.addEventListener('pointerleave', handlePointerLeave);
@@ -168,7 +178,6 @@ export const CursorFollower: React.FC = () => {
       }
       prefersReducedMotion.removeEventListener?.('change', handleMotionPreferenceChange);
       window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointerup', handlePointerUp);
       document.documentElement.removeEventListener('pointerleave', handlePointerLeave);

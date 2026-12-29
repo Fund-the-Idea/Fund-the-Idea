@@ -40,14 +40,24 @@ export function verifyAdminCredentials(email?: string | null, password?: string 
     return derived.length === stored.length && crypto.timingSafeEqual(derived, stored);
   }
 
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[Admin Auth] Plaintext ADMIN_PASSWORD fallback is disabled in production. Set ADMIN_PASSWORD_HASH.');
+    return false;
+  }
+
   return timingSafeStringEqual(password.trim(), configuredPassword!);
+}
+
+function getSessionVersion(): string {
+  return process.env.ADMIN_SESSION_VERSION?.trim() || '1';
 }
 
 export function createSessionToken(email: string): string {
   const secret = getSessionSecret();
   const payload = {
     email: email.trim().toLowerCase(),
-    exp: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
+    ver: getSessionVersion(),
+    exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours
   };
 
   const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
@@ -81,6 +91,10 @@ export function verifySessionToken(token?: string | null): { email: string } | n
     const payload = JSON.parse(payloadJson);
 
     if (!payload.exp || Date.now() > payload.exp) {
+      return null;
+    }
+
+    if (payload.ver !== getSessionVersion()) {
       return null;
     }
 

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
-import { verifySameOrigin, logAdminAction, logApiError } from '@/lib/security';
+import { verifySameOrigin, logAdminAction, logApiError, sanitizeHttpUrl } from '@/lib/security';
 
 export async function GET() {
   const session = await getAdminSession();
@@ -58,7 +58,8 @@ export async function POST(request: Request) {
     if (!services || !String(services).trim()) errors.services = 'Services Delivered are required.';
     if (!collaboration || !String(collaboration).trim()) errors.collaboration = 'Collaboration Model is required.';
     if (!stats || !String(stats).trim()) errors.stats = 'Highlight Stats are required.';
-    if (!website || !String(website).trim()) errors.website = 'Website URL is required.';
+    const cleanWebsite = sanitizeHttpUrl(website ? String(website) : '');
+    if (!cleanWebsite) errors.website = 'Website URL must be a valid http(s) URL.';
 
     if (Object.keys(errors).length > 0) {
       return NextResponse.json({ error: 'Validation failed.', details: errors }, { status: 400 });
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
         services: String(services).trim(),
         collaboration: String(collaboration).trim(),
         stats: String(stats).trim(),
-        website: String(website).trim(),
+        website: cleanWebsite!,
         published: typeof published === 'boolean' ? published : false,
       },
     });

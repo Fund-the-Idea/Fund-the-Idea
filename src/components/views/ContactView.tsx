@@ -14,18 +14,17 @@ export const ContactView: React.FC = () => {
 
   const getInitialCategory = (type: string) => {
     switch (type.toLowerCase()) {
-      case 'idea':
-        return 'Idea Support';
       case 'investment':
       case 'investor':
-        return 'Investment';
-      case 'development':
-      case 'studio':
+      case 'investors':
       case 'partner':
       case 'partnership':
-        return 'Development';
+        return 'Investors';
+      case 'idea':
+      case 'innovator':
+      case 'innovators':
       default:
-        return 'Idea Support';
+        return 'Innovators';
     }
   };
 
@@ -47,10 +46,10 @@ export const ContactView: React.FC = () => {
 
       <section className="contact-view-section">
         <div className="container contact-open-layout">
-          {/* Left Column: Direct Desk & Founder Trust */}
+          {/* Left Column: Contact Us & Direct Channels */}
           <div className="contact-details-block">
             <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '12px', letterSpacing: '-0.02em' }}>
-              Direct Venture Desk
+              Contact Us
             </h2>
             <p
               style={{
@@ -63,35 +62,10 @@ export const ContactView: React.FC = () => {
               Share your vision. Our managing partners and engineering leads review every submission within 48 hours under mutual non-disclosure.
             </p>
 
-            {/* Quick Trust Highlights */}
-            <div className="contact-trust-grid">
-              <div className="contact-trust-card">
-                <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                  ⚡ 48-Hour Review SLA
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                  Direct review by partners. No automated reject filters.
-                </div>
-              </div>
-
-              <div className="contact-trust-card">
-                <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                  🔒 100% IP Ownership
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                  Strict mutual NDA. Your concept &amp; code remain yours.
-                </div>
-              </div>
-            </div>
-
             {/* Direct Channels */}
             <div className="contact-channels-group">
-              <h3 className="contact-channels-heading">
-                Direct Channels
-              </h3>
-
               <div className="contact-channel-item">
-                <span className="channel-title">WhatsApp Direct Desk</span>
+                <span className="channel-title">Mobile Number</span>
                 <a
                   href={SITE_CONFIG.links.whatsapp}
                   target="_blank"
@@ -100,7 +74,6 @@ export const ContactView: React.FC = () => {
                 >
                   {SITE_CONFIG.displayPhone}
                 </a>
-                <span className="channel-caption">Direct encrypted chat with managing partners</span>
               </div>
 
               <div className="contact-channel-item">
@@ -108,7 +81,6 @@ export const ContactView: React.FC = () => {
                 <a href={SITE_CONFIG.links.email} className="channel-link">
                   {SITE_CONFIG.adminEmail}
                 </a>
-                <span className="channel-caption">Pitch decks, portfolios, and term sheets</span>
               </div>
             </div>
           </div>
