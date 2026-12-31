@@ -9,7 +9,6 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showHomeSticky, setShowHomeSticky] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const curtainRef = useRef<HTMLDivElement>(null);
   const transitioningRef = useRef(false);
@@ -17,9 +16,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 15);
-      setShowHomeSticky(y > 80);
+      setIsScrolled(window.scrollY > 15);
     };
 
     handleScroll();
@@ -160,14 +157,14 @@ export const Navbar: React.FC = () => {
     return null;
   }
 
-  const showNavbar = pathname !== '/' || showHomeSticky || mobileMenuOpen;
+  const showNavbar = pathname !== '/';
 
   return (
     <>
       {showNavbar && (
         <>
           <header
-            className={`navbar ${isScrolled ? 'scrolled' : ''} ${pathname === '/' ? 'navbar-home-fixed' : ''}`}
+            className={`navbar ${isScrolled ? 'scrolled' : ''}`}
             id="navbar"
           >
         <div className="navbar-inner">
