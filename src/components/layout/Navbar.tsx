@@ -157,7 +157,7 @@ export const Navbar: React.FC = () => {
     return null;
   }
 
-  const showNavbar = pathname !== '/';
+  const showNavbar = Boolean(pathname && pathname !== '/');
 
   return (
     <>
