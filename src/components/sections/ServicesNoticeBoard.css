@@ -96,6 +96,8 @@
   position: relative;
   border-radius: 10px;
   padding: clamp(9px, 1.1vw, 15px);
+  will-change: transform;
+  backface-visibility: hidden;
   background-color: #94633b;
   background-image:
     repeating-linear-gradient(
@@ -128,6 +130,8 @@
   box-shadow:
     inset 0 3px 10px rgb(50 25 5 / 0.45),
     inset 0 0 40px rgb(80 45 15 / 0.25);
+  contain: layout paint;
+  transform: translateZ(0);
 }
 
 /* ---------- Decorations ---------- */
@@ -148,11 +152,10 @@
   width: 92px;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 6px solid rgb(95 50 18 / 0.22);
-  border-right-color: rgb(95 50 18 / 0.1);
+  border: 6px solid rgb(95 50 18 / 0.16);
+  border-right-color: rgb(95 50 18 / 0.08);
   border-bottom-width: 9px;
   rotate: 24deg;
-  filter: blur(0.6px);
 }
 
 .snb-deco__scrap {
@@ -238,6 +241,8 @@
   isolation: isolate;
   width: 100%;
   max-width: 420px;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .snb-note__lift {
@@ -245,8 +250,9 @@
   inset: 6% 5% 2%;
   z-index: -1;
   border-radius: 6px;
-  background: rgb(50 25 5 / 0.55);
-  filter: blur(14px);
+  background: transparent;
+  box-shadow: 0 0 24px 8px rgb(50 25 5 / 0.42);
+  will-change: transform, opacity;
   opacity: 0;
 }
 
@@ -374,11 +380,10 @@
   position: absolute;
   left: 40%;
   top: 55%;
-  width: 90%;
-  height: 70%;
+  width: 110%;
+  height: 90%;
   border-radius: 50%;
-  background: rgb(40 20 5 / 0.45);
-  filter: blur(3px);
+  background: radial-gradient(ellipse at center, rgb(40 20 5 / 0.42) 0%, transparent 72%);
   rotate: 25deg;
 }
 
