@@ -123,8 +123,20 @@ type Segment =
       tEnd: number;
     };
 
+interface StrokeSample {
+  x: number;
+  y: number;
+  angle: number;
+}
+
 interface MeasuredPaper {
-  strokes: { el: SVGPathElement; len: number; pStart: Point2D; pEnd: Point2D }[];
+  strokes: {
+    el: SVGPathElement;
+    len: number;
+    pStart: Point2D;
+    pEnd: Point2D;
+    samples: StrokeSample[];
+  }[];
   segments: Segment[];
   firstPt: Point2D;
   lastPt: Point2D;
@@ -192,12 +204,30 @@ export const AboutHandwritingSection: React.FC = () => {
         const len = Math.max(el.getTotalLength(), 1);
         const p0 = el.getPointAtLength(0);
         const p1 = el.getPointAtLength(len);
+        const eps = Math.min(2.2, len * 0.15);
+        const sampleCount = Math.max(2, Math.min(48, Math.ceil(len / 3)));
+        const samples: StrokeSample[] = new Array(sampleCount + 1);
+        for (let k = 0; k <= sampleCount; k++) {
+          const dLen = (k / sampleCount) * len;
+          const pt = el.getPointAtLength(dLen);
+          const pA = el.getPointAtLength(Math.max(0, dLen - eps));
+          const pB = el.getPointAtLength(Math.min(len, dLen + eps));
+          const dx = pB.x - pA.x;
+          const dy = pB.y - pA.y;
+          const mag = Math.hypot(dx, dy) || 1;
+          samples[k] = {
+            x: pt.x,
+            y: pt.y,
+            angle: 34 + (dx / mag) * 12 + (dy / mag) * 7,
+          };
+        }
         el.style.strokeDasharray = `${len.toFixed(2)} ${(len + 4).toFixed(2)}`;
         return {
           el,
           len,
           pStart: { x: p0.x, y: p0.y },
           pEnd: { x: p1.x, y: p1.y },
+          samples,
         };
       });
 
@@ -385,19 +415,17 @@ export const AboutHandwritingSection: React.FC = () => {
           }
 
           const s = m.strokes[activeIdx];
-          const dLen = rawU * s.len;
-          const pt = s.el.getPointAtLength(dLen);
-          const eps = Math.min(2.2, s.len * 0.15);
-          const pA = s.el.getPointAtLength(Math.max(0, dLen - eps));
-          const pB = s.el.getPointAtLength(Math.min(s.len, dLen + eps));
-          const dx = pB.x - pA.x;
-          const dy = pB.y - pA.y;
-          const mag = Math.hypot(dx, dy) || 1;
-          const tx = dx / mag;
-          const ty = dy / mag;
-          const angle = 34 + tx * 12 + ty * 7 + Math.sin(rawU * Math.PI) * 1.5;
+          const fIdx = rawU * (s.samples.length - 1);
+          const i0 = Math.min(s.samples.length - 1, Math.floor(fIdx));
+          const i1 = Math.min(s.samples.length - 1, i0 + 1);
+          const frac = fIdx - i0;
+          const s0 = s.samples[i0];
+          const s1 = s.samples[i1];
+          const px = lerp(s0.x, s1.x, frac);
+          const py = lerp(s0.y, s1.y, frac);
+          const angle = lerp(s0.angle, s1.angle, frac) + Math.sin(rawU * Math.PI) * 1.5;
 
-          setPenTransform(m, pt.x, pt.y, angle, 1, 1, 0);
+          setPenTransform(m, px, py, angle, 1, 1, 0);
         } else {
           // Air-hop travel between consecutive strokes
           const afterIdx = activeSeg.afterStrokeIdx;
