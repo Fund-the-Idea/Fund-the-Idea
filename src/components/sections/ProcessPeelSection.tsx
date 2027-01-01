@@ -319,24 +319,41 @@ export const ProcessPeelSection: React.FC = () => {
     const railItems = gsap.utils.toArray<HTMLElement>('.pcs-rail__item', section);
     const peelableCount = PROCESS_STEPS.length - 1; // Exactly 4 cards peel; Step 5 NEVER peels.
 
-    const applyPeel = (index: number, progress: number) => {
-      const layer = layers[index];
-      if (!layer) return;
+    const cachedLayers = layers.map((layer) => ({
+      sheet: layer.querySelector<HTMLElement>('.pcs-sheet'),
+      flapSvg: layer.querySelector<SVGSVGElement>('.pcs-flap-svg'),
+      clipPath: layer.querySelector<SVGPathElement>('.pcs-clip-path'),
+      flapPath: layer.querySelector<SVGPathElement>('.pcs-flap-path'),
+      shadowPath: layer.querySelector<SVGPathElement>('.pcs-shadow-path'),
+      grad: layer.querySelector<SVGLinearGradientElement>('.pcs-flap-grad'),
+      lastProgress: -1,
+    }));
 
-      const sheet = layer.querySelector<HTMLElement>('.pcs-sheet');
-      const clipPath = layer.querySelector<SVGPathElement>('.pcs-clip-path');
-      const flapPath = layer.querySelector<SVGPathElement>('.pcs-flap-path');
-      const shadowPath = layer.querySelector<SVGPathElement>('.pcs-shadow-path');
-      const grad = layer.querySelector<SVGLinearGradientElement>('.pcs-flap-grad');
+    const applyPeel = (index: number, progress: number) => {
+      const cached = cachedLayers[index];
+      if (!cached) return;
+      if (cached.lastProgress === progress) return;
+      cached.lastProgress = progress;
+
+      const { sheet, flapSvg, clipPath, flapPath, shadowPath, grad } = cached;
+      const isIdle = progress <= 0.001;
+      const isDone = progress >= 0.999;
+
+      if (sheet) {
+        sheet.style.clipPath = !isIdle ? `url(#pcs-clip-${uid}-${index})` : '';
+        sheet.style.visibility = isDone ? 'hidden' : 'visible';
+      }
+
+      if (flapSvg) {
+        flapSvg.style.visibility = isIdle || isDone ? 'hidden' : 'visible';
+      }
+
+      if (isIdle || isDone) return;
 
       const geom = computePeelGeometry(progress);
 
       if (clipPath) {
         clipPath.setAttribute('d', geom.clipPathD);
-      }
-      if (sheet) {
-        sheet.style.clipPath = progress > 0.001 ? `url(#pcs-clip-${uid}-${index})` : '';
-        sheet.style.visibility = progress >= 0.999 ? 'hidden' : 'visible';
       }
       if (flapPath) {
         flapPath.setAttribute('d', geom.flapD);
@@ -473,7 +490,6 @@ export const ProcessPeelSection: React.FC = () => {
                 const zIndex = PROCESS_STEPS.length - i;
                 const clipId = `pcs-clip-${uid}-${i}`;
                 const gradId = `pcs-grad-${uid}-${i}`;
-                const blurId = `pcs-blur-${uid}-${i}`;
 
                 return (
                   <li
@@ -539,17 +555,12 @@ export const ProcessPeelSection: React.FC = () => {
                             <stop offset="52%" stopColor={visual.underside} stopOpacity="1" />
                             <stop offset="100%" stopColor={visual.paper} stopOpacity="0.95" />
                           </linearGradient>
-
-                          <filter id={blurId} x="-25%" y="-25%" width="150%" height="150%">
-                            <feGaussianBlur stdDeviation="11" />
-                          </filter>
                         </defs>
 
                         <path
                           className="pcs-shadow-path"
                           d=""
-                          fill="rgba(45, 28, 10, 0.24)"
-                          filter={`url(#${blurId})`}
+                          fill="rgba(45, 28, 10, 0.14)"
                           style={{ opacity: 0 }}
                         />
                         <path

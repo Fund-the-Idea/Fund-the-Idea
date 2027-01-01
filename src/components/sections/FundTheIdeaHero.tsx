@@ -1216,9 +1216,11 @@ const LogoIntro = () => {
     el.style.transform = 'none';
     const r = el.getBoundingClientRect();
     const big = window.innerWidth < 768 ? NAV_INTRO.centreScale.mobile : NAV_INTRO.centreScale.desktop;
+    const clientW = document.documentElement.clientWidth || window.innerWidth;
+    const clientH = document.documentElement.clientHeight || window.innerHeight;
     const slotX = r.left + r.width / 2;
     const slotY = r.top + r.height / 2;
-    const from = `translate(${window.innerWidth / 2 - slotX}px, ${window.innerHeight / 2 - slotY}px) scale(${big})`;
+    const from = `translate(${clientW / 2 - slotX}px, ${clientH / 2 - slotY}px) scale(${big})`;
 
     el.style.transform = from;
 
@@ -1248,7 +1250,17 @@ const LogoIntro = () => {
       <LumoraIntroLine
         style={{ position: 'absolute', inset: '-35% -4%', width: '108%', height: '170%', pointerEvents: 'none', overflow: 'visible' }}
       />
-      <span className="lm-wordmark" style={{ position: 'absolute', inset: 0, display: 'inline-flex', alignItems: 'center' }}>
+      <span
+        className="lm-wordmark"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 0,
+        }}
+      >
         {WORDMARK_LETTERS.map((char, i) => {
           if (char === ' ') {
             return <span key={i} style={{ width: '0.28em' }} />;
@@ -1406,26 +1418,6 @@ const HeroContent = memo(() => {
             </span>
           ))}
         </p>
-      </HeroReveal>
-
-      <HeroReveal delay={INTRO.cta}>
-        <div className="lm-cta-row">
-          <Link
-            href={COPY.primaryCta.href}
-            className="lm-primary-cta"
-            onClick={(e) => dispatchHeroNavigate(e, COPY.primaryCta.href)}
-          >
-            {COPY.primaryCta.label}
-            <ArrowRight aria-hidden className="lm-primary-arrow" strokeWidth={2} />
-          </Link>
-          <Link
-            href={COPY.secondaryCta.href}
-            className="lm-secondary-cta"
-            onClick={(e) => dispatchHeroNavigate(e, COPY.secondaryCta.href)}
-          >
-            {COPY.secondaryCta.label}
-          </Link>
-        </div>
       </HeroReveal>
     </div>
   );

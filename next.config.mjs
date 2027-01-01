@@ -7,6 +7,7 @@ const nextConfig = {
     '10.228.115.216',
     'localhost',
     '127.0.0.1',
+    '192.168.29.148',
   ],
   images: {
     dangerouslyAllowSVG: true,
