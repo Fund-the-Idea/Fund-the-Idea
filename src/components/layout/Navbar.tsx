@@ -157,10 +157,11 @@ export const Navbar: React.FC = () => {
     return null;
   }
 
-  const showNavbar = Boolean(pathname && pathname !== '/');
+  const isHome = !pathname || pathname === '/' || pathname === '/index';
+  const showNavbar = !isHome;
 
   return (
-    <>
+    <div data-navbar-shell="">
       {showNavbar && (
         <>
           <header
@@ -277,6 +278,6 @@ export const Navbar: React.FC = () => {
           pointerEvents: 'all',
         }}
       />
-    </>
+    </div>
   );
 };
